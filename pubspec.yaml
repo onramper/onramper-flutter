@@ -21,7 +21,7 @@ dev_dependencies:
   # Pinned rather than caret-versioned because pigeon writes its own version
   # into the generated file header, so any bump causes the CI drift check to
   # fail. 22.7.2 is the last release compatible with the Dart 3.4.0 that
-  # ships with Flutter 3.22.0 (used by CI).
+  # ships with Flutter 3.22.0, the plugin's minimum.
   pigeon: 22.7.2
 
 flutter:
