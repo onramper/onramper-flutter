@@ -6,14 +6,15 @@ import 'package:onramper_flutter/onramper_flutter.dart';
 import '../config/environments.dart';
 import '../logging/event_log.dart';
 import '../utils/format.dart';
+import 'session_token_service.dart';
 
 typedef ClientFactory = OnramperClient Function(
   OnramperConfiguration configuration,
   SessionExpirationHandler onSessionExpired,
 );
 
-typedef SessionMinter = Future<SessionCredentials> Function(
-    ResolvedEnvironment environment);
+typedef SessionMinter = Future<DemoSession>
+    Function(ResolvedEnvironment environment, {String? email});
 
 enum InitStatus { initializing, ready, error }
 
@@ -61,6 +62,8 @@ class DemoController extends ChangeNotifier {
   String? _lastFailure;
   DemoEnvironment? _settledEnvironment;
   DemoEnvironment? _switchTarget;
+  String _trustedLoginEmail = '';
+  TrustedLogin? _trustedLogin;
 
   int _run = 0;
   OnramperClient? _client;
@@ -89,6 +92,13 @@ class DemoController extends ChangeNotifier {
   DemoEnvironment? get settledEnvironment => _settledEnvironment;
   bool get isSwitching => _switchTarget != null;
 
+  /// Email sent for trusted partner login; empty when it's off.
+  String get trustedLoginEmail => _trustedLoginEmail;
+
+  /// Result reported for the current run's session; `null` until minted or
+  /// when no email was sent.
+  TrustedLogin? get trustedLogin => _trustedLogin;
+
   void retry() => _startRun();
 
   void setDarkMode(bool value) {
@@ -115,6 +125,24 @@ class DemoController extends ChangeNotifier {
     if (_disposed) return;
     _log(EventLevel.info, 'switching environment → ${target.name}');
     _environment = target;
+    _startRun();
+  }
+
+  /// RN Settings "Apply & restart session": signs out, then re-initializes
+  /// with a session minted for [email] (blank turns trusted login off). A
+  /// different user needs a new client, not just a new session.
+  Future<void> applyTrustedLoginEmail(String email) async {
+    final current = _client;
+    if (current != null) {
+      try {
+        await current.signOut();
+      } catch (e) {
+        final d = describeError(e);
+        _log(EventLevel.error, 'sign out failed: ${d.code} — ${d.message}');
+      }
+    }
+    if (_disposed) return;
+    _trustedLoginEmail = email.trim();
     _startRun();
   }
 
@@ -155,6 +183,7 @@ class DemoController extends ChangeNotifier {
     _transactionId = null;
     _completedCheckoutId = null;
     _lastFailure = null;
+    _trustedLogin = null;
     _notify();
     unawaited(_execute(run));
   }
@@ -168,11 +197,19 @@ class DemoController extends ChangeNotifier {
       if (!resolved.isComplete) {
         throw StateError('.env is missing ${resolved.missing.join(', ')}');
       }
-      Future<SessionCredentials> mint() => _mintSession(resolved);
+      // The address itself is never logged, only that one was sent.
+      final email = _trustedLoginEmail.isEmpty ? null : _trustedLoginEmail;
+      Future<DemoSession> mint() => _mintSession(resolved, email: email);
       _log(EventLevel.info, '[${env.name}] minting demo session…');
       final session = await mint();
       if (!_isCurrent(run)) return;
-      _log(EventLevel.info, 'demo session minted');
+      _trustedLogin = session.trustedLogin;
+      _log(
+          EventLevel.info,
+          email == null
+              ? 'demo session minted'
+              : 'demo session minted, trusted login: '
+                  '${session.trustedLogin?.name ?? 'no result'}');
       await _disposing;
       if (!_isCurrent(run)) return;
       final client = _clientFactory(

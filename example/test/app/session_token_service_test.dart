@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -32,5 +33,27 @@ void main() {
     );
     expect(session.sessionId, 's');
     expect(session.sessionToken, 't');
+    expect(session.trustedLogin, isNull);
+  });
+
+  test('sends a trusted-login email only when set, and reads the result',
+      () async {
+    final bodies = <Map<String, dynamic>>[];
+    final ok = MockClient((r) async {
+      bodies.add(jsonDecode(r.body) as Map<String, dynamic>);
+      return http.Response(
+          '{"sessionId":"s","sessionToken":"t","trustedLogin":"bound"}', 201);
+    });
+    Future<DemoSession> fetch(String? email) => SessionTokenService.fetch(
+        authToken: 'token-1234',
+        endpoint: 'https://example.invalid/create-session',
+        client: ok,
+        email: email);
+    await fetch(null);
+    await fetch('');
+    final session = await fetch('user@example.com');
+    expect(bodies.take(2).every((b) => !b.containsKey('email')), isTrue);
+    expect(bodies.last['email'], 'user@example.com');
+    expect(session.trustedLogin, TrustedLogin.bound);
   });
 }

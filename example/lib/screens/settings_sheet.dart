@@ -10,6 +10,7 @@ import '../platform/ios_diagnostics.dart';
 import '../theme/demo_theme.dart';
 import '../utils/format.dart';
 import '../widgets/demo_card.dart';
+import '../widgets/demo_field.dart';
 import '../widgets/diagnostics_card.dart';
 import '../widgets/event_log_card.dart';
 import '../widgets/segmented.dart';
@@ -39,6 +40,9 @@ class SettingsSheet extends StatefulWidget {
 class _SettingsSheetState extends State<SettingsSheet> {
   bool _clearing = false;
   String? _clearError;
+  bool _applying = false;
+  late final _email =
+      TextEditingController(text: widget.demo.trustedLoginEmail);
   String _sdkVersion = '…';
   IosAppIdentifiers? _ids;
 
@@ -56,6 +60,21 @@ class _SettingsSheetState extends State<SettingsSheet> {
               const IosAppIdentifiers(bundleId: 'unknown', teamId: 'unknown'))
           : null,
     );
+  }
+
+  @override
+  void dispose() {
+    _email.dispose();
+    super.dispose();
+  }
+
+  Future<void> _applyTrustedLogin() async {
+    setState(() => _applying = true);
+    try {
+      await widget.demo.applyTrustedLoginEmail(_email.text);
+    } finally {
+      if (mounted) setState(() => _applying = false);
+    }
   }
 
   Future<void> _clearSessions() async {
@@ -118,37 +137,31 @@ class _SettingsSheetState extends State<SettingsSheet> {
                   ],
                 ),
                 DemoCard(
+                  title: 'Trusted partner login',
+                  footer: 'Mints the demo session with this email as '
+                      'user.email, so the SDK signs that user in to '
+                      'OnramperID without the email code. Applying signs out '
+                      'and re-initializes. Leave blank to turn it off.',
+                  children: [
+                    DemoField(
+                      controller: _email,
+                      placeholder: 'name@example.com',
+                      keyboardType: TextInputType.emailAddress,
+                      semanticsLabel: 'Trusted login email',
+                    ),
+                    _button(p, 'Apply & restart session', p.accent,
+                        busy: _applying, onTap: _applyTrustedLogin),
+                    Text(
+                        'Result: ${demo.trustedLoginEmail.isEmpty ? 'off' : demo.trustedLogin?.name ?? '…'}',
+                        style: TextStyle(color: p.textSecondary)),
+                  ],
+                ),
+                DemoCard(
                   footer: 'Signs out of OnramperID, resets checkout state, and '
                       're-initializes with a fresh demo session.',
                   children: [
-                    Semantics(
-                      button: true,
-                      label: 'Clear local sessions',
-                      child: GestureDetector(
-                        onTap: _clearing ? null : _clearSessions,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: p.danger.faded(0.15),
-                            borderRadius:
-                                BorderRadius.circular(DemoRadius.button),
-                          ),
-                          child: _clearing
-                              ? SizedBox.square(
-                                  dimension: 20,
-                                  child: CircularProgressIndicator.adaptive(
-                                      strokeWidth: 2,
-                                      valueColor:
-                                          AlwaysStoppedAnimation(p.danger)))
-                              : Text('Clear local sessions',
-                                  style: TextStyle(
-                                      color: p.danger,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600)),
-                        ),
-                      ),
-                    ),
+                    _button(p, 'Clear local sessions', p.danger,
+                        busy: _clearing, onTap: _clearSessions),
                     if (_clearError != null)
                       Text(_clearError!, style: TextStyle(color: p.danger)),
                   ],
@@ -196,4 +209,33 @@ class _SettingsSheetState extends State<SettingsSheet> {
       ]),
     );
   }
+
+  Widget _button(DemoPalette p, String label, Color color,
+          {required bool busy, required VoidCallback onTap}) =>
+      Semantics(
+        button: true,
+        label: label,
+        child: GestureDetector(
+          onTap: busy ? null : onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: color.faded(0.15),
+              borderRadius: BorderRadius.circular(DemoRadius.button),
+            ),
+            child: busy
+                ? SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator.adaptive(
+                        strokeWidth: 2,
+                        valueColor: AlwaysStoppedAnimation(color)))
+                : Text(label,
+                    style: TextStyle(
+                        color: color,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600)),
+          ),
+        ),
+      );
 }

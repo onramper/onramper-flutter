@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:onramper_flutter/onramper_flutter.dart';
 import 'package:onramper_flutter/src/platform/pigeon.g.dart';
+import 'package:onramper_flutter_example/app/session_token_service.dart';
 import 'package:onramper_flutter_example/logging/log_settings.dart';
 import 'package:onramper_flutter_example/main.dart';
 import 'package:onramper_flutter_example/config/environments.dart';
@@ -49,8 +50,8 @@ void main() {
       logStore: store,
       defines: defines,
       shareFile: (_, __) async {},
-      mintSession: (_) async =>
-          const SessionCredentials(sessionId: 's', sessionToken: 't'),
+      mintSession: (_, {email}) async =>
+          const DemoSession(sessionId: 's', sessionToken: 't'),
       clientFactory: (config, onExpired) {
         final host = FakeHost();
         hosts.add(host);
@@ -266,6 +267,7 @@ void main() {
     for (final text in [
       'Settings',
       'Environment',
+      'Trusted partner login',
       'Clear local sessions',
       'Appearance',
       'Diagnostic logs',
@@ -293,6 +295,33 @@ void main() {
     final theme = tester.widget<DemoTheme>(find.byType(DemoTheme).first);
     expect(theme.palette.isDark, isFalse);
     expect(statusBarStyle(tester), SystemUiOverlayStyle.dark);
+  });
+
+  testWidgets('settings and the form are locked while a checkout is in flight',
+      (tester) async {
+    await pumpApp(tester);
+    final quotes = hosts.single.requirementsCalls;
+    for (final kind in [
+      OnramperStateKindDto.authenticating,
+      OnramperStateKindDto.finalizing,
+      OnramperStateKindDto.rendering,
+    ]) {
+      clients.single.debugDispatchStateChanged(OnramperStateDto(kind: kind));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('⚙︎'));
+      await tester.tap(find.text('ETH'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.text('Trusted partner login'), findsNothing,
+          reason: kind.name);
+      expect(hosts.single.requirementsCalls, quotes, reason: kind.name);
+    }
+
+    clients.single.debugDispatchStateChanged(
+        OnramperStateDto(kind: OnramperStateKindDto.ready));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ETH'));
+    await tester.pumpAndSettle();
+    expect(hosts.single.requirementsCalls, quotes + 1);
   });
 
   testWidgets('SDK events do not rebuild the MaterialApp', (tester) async {

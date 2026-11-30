@@ -40,10 +40,12 @@ OnramperClient defaultClientFactory(
       sessionExpirationHandler: onSessionExpired,
     );
 
-Future<SessionCredentials> defaultMintSession(ResolvedEnvironment env) =>
+Future<DemoSession> defaultMintSession(ResolvedEnvironment env,
+        {String? email}) =>
     SessionTokenService.fetch(
       authToken: env.demoToken,
       endpoint: env.sessionEndpoint,
+      email: email,
     );
 
 class ExampleApp extends StatefulWidget {

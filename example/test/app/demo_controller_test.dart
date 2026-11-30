@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:onramper_flutter/onramper_flutter.dart';
 import 'package:onramper_flutter/src/platform/pigeon.g.dart';
 import 'package:onramper_flutter_example/app/demo_controller.dart';
+import 'package:onramper_flutter_example/app/session_token_service.dart';
 import 'package:onramper_flutter_example/config/environments.dart';
 
 import '../support/fake_host.dart';
@@ -31,19 +32,24 @@ class Rig {
   Completer<void>? mintGate;
   Object? mintError;
   int mints = 0;
+  final emails = <String?>[];
+  TrustedLogin? trustedLogin;
   void Function(FakeHost host, int index)? prepareHost;
 
   DemoController build({Map<String, String> defines = fullDefines}) =>
       DemoController(
         defines: defines,
         onSdkLog: (_) {},
-        mintSession: (env) async {
+        mintSession: (env, {email}) async {
           mints++;
+          emails.add(email);
           await mintGate?.future;
           final error = mintError;
           if (error != null) throw error;
-          return SessionCredentials(
-              sessionId: 's-${env.environment.name}', sessionToken: 't');
+          return DemoSession(
+              sessionId: 's-${env.environment.name}',
+              sessionToken: 't',
+              trustedLogin: email == null ? null : trustedLogin);
         },
         clientFactory: (config, onExpired) {
           final host = FakeHost(journal: journal, tag: 'h${hosts.length}');
@@ -168,6 +174,29 @@ void main() {
     expect(c.isSwitching, isFalse);
     expect(lines(c), contains('switching environment → production'));
     expect(lines(c), contains('[production] SDK initialized'));
+    c.dispose();
+  });
+
+  test('trusted login: apply signs out and re-mints with the email', () async {
+    final rig = Rig()..trustedLogin = TrustedLogin.bound;
+    final c = rig.build();
+    await settle();
+    expect(c.trustedLogin, isNull);
+
+    await c.applyTrustedLoginEmail('  user@example.com ');
+    await settle();
+    expect(rig.hosts[0].signOutCalls, 1);
+    expect(rig.emails, [null, 'user@example.com']);
+    expect(c.trustedLoginEmail, 'user@example.com');
+    expect(c.trustedLogin, TrustedLogin.bound);
+    expect(c.client, same(rig.clients.last));
+    expect(lines(c), contains('demo session minted, trusted login: bound'));
+    expect(lines(c).any((l) => l.contains('user@example.com')), isFalse);
+
+    await c.applyTrustedLoginEmail('');
+    await settle();
+    expect(rig.emails.last, isNull);
+    expect(c.trustedLogin, isNull);
     c.dispose();
   });
 

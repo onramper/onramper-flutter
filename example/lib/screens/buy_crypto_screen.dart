@@ -161,6 +161,17 @@ class _BuyCryptoScreenState extends State<BuyCryptoScreen> {
     _checkout.refresh();
   }
 
+  // The SDK can present its login and payment sheets invisibly while Buy
+  // spins. Until they appear or close, the screen can't present its own
+  // modal, and a new quote would cancel the checkout, so both wait.
+  bool get _checkoutInFlight =>
+      _demo.status == InitStatus.ready &&
+      const {
+        OnramperStateKind.authenticating,
+        OnramperStateKind.finalizing,
+        OnramperStateKind.rendering
+      }.contains(_demo.sdkState);
+
   void _openSettings() => showPageSheet<void>(
         context,
         builder: (_) => SettingsSheet(
@@ -189,62 +200,71 @@ class _BuyCryptoScreenState extends State<BuyCryptoScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: spaced(16, [
-                  _countryCard(),
-                  DemoCard(title: 'Select currency', children: [
-                    TileRow(children: [
-                      for (final c in DemoCrypto.values)
-                        Tile(
-                          label: c.symbol,
-                          sublabel: c.displayName,
-                          selected: c == _form.crypto,
-                          onTap: () => _setForm(_form.withCrypto(c)),
-                          leading: Container(
-                            width: 20,
-                            height: 20,
-                            decoration: BoxDecoration(
-                                color: c.color, shape: BoxShape.circle),
+                  AbsorbPointer(
+                    absorbing: _checkoutInFlight,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: spaced(16, [
+                        _countryCard(),
+                        DemoCard(title: 'Select currency', children: [
+                          TileRow(children: [
+                            for (final c in DemoCrypto.values)
+                              Tile(
+                                label: c.symbol,
+                                sublabel: c.displayName,
+                                selected: c == _form.crypto,
+                                onTap: () => _setForm(_form.withCrypto(c)),
+                                leading: Container(
+                                  width: 20,
+                                  height: 20,
+                                  decoration: BoxDecoration(
+                                      color: c.color, shape: BoxShape.circle),
+                                ),
+                              ),
+                          ]),
+                        ]),
+                        DemoCard(
+                            title: 'Wallet address (${_form.crypto.network})',
+                            children: [
+                              DemoField(
+                                controller: _wallet.controller,
+                                mono: true,
+                                placeholder: 'Wallet address',
+                                onChanged: (v) {
+                                  _wallet.onChanged(v);
+                                  setState(() {});
+                                },
+                              ),
+                            ]),
+                        _amountCard(p),
+                        DemoCard(title: 'Payment method', children: [
+                          TileRow(children: [
+                            for (final m in DemoPaymentMethod.values)
+                              Tile(
+                                label: m.label,
+                                selected: m == _form.paymentMethod,
+                                onTap: () =>
+                                    _setForm(_form.copyWith(paymentMethod: m)),
+                              ),
+                          ]),
+                        ]),
+                        DemoCard(title: 'Onramp', children: [
+                          DemoDropdown<String?>(
+                            label: 'Onramp',
+                            options: [
+                              for (final (id, label) in onrampOptions)
+                                SegmentOption(id, label)
+                            ],
+                            value: _form.onramp,
+                            onChanged: (v) =>
+                                _setForm(_form.copyWith(onramp: () => v)),
                           ),
-                        ),
-                    ]),
-                  ]),
-                  DemoCard(
-                      title: 'Wallet address (${_form.crypto.network})',
-                      children: [
-                        DemoField(
-                          controller: _wallet.controller,
-                          mono: true,
-                          placeholder: 'Wallet address',
-                          onChanged: (v) {
-                            _wallet.onChanged(v);
-                            setState(() {});
-                          },
-                        ),
+                        ]),
+                        PrefillCard(
+                            value: _prefillDraft, onChanged: _changePrefill),
                       ]),
-                  _amountCard(p),
-                  DemoCard(title: 'Payment method', children: [
-                    TileRow(children: [
-                      for (final m in DemoPaymentMethod.values)
-                        Tile(
-                          label: m.label,
-                          selected: m == _form.paymentMethod,
-                          onTap: () =>
-                              _setForm(_form.copyWith(paymentMethod: m)),
-                        ),
-                    ]),
-                  ]),
-                  DemoCard(title: 'Onramp', children: [
-                    DemoDropdown<String?>(
-                      label: 'Onramp',
-                      options: [
-                        for (final (id, label) in onrampOptions)
-                          SegmentOption(id, label)
-                      ],
-                      value: _form.onramp,
-                      onChanged: (v) =>
-                          _setForm(_form.copyWith(onramp: () => v)),
                     ),
-                  ]),
-                  PrefillCard(value: _prefillDraft, onChanged: _changePrefill),
+                  ),
                   _checkoutSection(p),
                   Row(
                       children: spaced(8, [
@@ -300,12 +320,16 @@ class _BuyCryptoScreenState extends State<BuyCryptoScreen> {
           Semantics(
             button: true,
             label: 'Settings',
+            enabled: !_checkoutInFlight,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: _openSettings,
+              onTap: _checkoutInFlight ? null : _openSettings,
               child: ExcludeSemantics(
-                child:
-                    Text('⚙︎', style: TextStyle(color: p.text, fontSize: 24)),
+                child: Opacity(
+                  opacity: _checkoutInFlight ? 0.4 : 1,
+                  child:
+                      Text('⚙︎', style: TextStyle(color: p.text, fontSize: 24)),
+                ),
               ),
             ),
           ),
