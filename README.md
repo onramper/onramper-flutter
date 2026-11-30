@@ -20,6 +20,9 @@ Official Flutter plugin for the [Onramper](https://onramper.com) crypto on-ramp.
 
 `onramper_flutter` X.Y.Z bundles `OnramperSDK` X.Y.Z. Wrapper-only patch releases ship as `X.Y.Z+N` where `N` is the patch counter.
 
+To move to a new `OnramperSDK` release, run `dart run tool/bump_ios.dart X.Y.Z`
+and fill in the changelog stub it adds.
+
 For a wrapper-only release such as `1.3.1+1`, use that full version in
 `pubspec.yaml`, `OnramperClient.wrapperVersion`, the changelog heading, and the
 Git tag (`v1.3.1+1`). Set the podspec's `s.version` to `1.3.1.1` (replace `+`
@@ -38,7 +41,7 @@ The release workflow validates these versions and downloads the base SDK asset.
 
 ```yaml
 dependencies:
-  onramper_flutter: ^1.3.1
+  onramper_flutter: ^1.4.1
 ```
 
 Or pin a specific tag (useful for preview releases before they reach pub.dev):
@@ -48,7 +51,7 @@ dependencies:
   onramper_flutter:
     git:
       url: https://github.com/onramper/onramper-flutter.git
-      ref: v1.3.1
+      ref: v1.4.1
 ```
 
 Then:

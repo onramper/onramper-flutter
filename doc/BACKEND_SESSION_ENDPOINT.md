@@ -44,6 +44,21 @@ Headers (SigV2 signing — see the [Onramper partner API docs](https://onramper.
 
 The response is opaque, single-use for the initial bind, and time-bounded. Return it verbatim to your Flutter app.
 
+### Trusted partner login
+
+If your backend has already verified the user's email, add an optional `user: { email }` to the same signed request. The plugin then signs the user in to OnramperID without the email code.
+
+```json
+{ "scope": ["quotes:read", "checkout:write"], "user": { "email": "jane@example.com" } }
+```
+
+- Send the email from your **own verified user record**, never from a value the app sent to your endpoint.
+- A user who changes their email must verify it again before you send the new address.
+- Sessions you mint for the `sessionExpirationHandler` are new sessions: send `user.email` again.
+- When `user` is present, the response also carries `trustedLogin: "bound" | "unavailable"`. `"unavailable"` means the session was created but sign-in stays the normal flow. You don't need to return it to the app; it's useful in your own logs.
+- Trusted login is off by default and enabled per integration by Onramper. Until it is, every session reports `"unavailable"`.
+- When your app's signed-in user changes, the app must call `signOut()`, then create and initialize a new `OnramperClient` with a session minted for the new user. See [Lifecycle](GETTING_STARTED.md#10-lifecycle).
+
 ## Reference implementation (Node.js + Fastify)
 
 ```ts

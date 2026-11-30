@@ -4,6 +4,62 @@ All notable changes to this project are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 and the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 1.4.1 — Parity with OnramperSDK for iOS 1.4.1
+
+Bundles [OnramperSDK](https://github.com/onramper/onramper-ios) **v1.4.1**
+(previously v1.3.1). Version 1.4.0 of this plugin was not released
+separately; its changes are included here. No Dart API changed.
+
+### Before you upgrade
+
+- **Run `pod install` and rebuild.** A Dart-only update cannot replace the
+  bundled iOS SDK.
+- **Hold your own modals and re-quotes while a checkout is running.** The SDK
+  can now present its login sheet and the MoonPay or Coinbase Apple Pay sheet
+  invisibly while Buy spins. Your screen stays interactive, but it can't
+  present its own sheet or modal until that sheet appears or closes, and a new
+  `getCheckoutRequirements` call cancels the running checkout. Wait while
+  `client.state.kind` is `authenticating`, `finalizing` or `rendering`.
+
+### Included from iOS SDK 1.4.0 and 1.4.1
+
+- **1.4.0: Trusted partner login.** If your backend has already verified the
+  user's email, add `user: { email }` to the signed
+  `POST /v2/partners/{apiKey}/client-sessions` request. On Buy, the SDK signs
+  the user in to OnramperID without the email code: in the best case with no
+  login UI at all, otherwise with only the OnramperID "additional info" form.
+  The response then carries `trustedLogin: "bound" | "unavailable"`. Onramper
+  enables it per integration; until then, and on any failure, sign-in stays
+  the normal flow. No app code changes. See
+  [Backend session endpoint](https://github.com/onramper/onramper-flutter/blob/master/doc/BACKEND_SESSION_ENDPOINT.md#trusted-partner-login).
+- **1.4.0: `signOut()` does more.** It also clears the OnramperID web session,
+  so the next sign-in doesn't offer to continue as the previous user, and
+  turns trusted login off for that client. When your app's signed-in user
+  changes, call `signOut()`, then create and initialize a new client with a
+  session minted for the new user.
+- **1.4.0: Sign-in reliability.** The login sheet shows "Couldn't load
+  sign-in" with Retry and Close when the OnramperID page can't load, closes
+  when OnramperID ends sign-in with an error, and a stalled sign-in fails
+  after 15 seconds instead of leaving Buy spinning.
+- **1.4.1: Smoother MoonPay Apple Pay.** When MoonPay has no payment
+  disclosures to show, Buy opens the native Apple Pay sheet directly. The
+  checkout sheet stays invisible until MoonPay needs the user (for example
+  3-D Secure) or there is a result to show. Coinbase Apple Pay also keeps its
+  sheet invisible until needed.
+
+### Fixed
+
+- **The checkout button attaches to the screen that shows it.** It used to
+  attach to the top-most presented view controller, which can be a sheet the
+  SDK presents invisibly; a button mounted then could fail to present its own
+  sheets.
+
+### Example app
+
+- Settings has a **Trusted partner login** email with "Apply & restart
+  session" and the last result.
+- Settings and the form are locked while a checkout is running.
+
 ## 1.3.1 — Parity with OnramperSDK for iOS 1.3.1
 
 Bundles [OnramperSDK](https://github.com/onramper/onramper-ios) **v1.3.1**

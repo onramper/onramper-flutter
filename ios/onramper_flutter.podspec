@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'onramper_flutter'
-  s.version          = '1.3.1'
+  s.version          = '1.4.1'
   s.summary          = 'Flutter plugin wrapping OnramperSDK (iOS).'
   s.description      = 'iOS-only Flutter plugin for the Onramper crypto on-ramp.'
   s.homepage         = 'https://github.com/onramper/onramper-flutter'
@@ -27,16 +27,14 @@ Pod::Spec.new do |s|
   # to internal). Sources for a token, in order: $ONRAMPER_IOS_READ_TOKEN,
   # $GITHUB_TOKEN, `gh auth token`.
   #
-  # To bump the SDK version, update ONRAMPER_SDK_VERSION,
-  # ONRAMPER_SDK_ASSET_ID (from
-  # `gh api repos/onramper/onramper-ios/releases/tags/<tag>` -> assets[0].id),
-  # and ONRAMPER_SDK_SHA256 (from the same response's assets[0].digest, minus
-  # the `sha256:` prefix).
+  # To bump the SDK version, run `dart run tool/bump_ios.dart <X.Y.Z>` from
+  # the repo root. It sets ONRAMPER_SDK_VERSION, ONRAMPER_SDK_ASSET_ID and
+  # ONRAMPER_SDK_SHA256 from the onramper-ios release.
   s.prepare_command = <<~CMD
     set -euo pipefail
-    ONRAMPER_SDK_VERSION="v1.3.1"
-    ONRAMPER_SDK_ASSET_ID="616083788"
-    ONRAMPER_SDK_SHA256="c003eb348062fb755d3de304f1f7ea4f1a7253192fa7e33adb794f2ce1d90d6a"
+    ONRAMPER_SDK_VERSION="v1.4.1"
+    ONRAMPER_SDK_ASSET_ID="692683833"
+    ONRAMPER_SDK_SHA256="a4b708ead056a7943616400c533d6b3294f67054b90ea79957d52ad125d11521"
     FRAMEWORKS_DIR="Frameworks"
     XCFRAMEWORK_DIR="$FRAMEWORKS_DIR/OnramperSDK.xcframework"
     VERSION_STAMP="$FRAMEWORKS_DIR/.version"

@@ -43,7 +43,7 @@ Add the plugin to your app's `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  onramper_flutter: ^1.3.1
+  onramper_flutter: ^1.4.1
 ```
 
 Or pin a specific tag (useful for preview releases before they reach pub.dev):
@@ -53,7 +53,7 @@ dependencies:
   onramper_flutter:
     git:
       url: https://github.com/onramper/onramper-flutter.git
-      ref: v1.3.1
+      ref: v1.4.1
 ```
 
 Then fetch packages and pods:
@@ -129,6 +129,10 @@ await client.initialize(
 The constructor starts native configuration exactly once and stores the setup future. `initialize()` and other setup-dependent calls await it internally; no separate `configure()` call or delay is needed. A setup failure is retained and thrown by dependent methods, without an unhandled configuration future. Call and await `initialize()` once per client for normal startup, before requesting a checkout; awaiting setup does not initialize a session for you.
 
 `initialize` performs App Attest, exchanges the bootstrap token for a DPoP-bound session, and prepares all subsequent backend calls. After it resolves, `client.state.kind` is `OnramperStateKind.ready`.
+
+### Trusted partner login (optional)
+
+If your backend has already verified the user's email, it can add `user: { email }` to the signed session request. On Buy, the user is then signed in to OnramperID without the email code: in the best case there is no login UI at all, and if profile fields are missing only the OnramperID "additional info" form appears. No app code changes are needed; see [Backend session endpoint](doc/BACKEND_SESSION_ENDPOINT.md#trusted-partner-login) for the request and the rules. Onramper enables it per integration, and on any failure the normal sign-in appears. When your app's signed-in user changes, follow [Lifecycle](#10-lifecycle-reset-signout-cancelpreparedintent-dispose).
 
 ## 5. Get a quote and prepare checkout
 
@@ -217,6 +221,8 @@ Tapping the button drives the native checkout flow internally:
 The button sizes itself to its native content — the Buy button plus any Terms of Service text and provider payment disclosures (for example MoonPay's, shown next to the Apple Pay button and not hideable). Don't wrap it in a fixed-height container.
 
 The button owns the whole loop — no `presentCheckout()` call is needed. Both `client` (a `ChangeNotifier`) and `client.events` (a `Stream<CheckoutEvent>`) emit updates throughout, so the rest of your UI can react in parallel.
+
+While Buy spins, the SDK can present a sheet invisibly: the OnramperID login sheet during trusted login (up to about 15 seconds), and the MoonPay or Coinbase Apple Pay sheet until it needs the user (for example for 3-D Secure). Your screen stays interactive meanwhile, but it can't present its own sheet or modal until that sheet appears or closes, and a new `getCheckoutRequirements` call cancels the running checkout. Hold both while `client.state.kind` is `authenticating`, `finalizing` or `rendering`.
 
 ## 7. Observe state and events
 
@@ -411,7 +417,7 @@ The native button's label text ("Buy") is fixed by the SDK and not currently ove
 ## 10. Lifecycle: reset, signOut, cancelPreparedIntent, dispose
 
 - **`client.reset()`** clears cached checkout state on both sides of the bridge, including `currentTransactionId` (read it first). Call it before starting a fresh `getCheckoutRequirements` with inputs that aren't a continuation of the previous flow (e.g., user navigated back and changed the amount). After reset the client returns to `OnramperStateKind.ready` and is immediately reusable.
-- **`client.signOut()`** wipes cached OnramperID (OIDC) tokens. Distinct from `reset()`: the partner session (DPoP key + session token) is preserved, but the next checkout that requires identity re-prompts the login sheet. Call this from an "Sign out" button in your app.
+- **`client.signOut()`** wipes cached OnramperID (OIDC) tokens. Distinct from `reset()`: the partner session (DPoP key + session token) is preserved, but the next checkout that requires identity re-prompts the login sheet. Call this from an "Sign out" button in your app. It also clears the OnramperID web session and turns trusted partner login off for this client. **When your app's signed-in user changes**, call `signOut()`, dispose the client, and create and initialize a new one with a session minted for the new user (with their `user.email` if you use trusted login).
 - **`client.cancelPreparedIntent(buttonHandle)`** drops a specific stored native checkout button by handle without tearing down the client. Useful when your UI navigates away from a prepared intent without ever showing the button — call this on the previous `requirements.buttonHandle` so the native resources are released promptly.
 - **`client.dispose()`** — waits for pending setup and attempts native cleanup even if setup failed. Repeated calls return the same future and share its success or failure; cleanup runs once. Both stream closes are initiated without waiting for paused subscribers, and `super.dispose()` always runs, even if native cleanup fails. Native cleanup platform failures throw `OnramperError`. Callbacks are detached and late callbacks ignored; if a newer client has been created since, its callbacks and native client are left in place. Subsequent setup-dependent methods throw `clientDisposed`; `reset()`, `signOut()` and `cancelPreparedIntent()` do nothing. Await disposal when possible; Flutter's synchronous `State.dispose()` must attach an error handler to the returned future.
 - **Do not** instantiate a new `OnramperClient` for each checkout intent. One client per app session is the intended lifecycle; `reset()` exists precisely so you don't have to recreate it.

@@ -77,7 +77,7 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
 
   /// Version of this Flutter plugin. `X.Y.Z` bundles native OnramperSDK
   /// `X.Y.Z`.
-  static const String wrapperVersion = '1.3.1';
+  static const String wrapperVersion = '1.4.1';
 
   /// Version of the bundled native OnramperSDK (e.g. "1.3.1"). Works without a
   /// client instance. Useful for diagnostics and support screens.
@@ -236,9 +236,13 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
 
   /// Signs out of OnramperID. Distinct from [reset]: the partner session
   /// (DPoP key + session token) is preserved so a subsequent checkout can
-  /// re-use the same native client, but any cached OIDC tokens are wiped and
-  /// the user will be re-prompted to log in on the next checkout that
-  /// requires identity.
+  /// re-use the same native client, but any cached OIDC tokens and the
+  /// OnramperID web session are cleared, and the user will be re-prompted to
+  /// log in on the next checkout that requires identity.
+  ///
+  /// Also turns trusted partner login off for this client. When your app's
+  /// signed-in user changes, create and initialize a new client with a
+  /// session minted for the new user.
   Future<void> signOut() async {
     _tosRequirements = null;
     _lastError = null;
