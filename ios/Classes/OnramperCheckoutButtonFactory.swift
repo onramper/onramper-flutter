@@ -107,15 +107,8 @@ private final class CheckoutButtonContainerView: UIView {
             hc.view.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
         hostingController = hc
-        // Race guard: if the view entered a window before mountButton() completed,
-        // willMove(toWindow:) fired without a hostingController and couldn't attach.
-        // Attach now if we are already in a window.
-        if let currentWindow = window,
-           let parent = currentWindow.rootViewController?.topMostPresentedViewController(),
-           hc.parent == nil {
-            parent.addChild(hc)
-            hc.didMove(toParent: parent)
-        }
+        // Race guard: the view may have entered a window before mountButton() completed.
+        attachIfNeeded()
     }
 
     @MainActor
@@ -124,21 +117,26 @@ private final class CheckoutButtonContainerView: UIView {
         sizing.onHeightChanged(height: Double(value)) { _ in }
     }
 
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        attachIfNeeded()
+    }
+
     override func willMove(toWindow newWindow: UIWindow?) {
         super.willMove(toWindow: newWindow)
-        guard let hc = hostingController else { return }
-        if newWindow != nil {
-            // Attach to nearest VC so sheets can present over the app.
-            // Guard against double-attachment in case mountButton() already attached.
-            if hc.parent == nil,
-               let parent = newWindow?.rootViewController?.topMostPresentedViewController() {
-                parent.addChild(hc)
-                hc.didMove(toParent: parent)
-            }
-        } else {
-            hc.willMove(toParent: nil)
-            hc.removeFromParent()
-        }
+        guard newWindow == nil, let hc = hostingController else { return }
+        hc.willMove(toParent: nil)
+        hc.removeFromParent()
+    }
+
+    /// Attaches to the view controller that owns this view, not the window's
+    /// top-most presented one: that can be a sheet the SDK presents invisibly,
+    /// and a button attached to it can't present its own sheets once it closes.
+    private func attachIfNeeded() {
+        guard window != nil, let hc = hostingController, hc.parent == nil,
+              let parent = owningViewController else { return }
+        parent.addChild(hc)
+        hc.didMove(toParent: parent)
     }
 }
 
@@ -158,10 +156,14 @@ private struct CheckoutContentHeightKey: PreferenceKey {
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }
 
-private extension UIViewController {
-    func topMostPresentedViewController() -> UIViewController {
-        var top: UIViewController = self
-        while let presented = top.presentedViewController { top = presented }
-        return top
+extension UIView {
+    /// The nearest view controller in the responder chain.
+    var owningViewController: UIViewController? {
+        var responder = next
+        while let current = responder {
+            if let controller = current as? UIViewController { return controller }
+            responder = current.next
+        }
+        return nil
     }
 }
