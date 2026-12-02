@@ -19,9 +19,7 @@ separately; their changes are included here.
   first build. With it off, `pod install` downloads it as before. Either way,
   rebuild after upgrading.
 - **Stripe's iOS SDK version.** With Swift Package Manager on, the plugin
-  includes Stripe's iOS SDK (exactly 26.15.1) for the Stripe checkout. Another
-  library that brings Stripe's iOS SDK through Swift Package Manager, such as
-  `flutter_stripe`, must use the same version.
+  includes Stripe's iOS SDK (exactly 26.15.1) for the Stripe checkout.
 - **Hold your own modals and re-quotes while a checkout is running.** The SDK
   can now present its login sheet and the MoonPay, Coinbase or Stripe sheets
   invisibly while Buy spins. Your screen stays interactive, but it can't

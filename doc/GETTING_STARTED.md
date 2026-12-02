@@ -512,7 +512,7 @@ Once paid, the checkout reports `paymentPending`, then `completed` when the USDC
 
 With CocoaPods, `enableStripeCheckout` throws `OnramperError` with kind `configurationError` (support code `FLUTTER-STRIPE-NEEDS-SPM`). `setStripeLinkSignInOverride` forces the Link sign-in order in demo and QA builds; production apps don't call it.
 
-**Other Stripe libraries.** Stripe's iOS SDK comes from Swift Package Manager, pinned to exactly the version the iOS SDK uses (26.15.1). Swift Package Manager allows one version of a package per app, so another library that brings Stripe's iOS SDK through Swift Package Manager, such as `flutter_stripe`, must use the same version. Using both Stripe checkouts in one app is not supported yet.
+**Other Stripe libraries.** With Swift Package Manager, the plugin pins Stripe's iOS SDK to exactly the version the iOS SDK uses (26.15.1), and an app can have only one version of it. `flutter_stripe` pins a different version, so an app that uses `flutter_stripe` currently needs Swift Package Manager off; the Stripe checkout then isn't available. Using both Stripe checkouts in one app is not supported yet.
 
 ---
 
