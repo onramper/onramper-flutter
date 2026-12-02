@@ -172,6 +172,13 @@ class _BuyCryptoScreenState extends State<BuyCryptoScreen> {
         OnramperStateKind.rendering
       }.contains(_demo.sdkState);
 
+  // A new quote also cancels a Stripe checkout that is paid but not yet
+  // delivered, so the form stays locked until it completes or is reset.
+  bool get _formLocked =>
+      _checkoutInFlight ||
+      _demo.status == InitStatus.ready &&
+          _demo.sdkState == OnramperStateKind.paymentPending;
+
   void _openSettings() => showPageSheet<void>(
         context,
         builder: (_) => SettingsSheet(
@@ -201,7 +208,7 @@ class _BuyCryptoScreenState extends State<BuyCryptoScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: spaced(16, [
                   AbsorbPointer(
-                    absorbing: _checkoutInFlight,
+                    absorbing: _formLocked,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: spaced(16, [
@@ -256,8 +263,9 @@ class _BuyCryptoScreenState extends State<BuyCryptoScreen> {
                                 SegmentOption(id, label)
                             ],
                             value: _form.onramp,
-                            onChanged: (v) =>
-                                _setForm(_form.copyWith(onramp: () => v)),
+                            onChanged: (v) => _setForm(v == 'stripe'
+                                ? _form.withStripePreset()
+                                : _form.copyWith(onramp: () => v)),
                           ),
                         ]),
                         PrefillCard(

@@ -137,6 +137,25 @@ class _SettingsSheetState extends State<SettingsSheet> {
                   ],
                 ),
                 DemoCard(
+                  title: 'Stripe Link sign-in',
+                  footer: 'Order of the Link sign-in in the Stripe checkout. '
+                      'Partner follows Onramper\'s setting; the others force '
+                      'one order for testing.',
+                  children: [
+                    Segmented<StripeLinkSignIn?>(
+                      options: const [
+                        SegmentOption(null, 'Partner'),
+                        SegmentOption(
+                            StripeLinkSignIn.beforePayment, 'Link first'),
+                        SegmentOption(
+                            StripeLinkSignIn.afterPayment, 'Apple Pay first'),
+                      ],
+                      value: demo.stripeLinkSignIn,
+                      onChanged: demo.setStripeLinkSignIn,
+                    ),
+                  ],
+                ),
+                DemoCard(
                   title: 'Trusted partner login',
                   footer: 'Mints the demo session with this email as '
                       'user.email, so the SDK signs that user in to '

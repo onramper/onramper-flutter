@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:onramper_flutter/onramper_flutter.dart';
 import 'package:onramper_flutter/src/platform/pigeon.g.dart';
@@ -72,6 +73,14 @@ List<String> lines(DemoController c) =>
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  const stripeChannel = MethodChannel('onramper_flutter_stripe');
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  // The Stripe package is installed unless a test removes this.
+  setUp(() => messenger.setMockMethodCallHandler(stripeChannel, (_) async {
+        return null;
+      }));
+  tearDown(() => messenger.setMockMethodCallHandler(stripeChannel, null));
 
   test('initializes with dark theme, debug logging and RN log lines', () async {
     final rig = Rig();
@@ -174,6 +183,44 @@ void main() {
     expect(c.isSwitching, isFalse);
     expect(lines(c), contains('switching environment → production'));
     expect(lines(c), contains('[production] SDK initialized'));
+    c.dispose();
+  });
+
+  test('turns the Stripe checkout on before initialize', () async {
+    final rig = Rig();
+    final stripe = <MethodCall>[];
+    messenger.setMockMethodCallHandler(stripeChannel, (call) async {
+      stripe.add(call);
+      rig.journal.add('stripe.${call.method}');
+      return null;
+    });
+    final c = rig.build();
+    await settle();
+    expect(rig.journal, [
+      'h0.configure',
+      'stripe.enable',
+      'stripe.setLinkSignInOverride',
+      'h0.initialize',
+    ]);
+    expect(stripe.first.arguments, {
+      'merchantIdentifier': 'merchant.com.onramper.stripe',
+      'merchantName': null
+    });
+
+    await c.setStripeLinkSignIn(StripeLinkSignIn.afterPayment);
+    expect(c.stripeLinkSignIn, StripeLinkSignIn.afterPayment);
+    expect(stripe.last.arguments, 'after_payment');
+    c.dispose();
+  });
+
+  test('without the Stripe package the demo initializes anyway', () async {
+    messenger.setMockMethodCallHandler(stripeChannel, null);
+    final rig = Rig();
+    final c = rig.build();
+    await settle();
+    expect(c.status, InitStatus.ready);
+    expect(
+        lines(c), contains('Stripe checkout unavailable: configurationError'));
     c.dispose();
   });
 

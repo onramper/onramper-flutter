@@ -23,12 +23,15 @@ class QuoteCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = DemoTheme.of(context);
     final f = fiat.toUpperCase();
+    // The Stripe checkout's Apple Pay total, fees included.
+    final total = quote.providerContext?['sourceTotalAmount'];
     final rows = <(String, String)>[
       ('You pay', '${formatAmount(amount)} $f'),
       ('You receive', '${formatAmount(quote.payout)} $cryptoSymbol'),
       ('Rate', '1 $cryptoSymbol ≈ ${formatAmount(quote.rate)} $f'),
       ('Network fee', '${formatAmount(quote.networkFee)} $f'),
       ('Transaction fee', '${formatAmount(quote.transactionFee)} $f'),
+      if (total is ProviderJSONString) ('Apple Pay total', '${total.value} $f'),
       if (quote.ramp.isNotEmpty) ('Provider', quote.ramp.toUpperCase()),
     ];
     return DemoCard(title: 'Quote', gap: 8, children: [

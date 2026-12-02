@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:onramper_flutter/onramper_flutter.dart';
 
+import '../config/catalog.dart';
 import '../config/environments.dart';
 import '../logging/event_log.dart';
 import '../utils/format.dart';
@@ -64,6 +65,7 @@ class DemoController extends ChangeNotifier {
   DemoEnvironment? _switchTarget;
   String _trustedLoginEmail = '';
   TrustedLogin? _trustedLogin;
+  StripeLinkSignIn? _stripeLinkSignIn;
 
   int _run = 0;
   OnramperClient? _client;
@@ -98,6 +100,22 @@ class DemoController extends ChangeNotifier {
   /// Result reported for the current run's session; `null` until minted or
   /// when no email was sent.
   TrustedLogin? get trustedLogin => _trustedLogin;
+
+  /// Link sign-in order forced in the Stripe checkout; `null` follows
+  /// Onramper's setting for the partner.
+  StripeLinkSignIn? get stripeLinkSignIn => _stripeLinkSignIn;
+
+  Future<void> setStripeLinkSignIn(StripeLinkSignIn? order) async {
+    _stripeLinkSignIn = order;
+    _notify();
+    final client = _client;
+    if (client == null) return;
+    try {
+      await client.setStripeLinkSignInOverride(order);
+    } on OnramperError catch (e) {
+      _log(EventLevel.error, 'Stripe Link sign-in: ${e.message}');
+    }
+  }
 
   void retry() => _startRun();
 
@@ -228,6 +246,8 @@ class DemoController extends ChangeNotifier {
       );
       _owned = client;
       _listen(client);
+      await _enableStripe(client);
+      if (!_isCurrent(run)) return;
       await client.initialize(
           sessionId: session.sessionId, sessionToken: session.sessionToken);
       if (!_isCurrent(run)) return;
@@ -247,6 +267,17 @@ class DemoController extends ChangeNotifier {
       _log(EventLevel.error, 'init failed: ${d.code} — ${d.message}');
       _finishSwitch();
       _notify();
+    }
+  }
+
+  /// RN `useOnramper`: the Stripe checkout is turned on before initialize.
+  /// Without the Stripe package the demo carries on without it.
+  Future<void> _enableStripe(OnramperClient client) async {
+    try {
+      await client.enableStripeCheckout(merchantIdentifier: stripeMerchantId);
+      await client.setStripeLinkSignInOverride(_stripeLinkSignIn);
+    } on OnramperError catch (e) {
+      _log(EventLevel.info, 'Stripe checkout unavailable: ${e.kind.name}');
     }
   }
 

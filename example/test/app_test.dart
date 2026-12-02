@@ -32,7 +32,13 @@ void main() {
   late List<FakeHost> hosts;
   late List<OnramperClient> clients;
 
+  const stripeChannel = MethodChannel('onramper_flutter_stripe');
+  TestDefaultBinaryMessenger messenger() =>
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  tearDown(() => messenger().setMockMethodCallHandler(stripeChannel, null));
+
   setUp(() async {
+    messenger().setMockMethodCallHandler(stripeChannel, (_) async => null);
     SharedPreferences.setMockInitialValues({});
     settings = await LogSettings.load();
     store = FakeLogFileStore();
@@ -267,6 +273,7 @@ void main() {
     for (final text in [
       'Settings',
       'Environment',
+      'Stripe Link sign-in',
       'Trusted partner login',
       'Clear local sessions',
       'Appearance',

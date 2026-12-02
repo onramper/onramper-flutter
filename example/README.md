@@ -12,7 +12,6 @@ Prerequisites: real iOS device, Xcode 26+, bundle ID registered with Onramper.
 ```bash
 cd example
 flutter pub get
-cd ios && pod install && cd ..
 # Copy the env template and fill in your credentials:
 cp .env.example .env
 flutter run --dart-define-from-file=.env --release
@@ -34,9 +33,23 @@ Use `--release` (not `--debug`) — the Flutter debug overlay renders over the n
   (400 ms after typing stops); a response for older inputs is dropped. If the
   SDK fails before checkout is finalized, **Get a new quote** replaces the
   checkout button
-- **Crypto** tiles (BTC / ETH / SOL) with predefined demo wallets, editable
-  **wallet** and **amount**, **USD / EUR / GBP**, **Apple Pay / Revolut Pay**,
-  and an **Onramp** filter (Any, MoonPay, Paybis, Coinbase Pay → `onlyOnramps`)
+- **Crypto** tiles (BTC / ETH / SOL / USDC on Solana) with predefined demo
+  wallets, editable **wallet** and **amount**, **USD / EUR / GBP**, **Apple
+  Pay / Revolut Pay**, and an **Onramp** filter (Any, MoonPay, Paybis,
+  Coinbase Pay, Stripe → `onlyOnramps`)
+- **Stripe checkout:** the app adds `onramper_flutter_stripe` and calls
+  `enableStripeCheckout` before `initialize`. Picking **Stripe** sets the only
+  route it supports (USD to USDC on Solana, 25 USD, Apple Pay, California); the
+  quote card shows the Apple Pay total. It needs the Apple Pay merchant
+  `merchant.com.onramper.stripe` on the app ID, Stripe's set-up for the bundle
+  ID, and a physical iPhone
+- **Settings → Stripe Link sign-in:** Partner (Onramper's setting), Link first
+  or Apple Pay first (`setStripeLinkSignInOverride`)
+- **Settings → Trusted partner login:** an email sent as `user.email` when the
+  demo session is minted; **Apply & restart session** signs out and
+  re-initializes, and the result (bound / unavailable / off) is shown
+- Settings and the form are locked while a checkout is running, and the form
+  also while a payment is pending
 - **Override country and state** (off by default — the backend infers them);
   US/ES/NL/GR, with a US state picker
 - **Prefill** (collapsed, off by default): first/last name, phone, and an
@@ -65,9 +78,15 @@ Use `--release` (not `--debug`) — the Flutter debug overlay renders over the n
 - **Settings → About:** plugin and SDK versions, environment, bundle ID and
   team ID (useful for App Attest allowlist checks)
 
-`pubspec.yaml` points `onramper_flutter` at this checkout through
-`dependency_overrides` (`path: ../`) so the app always runs the local plugin
-code. The override is removed when a release is published.
+`pubspec.yaml` points `onramper_flutter` and `onramper_flutter_stripe` at this
+checkout through `dependency_overrides` so the app always runs the local plugin
+code. The overrides are removed when a release is published.
+
+The app builds with Swift Package Manager (Flutter 3.44+). Flutter adds a
+reference to the plugin's Swift package to the example's Xcode project; ours
+points at `ios/onramper_flutter/Sources` instead of the package, because Xcode
+rejects the package reference when the repository folder isn't named
+`onramper_flutter`. Keep it that way.
 
 For the full integration walkthrough, see the
 [integration guide](https://github.com/onramper/onramper-flutter/blob/master/integration-guide-flutter.md).

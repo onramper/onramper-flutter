@@ -1,21 +1,15 @@
 PODS:
   - Flutter (1.0.0)
-  - onramper_flutter (1.4.1):
-    - Flutter
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
-  - onramper_flutter (from `.symlinks/plugins/onramper_flutter/ios`)
 
 EXTERNAL SOURCES:
   Flutter:
     :path: Flutter
-  onramper_flutter:
-    :path: ".symlinks/plugins/onramper_flutter/ios"
 
 SPEC CHECKSUMS:
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
-  onramper_flutter: b46e2e592d368f3547ef1613b2b9fd54e65b9e9d
 
 PODFILE CHECKSUM: 2680438c063c8bf399632008d04cd53986f5cf1f
 
