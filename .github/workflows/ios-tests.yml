@@ -31,3 +31,20 @@ jobs:
           test -d ios/Frameworks/OnramperSDK.xcframework
       - name: pod lib lint
         run: pod lib lint ios/onramper_flutter.podspec --allow-warnings
+
+  spm-build:
+    # Builds the example as a Swift package app with the Stripe checkout and
+    # checks Xcode embeds OnramperSDK's dynamic framework.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+      - run: flutter build ios --no-codesign --release
+        working-directory: example
+      - name: OnramperSDK.framework is embedded once
+        run: |
+          COUNT=$(find example/build/ios/iphoneos/Runner.app -name OnramperSDK.framework -type d | wc -l)
+          [ "$COUNT" -eq 1 ] || { echo "::error::Found $COUNT OnramperSDK.framework in Runner.app, expected 1."; exit 1; }

@@ -4,6 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 // Execute the actual workflow run blocks against disposable release files.
 // curl is replaced so these tests cannot access or publish to a service.
+// v1.3.1 as an annotated tag: its own object, then the commit it points to.
+const _tagObject = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+const _tagCommit = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+
 void main() {
   final workflow = File('.github/workflows/release.yml').readAsStringSync();
   String step(String name) {
@@ -17,7 +21,10 @@ void main() {
   }
 
   Future<ProcessResult> validate(String version,
-      {String? nativeVersion, String? podVersion, String? changelog}) async {
+      {String? nativeVersion,
+      String? podVersion,
+      String? changelog,
+      String revision = _tagCommit}) async {
     final fixture = Directory.systemTemp.createTempSync('release-validation-');
     addTearDown(() => fixture.deleteSync(recursive: true));
     Directory('${fixture.path}/ios').createSync();
@@ -28,6 +35,21 @@ void main() {
       "s.version = '${podVersion ?? version.replaceAll('+', '.')}'\n"
       'ONRAMPER_SDK_VERSION="v${nativeVersion ?? '1.3.1'}"\n',
     );
+    for (final dir in [
+      'ios/onramper_flutter',
+      'onramper_flutter_stripe/ios/onramper_flutter_stripe',
+    ]) {
+      Directory('${fixture.path}/$dir').createSync(recursive: true);
+      File('${fixture.path}/$dir/Package.swift').writeAsStringSync(
+          '.package(url: "https://github.com/onramper/onramper-ios", '
+          'revision: "$revision"),\n');
+    }
+    final git = File('${fixture.path}/bin/git')
+      ..writeAsStringSync('#!/bin/bash\n'
+          '[[ "\$1 \$2" == "ls-remote https://github.com/onramper/onramper-ios" ]] || exit 2\n'
+          '[[ "\$*" == *refs/tags/v1.3.1* ]] || exit 0\n'
+          'printf "$_tagObject\\trefs/tags/v1.3.1\\n$_tagCommit\\trefs/tags/v1.3.1^{}\\n"\n');
+    await Process.run('chmod', ['+x', git.path]);
     File('${fixture.path}/CHANGELOG.md')
         .writeAsStringSync(changelog ?? '## $version — Release\n');
     final curl = File('${fixture.path}/bin/curl')
@@ -81,4 +103,10 @@ void main() {
       expect(result.exitCode, isNot(0));
     });
   }
+
+  test('release fails when a Swift package pins another commit', () async {
+    final result = await validate('1.3.1', revision: _tagObject);
+    expect(result.exitCode, isNot(0));
+    expect(result.stdout, contains("doesn't pin onramper-ios v1.3.1"));
+  });
 }
