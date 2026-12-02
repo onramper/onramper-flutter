@@ -59,7 +59,7 @@ Add the plugin to `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  onramper_flutter: ^1.4.1
+  onramper_flutter: ^1.6.0
 ```
 
 Or pin a specific tag (useful for preview releases before they reach pub.dev):
@@ -69,7 +69,7 @@ dependencies:
   onramper_flutter:
     git:
       url: https://github.com/onramper/onramper-flutter.git
-      ref: v1.4.1
+      ref: v1.6.0
 ```
 
 Fetch packages and install pods:
@@ -490,6 +490,34 @@ void dispose() {
   super.dispose();
 }
 ```
+
+---
+
+## Stripe checkout (experimental)
+
+A native Stripe checkout inside the normal flow: USD to USDC on Solana, Ethereum or Base, paid with Apple Pay, for customers in the US outside New York, up to 100 USD per purchase before fees. It is off until your app turns it on.
+
+1. **Set up.** Stripe and Onramper set the checkout up for your app first (Stripe's onboarding for your app, and the Stripe provider on your Onramper account). Ask your Onramper contact.
+2. **Add the package.** It needs Swift Package Manager, on by default from Flutter 3.44:
+   ```yaml
+   dependencies:
+     onramper_flutter: ^1.6.0
+     onramper_flutter_stripe: ^1.6.0
+   ```
+3. **Add the capabilities** on the Runner target: **Apple Pay** with a merchant ID set up with Stripe, and **App Attest** with `com.apple.developer.devicecheck.appattest-environment` set to `production` (Stripe rejects `development`). It needs a physical iPhone.
+4. **Turn it on** once, before the first checkout:
+   ```dart
+   await client.enableStripeCheckout(merchantIdentifier: 'merchant.com.example');
+   ```
+5. **Request it** with `onlyOnramps: ['stripe']` in `getCheckoutRequirements`.
+
+After Buy, the Apple Pay sheet opens on its own. First-time users then create or sign in to a Link account (Stripe's checkout account) and may be asked to verify their identity; returning users sign in to Link before Apple Pay. The total Apple Pay charges, fees included, is `quote.providerContext?['sourceTotalAmount']` (a `ProviderJSONString`).
+
+Once paid, the checkout reports `paymentPending`, then `completed` when the USDC is delivered. Don't call `getCheckoutRequirements` in between: it cancels the running checkout. A declined card fails with `paymentFailed`. The Link sign-in is kept for the app session: `reset()` keeps it, `signOut()` logs the user out of Link.
+
+Without `onramper_flutter_stripe`, `enableStripeCheckout` throws `OnramperError` with kind `configurationError`. `setStripeLinkSignInOverride` forces the Link sign-in order in demo and QA builds; production apps don't call it.
+
+**Other Stripe libraries.** Stripe's iOS SDK comes from Swift Package Manager, pinned to exactly the version the iOS SDK uses (26.15.1). Swift Package Manager allows one version of a package per app and resolves this pin for every app that uses `onramper_flutter` with Swift Package Manager on, with or without `onramper_flutter_stripe`. Another library that brings Stripe's iOS SDK through Swift Package Manager, such as `flutter_stripe`, must use the same version. Using both Stripe checkouts in one app is not supported yet.
 
 ---
 

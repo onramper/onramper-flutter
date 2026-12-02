@@ -31,17 +31,20 @@ The release workflow validates these versions and downloads the base SDK asset.
 
 ## Requirements
 
-- Flutter 3.22+, Dart 3.4+.
+- Flutter 3.22+, Dart 3.4+. Xcode 26+.
 - iOS 16+ deployment target.
+- With Swift Package Manager on (the default from Flutter 3.44), the plugin is a Swift package and Xcode downloads OnramperSDK from [onramper-ios](https://github.com/onramper/onramper-ios). With it off, `pod install` downloads it.
 - **App Attest capability** enabled on the Runner target with a `Runner.entitlements` file setting `com.apple.developer.devicecheck.appattest-environment` to `development` (debug) or `production` (release).
 - **Real device** for testing. App Attest is not available on the iOS Simulator; attempting to initialize on a simulator surfaces as `OnramperError(kind: attestationFailed)`.
 - Your app's **bundle identifier registered with Onramper**. Unregistered bundles are rejected server-side with `attestationFailed`.
 
 ## Install
 
+For the experimental Stripe checkout, also add [`onramper_flutter_stripe`](https://github.com/onramper/onramper-flutter/tree/master/onramper_flutter_stripe); see [Stripe checkout](https://github.com/onramper/onramper-flutter/blob/master/doc/GETTING_STARTED.md#stripe-checkout-experimental).
+
 ```yaml
 dependencies:
-  onramper_flutter: ^1.4.1
+  onramper_flutter: ^1.6.0
 ```
 
 Or pin a specific tag (useful for preview releases before they reach pub.dev):
@@ -51,7 +54,7 @@ dependencies:
   onramper_flutter:
     git:
       url: https://github.com/onramper/onramper-flutter.git
-      ref: v1.4.1
+      ref: v1.6.0
 ```
 
 Then:

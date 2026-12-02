@@ -43,7 +43,7 @@ Add the plugin to your app's `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  onramper_flutter: ^1.4.1
+  onramper_flutter: ^1.6.0
 ```
 
 Or pin a specific tag (useful for preview releases before they reach pub.dev):
@@ -53,7 +53,7 @@ dependencies:
   onramper_flutter:
     git:
       url: https://github.com/onramper/onramper-flutter.git
-      ref: v1.4.1
+      ref: v1.6.0
 ```
 
 Then fetch packages and pods:
@@ -438,6 +438,10 @@ void dispose() {
 ```
 
 See `example/lib/main.dart` for a full working example that wires `initialize`, `getCheckoutRequirements`, and the button into a single screen with proper disposal.
+
+## Stripe checkout (experimental)
+
+USD to USDC with Apple Pay through Stripe, for customers in the US outside New York. Add `onramper_flutter_stripe` (Swift Package Manager only), the Apple Pay and App Attest (`production`) capabilities, call `client.enableStripeCheckout(merchantIdentifier: ...)` once, and request `onlyOnramps: ['stripe']`. See [Stripe checkout](doc/GETTING_STARTED.md#stripe-checkout-experimental) for the flow and the limits.
 
 ## 11. Troubleshooting
 
