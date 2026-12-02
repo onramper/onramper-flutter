@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart'
-    show MissingPluginException, PlatformException;
+    show MethodChannel, MissingPluginException, PlatformException;
 
 import 'models/configuration.dart';
 import 'models/errors.dart';
@@ -11,6 +11,7 @@ import 'models/log_record.dart';
 import 'models/prefill.dart';
 import 'models/requirements.dart';
 import 'models/state.dart';
+import 'models/stripe.dart';
 import 'platform/pigeon.g.dart';
 import 'widget/checkout_button_style.dart';
 
@@ -77,7 +78,7 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
 
   /// Version of this Flutter plugin. `X.Y.Z` bundles native OnramperSDK
   /// `X.Y.Z`.
-  static const String wrapperVersion = '1.4.1';
+  static const String wrapperVersion = '1.6.0';
 
   /// Version of the bundled native OnramperSDK (e.g. "1.3.1"). Works without a
   /// client instance. Useful for diagnostics and support screens.
@@ -249,6 +250,55 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
     _currentTransactionId = null;
     await _teardown(_host.signOut);
     if (!_disposed) notifyListeners();
+  }
+
+  /// Turns on the Stripe checkout (experimental): USD to USDC on Solana,
+  /// Ethereum or Base, paid with Apple Pay. Call once, before the first
+  /// checkout, then request `onlyOnramps: ['stripe']`. [merchantIdentifier]
+  /// is your Apple Pay merchant ID set up with Stripe; [merchantName] is shown
+  /// on the Apple Pay sheet (default "Onramper").
+  ///
+  /// Needs the `onramper_flutter_stripe` package and Swift Package Manager;
+  /// without them this throws [OnramperErrorKind.configurationError].
+  Future<void> enableStripeCheckout({
+    required String merchantIdentifier,
+    String? merchantName,
+  }) =>
+      _stripeCall('enable', <String, Object?>{
+        'merchantIdentifier': merchantIdentifier,
+        'merchantName': merchantName,
+      });
+
+  /// Forces the Link sign-in order of the Stripe checkout in demo and QA
+  /// builds; `null` follows Onramper's setting. Production apps don't call
+  /// it. Throws like [enableStripeCheckout] without the Stripe package.
+  Future<void> setStripeLinkSignInOverride(StripeLinkSignIn? order) =>
+      _stripeCall('setLinkSignInOverride', order?.wireName);
+
+  static const _stripeChannel = MethodChannel('onramper_flutter_stripe');
+
+  Future<void> _stripeCall(String method, Object? arguments) async {
+    if (_disposed) throw const OnramperError.clientDisposed();
+    try {
+      await _platformCall(
+          () => _stripeChannel.invokeMethod<void>(method, arguments));
+    } on OnramperError catch (e, stack) {
+      if (e.platformCode != 'missing_plugin') rethrow;
+      Error.throwWithStackTrace(
+        OnramperError(
+          kind: OnramperErrorKind.configurationError,
+          message: "The Stripe checkout isn't installed: add the "
+              'onramper_flutter_stripe package (Swift Package Manager must be '
+              'on) and rebuild the app.',
+          recoverable: false,
+          supportCode: 'FLUTTER-STRIPE-NOT-INSTALLED',
+          cause: e.cause,
+          stackTrace: stack,
+          platformCode: 'missing_plugin',
+        ),
+        stack,
+      );
+    }
   }
 
   /// Drops the native checkout button identified by [buttonHandle] without

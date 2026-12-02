@@ -1,0 +1,4 @@
+# Builds against this repository's onramper_flutter.
+dependency_overrides:
+  onramper_flutter:
+    path: ..

@@ -3,7 +3,7 @@ import 'package:pigeon/pigeon.dart';
 @ConfigurePigeon(PigeonOptions(
   dartOut: 'lib/src/platform/pigeon.g.dart',
   dartOptions: DartOptions(),
-  swiftOut: 'ios/Classes/Pigeon.g.swift',
+  swiftOut: 'ios/onramper_flutter/Sources/onramper_flutter/Pigeon.g.swift',
   swiftOptions: SwiftOptions(),
   dartPackageName: 'onramper_flutter',
 ))
