@@ -10,6 +10,7 @@ class DemoField extends StatelessWidget {
     this.label,
     required this.controller,
     this.mono = false,
+    this.obscure = false,
     this.enabled = true,
     this.placeholder,
     this.keyboardType,
@@ -20,6 +21,7 @@ class DemoField extends StatelessWidget {
   final String? label;
   final TextEditingController controller;
   final bool mono;
+  final bool obscure;
   final bool enabled;
   final String? placeholder;
   final TextInputType? keyboardType;
@@ -39,6 +41,7 @@ class DemoField extends StatelessWidget {
           child: TextField(
             controller: controller,
             enabled: enabled,
+            obscureText: obscure,
             keyboardType: keyboardType,
             autocorrect: false,
             enableSuggestions: false,

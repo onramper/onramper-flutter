@@ -7,8 +7,8 @@ import 'package:http/http.dart' as http;
 import 'package:onramper_flutter/onramper_flutter.dart';
 
 /// Mints demo `sessionId`/`sessionToken` pairs from the selected environment's
-/// Onramper demo endpoint. The bearer token is injected at build time via
-/// `--dart-define`, never hard-coded.
+/// Onramper demo endpoint. The bearer token comes from Settings (Keychain) or,
+/// for local runs, `.env`; it is never hard-coded.
 ///
 /// In production your backend would call
 /// `POST {upstream}/partners/v2/{apiKey}/client-sessions` signed with your
@@ -27,9 +27,7 @@ class SessionTokenService {
   }) async {
     if (authToken.isEmpty) {
       throw const FormatException(
-        'The demo auth token for this environment is not set — add it to '
-        'example/.env (see .env.example).',
-      );
+          'No session token for this environment. Add one in Settings.');
     }
 
     final masked = authToken.length <= 8
@@ -58,6 +56,9 @@ class SessionTokenService {
           'create-session timed out after ${timeout.inSeconds}s');
     }
 
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      throw const SessionTokenRejected();
+    }
     if (response.statusCode != 201) {
       throw HttpException(
         'create-session ${response.statusCode}: ${response.body}',
@@ -84,6 +85,14 @@ class SessionTokenService {
         sessionToken: sessionToken,
         trustedLogin: TrustedLogin.values.asNameMap()[body['trustedLogin']]);
   }
+}
+
+/// The endpoint rotates its token, so a 401/403 almost always means a stale
+/// one.
+class SessionTokenRejected extends HttpException {
+  const SessionTokenRejected()
+      : super(
+            'Session token rejected (likely rotated). Update it in Settings.');
 }
 
 /// Trusted partner login result, reported only when an email was sent.

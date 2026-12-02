@@ -96,6 +96,9 @@ separately; their changes are included here.
 - Settings has a **Trusted partner login** email with "Apply & restart
   session" and the last result.
 - Settings and the form are locked while a checkout is running.
+- Settings has **Session endpoint tokens**: the demo endpoint's token is
+  rotated, so testers can paste a newer one without a new build. It's kept in
+  the Keychain and tried before the one built in from `.env`.
 
 ## 1.3.1 — Parity with OnramperSDK for iOS 1.3.1
 

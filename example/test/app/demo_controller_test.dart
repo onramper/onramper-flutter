@@ -9,6 +9,7 @@ import 'package:onramper_flutter_example/app/session_token_service.dart';
 import 'package:onramper_flutter_example/config/environments.dart';
 
 import '../support/fake_host.dart';
+import '../support/memory_token_store.dart';
 
 const fullDefines = {
   'ONRAMPER_DEV_API_KEY': 'pk_test_dev',
@@ -34,16 +35,24 @@ class Rig {
   Object? mintError;
   int mints = 0;
   final emails = <String?>[];
+  final tokens = <String>[];
+  final tokenStore = MemoryTokenStore();
+  final rejectedTokens = <String>{};
   TrustedLogin? trustedLogin;
   void Function(FakeHost host, int index)? prepareHost;
 
   DemoController build({Map<String, String> defines = fullDefines}) =>
       DemoController(
         defines: defines,
+        tokenStore: tokenStore,
         onSdkLog: (_) {},
         mintSession: (env, {email}) async {
           mints++;
           emails.add(email);
+          tokens.add(env.demoToken);
+          if (rejectedTokens.contains(env.demoToken)) {
+            throw const SessionTokenRejected();
+          }
           await mintGate?.future;
           final error = mintError;
           if (error != null) throw error;
@@ -244,6 +253,83 @@ void main() {
     await settle();
     expect(rig.emails.last, isNull);
     expect(c.trustedLogin, isNull);
+    c.dispose();
+  });
+
+  test('a token saved in Settings wins over the .env one', () async {
+    final rig = Rig();
+    rig.tokenStore.tokens[DemoEnvironment.development] = 'token_saved';
+    final c = rig.build();
+    await settle();
+    expect(c.status, InitStatus.ready);
+    expect(rig.tokens, ['token_saved']);
+    c.dispose();
+  });
+
+  test('a rejected saved token falls back to the built-in one', () async {
+    final rig = Rig()..rejectedTokens.add('token_stale');
+    rig.tokenStore.tokens[DemoEnvironment.development] = 'token_stale';
+    final c = rig.build();
+    await settle();
+    expect(c.status, InitStatus.ready);
+    expect(rig.tokens, ['token_stale', 'token_dev']);
+    expect(lines(c),
+        contains('saved session token rejected, trying the built-in one'));
+    c.dispose();
+  });
+
+  test('a rejected built-in token asks for a new one in Settings', () async {
+    final rig = Rig()..rejectedTokens.add('token_dev');
+    final c = rig.build();
+    await settle();
+    expect(c.status, InitStatus.error);
+    expect(c.initError, contains('Update it in Settings'));
+    expect(rig.tokens, ['token_dev']);
+    c.dispose();
+  });
+
+  test('no session token anywhere is an init error without minting', () async {
+    final rig = Rig();
+    final c = rig.build(
+        defines: {...fullDefines}..remove('ONRAMPER_DEV_DEMO_AUTH_TOKEN'));
+    await settle();
+    expect(c.status, InitStatus.error);
+    expect(c.initError, contains('No session token for Development'));
+    expect(rig.mints, 0);
+    c.dispose();
+  });
+
+  test('changing the active environment token signs out and re-initializes',
+      () async {
+    final rig = Rig();
+    final c = rig.build();
+    await settle();
+
+    await c.setSessionToken(DemoEnvironment.development, ' token_new ');
+    await settle();
+    expect(rig.tokenStore.tokens[DemoEnvironment.development], 'token_new');
+    expect(rig.hosts[0].signOutCalls, 1);
+    expect(rig.tokens, ['token_dev', 'token_new']);
+    expect(c.client, same(rig.clients.last));
+    expect(lines(c).any((l) => l.contains('token_new')), isFalse);
+
+    // Removing it falls back to the .env token.
+    await c.setSessionToken(DemoEnvironment.development, '');
+    await settle();
+    expect(rig.tokenStore.tokens, isEmpty);
+    expect(rig.tokens.last, 'token_dev');
+    c.dispose();
+  });
+
+  test('changing another environment token leaves the session alone', () async {
+    final rig = Rig();
+    final c = rig.build();
+    await settle();
+    await c.setSessionToken(DemoEnvironment.production, 'token_prod_new');
+    await settle();
+    expect(rig.tokenStore.tokens[DemoEnvironment.production], 'token_prod_new');
+    expect(rig.mints, 1);
+    expect(rig.hosts[0].signOutCalls, 0);
     c.dispose();
   });
 

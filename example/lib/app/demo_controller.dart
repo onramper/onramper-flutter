@@ -6,6 +6,7 @@ import 'package:onramper_flutter/onramper_flutter.dart';
 import '../config/catalog.dart';
 import '../config/environments.dart';
 import '../logging/event_log.dart';
+import '../platform/session_token_store.dart';
 import '../utils/format.dart';
 import 'session_token_service.dart';
 
@@ -34,12 +35,14 @@ class DemoController extends ChangeNotifier {
     required OnramperLogHandler onSdkLog,
     EventLog? eventLog,
     Map<String, String> defines = demoDefines,
+    SessionTokenStore tokenStore = const KeychainSessionTokenStore(),
     DemoEnvironment environment = DemoEnvironment.development,
     bool isDark = true,
   })  : _clientFactory = clientFactory,
         _mintSession = mintSession,
         _onSdkLog = onSdkLog,
         _defines = defines,
+        _tokenStore = tokenStore,
         _environment = environment,
         _isDark = isDark,
         eventLog = eventLog ?? EventLog() {
@@ -50,6 +53,7 @@ class DemoController extends ChangeNotifier {
   final SessionMinter _mintSession;
   final OnramperLogHandler _onSdkLog;
   final Map<String, String> _defines;
+  final SessionTokenStore _tokenStore;
   final EventLog eventLog;
 
   DemoEnvironment _environment;
@@ -119,6 +123,35 @@ class DemoController extends ChangeNotifier {
 
   void retry() => _startRun();
 
+  /// The session endpoint token saved in Settings for [environment].
+  Future<String?> savedSessionToken(DemoEnvironment environment) =>
+      _tokenStore.read(environment);
+
+  /// The token built in from `.env` for [environment]; empty when there is
+  /// none.
+  String builtInSessionToken(DemoEnvironment environment) =>
+      environment.resolve(_defines).demoToken;
+
+  /// demo-ios Settings → Session endpoint tokens: saves (or, for a blank
+  /// [token], removes) the token for [environment], for when the built-in one
+  /// has been rotated. For the active environment it signs out and
+  /// re-initializes with the new token.
+  Future<void> setSessionToken(
+      DemoEnvironment environment, String token) async {
+    final trimmed = token.trim();
+    if (trimmed.isEmpty) {
+      await _tokenStore.remove(environment);
+    } else {
+      await _tokenStore.save(environment, trimmed);
+    }
+    _log(EventLevel.info,
+        'session token for ${environment.name} ${trimmed.isEmpty ? 'removed' : 'saved'}');
+    if (environment != _environment || _disposed) return;
+    await _signOut();
+    if (_disposed) return;
+    _startRun();
+  }
+
   void setDarkMode(bool value) {
     if (value == _isDark) return;
     _isDark = value;
@@ -131,15 +164,7 @@ class DemoController extends ChangeNotifier {
     if (target == _environment || _switchTarget != null) return;
     _switchTarget = target;
     _notify();
-    final current = _client;
-    if (current != null) {
-      try {
-        await current.signOut();
-      } catch (e) {
-        final d = describeError(e);
-        _log(EventLevel.error, 'sign out failed: ${d.code} — ${d.message}');
-      }
-    }
+    await _signOut();
     if (_disposed) return;
     _log(EventLevel.info, 'switching environment → ${target.name}');
     _environment = target;
@@ -150,18 +175,21 @@ class DemoController extends ChangeNotifier {
   /// with a session minted for [email] (blank turns trusted login off). A
   /// different user needs a new client, not just a new session.
   Future<void> applyTrustedLoginEmail(String email) async {
-    final current = _client;
-    if (current != null) {
-      try {
-        await current.signOut();
-      } catch (e) {
-        final d = describeError(e);
-        _log(EventLevel.error, 'sign out failed: ${d.code} — ${d.message}');
-      }
-    }
+    await _signOut();
     if (_disposed) return;
     _trustedLoginEmail = email.trim();
     _startRun();
+  }
+
+  Future<void> _signOut() async {
+    final current = _client;
+    if (current == null) return;
+    try {
+      await current.signOut();
+    } catch (e) {
+      final d = describeError(e);
+      _log(EventLevel.error, 'sign out failed: ${d.code} — ${d.message}');
+    }
   }
 
   /// Signs out, resets, then re-initializes with a fresh demo session.
@@ -215,9 +243,33 @@ class DemoController extends ChangeNotifier {
       if (!resolved.isComplete) {
         throw StateError('.env is missing ${resolved.missing.join(', ')}');
       }
+      // A token pasted in Settings is tried first, then the one built in from
+      // `.env`, so a stale saved token doesn't hide a newer build's token.
+      final saved = await _tokenStore.read(env);
+      if (!_isCurrent(run)) return;
+      final tokens = {if (saved != null) saved, resolved.demoToken}
+          .where((t) => t.isNotEmpty)
+          .toList();
+      if (tokens.isEmpty) {
+        throw StateError(
+            'No session token for ${env.label}. Add one in Settings.');
+      }
       // The address itself is never logged, only that one was sent.
       final email = _trustedLoginEmail.isEmpty ? null : _trustedLoginEmail;
-      Future<DemoSession> mint() => _mintSession(resolved, email: email);
+      Future<DemoSession> mint() async {
+        for (final (i, token) in tokens.indexed) {
+          try {
+            return await _mintSession(resolved.withDemoToken(token),
+                email: email);
+          } on SessionTokenRejected {
+            if (i == tokens.length - 1) rethrow;
+            _log(EventLevel.info,
+                'saved session token rejected, trying the built-in one');
+          }
+        }
+        throw StateError('unreachable');
+      }
+
       _log(EventLevel.info, '[${env.name}] minting demo session…');
       final session = await mint();
       if (!_isCurrent(run)) return;

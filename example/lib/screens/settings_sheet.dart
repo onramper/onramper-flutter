@@ -7,6 +7,7 @@ import '../logging/log_file_store.dart';
 import '../logging/log_settings.dart';
 import '../logging/share_log_file.dart';
 import '../platform/ios_diagnostics.dart';
+import '../platform/session_token_store.dart';
 import '../theme/demo_theme.dart';
 import '../utils/format.dart';
 import '../widgets/demo_card.dart';
@@ -43,6 +44,11 @@ class _SettingsSheetState extends State<SettingsSheet> {
   bool _applying = false;
   late final _email =
       TextEditingController(text: widget.demo.trustedLoginEmail);
+  final _token = TextEditingController();
+  late DemoEnvironment _tokenTarget = widget.demo.environment;
+  final _savedTokens = <DemoEnvironment, String?>{};
+  bool _savingToken = false;
+  String? _tokenError;
   String _sdkVersion = '…';
   IosAppIdentifiers? _ids;
 
@@ -60,12 +66,53 @@ class _SettingsSheetState extends State<SettingsSheet> {
               const IosAppIdentifiers(bundleId: 'unknown', teamId: 'unknown'))
           : null,
     );
+    _refreshTokens();
   }
 
   @override
   void dispose() {
     _email.dispose();
+    _token.dispose();
     super.dispose();
+  }
+
+  /// The Keychain isn't observable, so the rows read this snapshot.
+  Future<void> _refreshTokens() async {
+    for (final e in DemoEnvironment.values) {
+      String? token;
+      try {
+        token = await widget.demo.savedSessionToken(e);
+      } catch (_) {
+        token = null;
+      }
+      if (mounted) setState(() => _savedTokens[e] = token);
+    }
+  }
+
+  String _tokenStatus(DemoEnvironment e) {
+    final saved = _savedTokens[e];
+    if (saved != null) return 'Saved · ${maskToken(saved)}';
+    final builtIn = widget.demo.builtInSessionToken(e);
+    return builtIn.isEmpty ? 'Not set' : 'Built in · ${maskToken(builtIn)}';
+  }
+
+  /// A blank [token] removes the saved one.
+  Future<void> _setToken(String token) async {
+    if (_savingToken) return;
+    setState(() {
+      _savingToken = true;
+      _tokenError = null;
+    });
+    try {
+      await widget.demo.setSessionToken(_tokenTarget, token);
+      _token.clear();
+    } catch (e) {
+      final d = describeError(e);
+      if (mounted) setState(() => _tokenError = d.message);
+    } finally {
+      await _refreshTokens();
+      if (mounted) setState(() => _savingToken = false);
+    }
   }
 
   Future<void> _applyTrustedLogin() async {
@@ -134,6 +181,57 @@ class _SettingsSheetState extends State<SettingsSheet> {
                         Text('Switching environment…',
                             style: TextStyle(color: p.textSecondary)),
                       ])),
+                  ],
+                ),
+                DemoCard(
+                  title: 'Session endpoint tokens',
+                  footer: 'Bearer token for the demo session endpoint. The '
+                      'app has one built in; it is rotated, so when the '
+                      'session fails with "token rejected", paste the current '
+                      'value from the backend team here. A saved token is '
+                      'tried first, then the built-in one. It is kept in this '
+                      'device\'s Keychain, and Clear local sessions keeps it. '
+                      'Changing the active environment\'s token signs out '
+                      'and re-initializes.',
+                  children: [
+                    for (final e in DemoEnvironment.values)
+                      _infoRow(p, e.label, _tokenStatus(e)),
+                    Segmented<DemoEnvironment>(
+                      options: [
+                        for (final e in DemoEnvironment.values)
+                          SegmentOption(e, e.label),
+                      ],
+                      value: _tokenTarget,
+                      onChanged: (e) => setState(() {
+                        _tokenTarget = e;
+                        _tokenError = null;
+                      }),
+                    ),
+                    DemoField(
+                      controller: _token,
+                      placeholder: 'Paste token',
+                      mono: true,
+                      obscure: true,
+                      semanticsLabel: 'Session endpoint token',
+                    ),
+                    _button(
+                        p,
+                        _tokenTarget == demo.environment
+                            ? 'Save & restart session'
+                            : 'Save',
+                        p.accent,
+                        busy: _savingToken, onTap: () {
+                      if (_token.text.trim().isEmpty) {
+                        setState(() => _tokenError = 'Paste a token first.');
+                      } else {
+                        _setToken(_token.text);
+                      }
+                    }),
+                    if (_savedTokens[_tokenTarget] != null)
+                      _button(p, 'Remove token', p.danger,
+                          busy: _savingToken, onTap: () => _setToken('')),
+                    if (_tokenError != null)
+                      Text(_tokenError!, style: TextStyle(color: p.danger)),
                   ],
                 ),
                 DemoCard(
@@ -210,16 +308,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                     ('Bundle ID', _ids?.bundleId ?? '…'),
                     ('Team ID', _ids?.teamId ?? '…'),
                   ])
-                    Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(label, style: TextStyle(color: p.textSecondary)),
-                          Flexible(
-                            child: Text(value,
-                                textAlign: TextAlign.end,
-                                style: TextStyle(color: p.text)),
-                          ),
-                        ]),
+                    _infoRow(p, label, value),
                 ]),
               ]),
             ),
@@ -228,6 +317,15 @@ class _SettingsSheetState extends State<SettingsSheet> {
       ]),
     );
   }
+
+  Widget _infoRow(DemoPalette p, String label, String value) =>
+      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        Text(label, style: TextStyle(color: p.textSecondary)),
+        Flexible(
+          child: Text(value,
+              textAlign: TextAlign.end, style: TextStyle(color: p.text)),
+        ),
+      ]);
 
   Widget _button(DemoPalette p, String label, Color color,
           {required bool busy, required VoidCallback onTap}) =>

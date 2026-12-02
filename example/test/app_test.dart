@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_host.dart';
 import 'support/fake_log_store.dart';
+import 'support/memory_token_store.dart';
 
 const fullDefines = {
   'ONRAMPER_DEV_API_KEY': 'pk_test_dev',
@@ -47,7 +48,8 @@ void main() {
   });
 
   Future<void> pumpApp(WidgetTester tester,
-      {Map<String, String> defines = fullDefines}) async {
+      {Map<String, String> defines = fullDefines,
+      MemoryTokenStore? tokenStore}) async {
     tester.view.physicalSize = const Size(1179, 2556);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -55,6 +57,7 @@ void main() {
       logSettings: settings,
       logStore: store,
       defines: defines,
+      tokenStore: tokenStore ?? MemoryTokenStore(),
       shareFile: (_, __) async {},
       mintSession: (_, {email}) async =>
           const DemoSession(sessionId: 's', sessionToken: 't'),
@@ -273,6 +276,7 @@ void main() {
     for (final text in [
       'Settings',
       'Environment',
+      'Session endpoint tokens',
       'Stripe Link sign-in',
       'Trusted partner login',
       'Clear local sessions',
@@ -302,6 +306,30 @@ void main() {
     final theme = tester.widget<DemoTheme>(find.byType(DemoTheme).first);
     expect(theme.palette.isDark, isFalse);
     expect(statusBarStyle(tester), SystemUiOverlayStyle.dark);
+  });
+
+  testWidgets('Settings saves a session token and restarts the session with it',
+      (tester) async {
+    final tokens = MemoryTokenStore();
+    await pumpApp(tester, tokenStore: tokens);
+    await tester.tap(find.text('⚙︎'));
+    await tester.pumpAndSettle();
+    expect(find.text('Built in · ••••_dev'), findsOneWidget);
+
+    final field =
+        find.byWidgetPredicate((w) => w is TextField && w.obscureText);
+    await tester.enterText(field, ' token_new ');
+    await tester.tap(find.text('Save & restart session'));
+    await tester.pumpAndSettle();
+    expect(tokens.tokens[DemoEnvironment.development], 'token_new');
+    expect(hosts.length, 2);
+    expect(hosts.first.signOutCalls, 1);
+    expect(find.text('Saved · ••••_new'), findsOneWidget);
+
+    await tester.tap(find.text('Remove token'));
+    await tester.pumpAndSettle();
+    expect(tokens.tokens, isEmpty);
+    expect(find.text('Built in · ••••_dev'), findsOneWidget);
   });
 
   testWidgets('settings and the form are locked while a checkout is in flight',

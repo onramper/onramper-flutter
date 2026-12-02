@@ -58,6 +58,10 @@ Use `--release` (not `--debug`) — the Flutter debug overlay renders over the n
 - Status boxes for **Payment processing**, **Transaction complete**, the
   **Onramper transaction ID**, and errors (initialization, quote, action,
   checkout)
+- **Settings → Session endpoint tokens:** the demo endpoint's bearer token is
+  rotated. The app tries a token pasted here first (kept in the Keychain on
+  this device), then the one built in from `.env`, so a rotation needs no new
+  build. A rejected token shows "Session token rejected (likely rotated)"
 - **Settings → Environment** (Development / Production, default Development):
   signs out, then re-initializes against the selected environment. Each uses
   its own `.env` keys (`ONRAMPER_DEV_*` / `ONRAMPER_PROD_*`, see

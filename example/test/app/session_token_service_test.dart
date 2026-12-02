@@ -23,6 +23,22 @@ void main() {
     );
   });
 
+  test('a rejected token asks for a new one in Settings', () async {
+    for (final status in [401, 403]) {
+      final rejected = MockClient(
+          (_) async => http.Response('{"error":"unauthorized"}', status));
+      await expectLater(
+        SessionTokenService.fetch(
+          authToken: 'token-1234',
+          endpoint: 'https://example.invalid/create-session',
+          client: rejected,
+        ),
+        throwsA(isA<SessionTokenRejected>()
+            .having((e) => e.message, 'message', contains('Settings'))),
+      );
+    }
+  });
+
   test('returns the minted session', () async {
     final ok = MockClient((_) async =>
         http.Response('{"sessionId":"s","sessionToken":"t"}', 201));
