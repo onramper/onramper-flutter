@@ -258,8 +258,8 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
   /// is your Apple Pay merchant ID set up with Stripe; [merchantName] is shown
   /// on the Apple Pay sheet (default "Onramper").
   ///
-  /// Needs the `onramper_flutter_stripe` package and Swift Package Manager;
-  /// without them this throws [OnramperErrorKind.configurationError].
+  /// Needs Swift Package Manager (Flutter's default from 3.44): with
+  /// CocoaPods this throws [OnramperErrorKind.configurationError].
   Future<void> enableStripeCheckout({
     required String merchantIdentifier,
     String? merchantName,
@@ -271,11 +271,11 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
 
   /// Forces the Link sign-in order of the Stripe checkout in demo and QA
   /// builds; `null` follows Onramper's setting. Production apps don't call
-  /// it. Throws like [enableStripeCheckout] without the Stripe package.
+  /// it. Throws like [enableStripeCheckout] with CocoaPods.
   Future<void> setStripeLinkSignInOverride(StripeLinkSignIn? order) =>
       _stripeCall('setLinkSignInOverride', order?.wireName);
 
-  static const _stripeChannel = MethodChannel('onramper_flutter_stripe');
+  static const _stripeChannel = MethodChannel('onramper_flutter/stripe');
 
   Future<void> _stripeCall(String method, Object? arguments) async {
     if (_disposed) throw const OnramperError.clientDisposed();
@@ -287,11 +287,11 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
       Error.throwWithStackTrace(
         OnramperError(
           kind: OnramperErrorKind.configurationError,
-          message: "The Stripe checkout isn't installed: add the "
-              'onramper_flutter_stripe package (Swift Package Manager must be '
-              'on) and rebuild the app.',
+          message: 'The Stripe checkout needs Swift Package Manager; this '
+              'app builds onramper_flutter with CocoaPods. Turn Swift Package '
+              'Manager on and rebuild the app.',
           recoverable: false,
-          supportCode: 'FLUTTER-STRIPE-NOT-INSTALLED',
+          supportCode: 'FLUTTER-STRIPE-NEEDS-SPM',
           cause: e.cause,
           stackTrace: stack,
           platformCode: 'missing_plugin',

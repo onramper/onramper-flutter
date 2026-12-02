@@ -9,8 +9,8 @@ let package = Package(
     ],
     dependencies: [
         // OnramperSDK for iOS, pinned to its release tag's commit. Set by
-        // tool/bump_ios.dart. SwiftPM also resolves Stripe's iOS SDK pin from
-        // this package for every app, even without onramper_flutter_stripe.
+        // tool/bump_ios.dart. OnramperStripe brings Stripe's iOS SDK at the
+        // exact version onramper-ios pins.
         .package(url: "https://github.com/onramper/onramper-ios", revision: "16e9b133a1a810d5c5661586bc2d647180e1d6d8"),
     ],
     targets: [
@@ -18,6 +18,7 @@ let package = Package(
             name: "onramper_flutter",
             dependencies: [
                 .product(name: "OnramperSDK", package: "onramper-ios"),
+                .product(name: "OnramperStripe", package: "onramper-ios"),
             ]
         ),
     ]

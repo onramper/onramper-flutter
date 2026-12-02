@@ -35,15 +35,11 @@ void main() {
       "s.version = '${podVersion ?? version.replaceAll('+', '.')}'\n"
       'ONRAMPER_SDK_VERSION="v${nativeVersion ?? '1.3.1'}"\n',
     );
-    for (final dir in [
-      'ios/onramper_flutter',
-      'onramper_flutter_stripe/ios/onramper_flutter_stripe',
-    ]) {
-      Directory('${fixture.path}/$dir').createSync(recursive: true);
-      File('${fixture.path}/$dir/Package.swift').writeAsStringSync(
-          '.package(url: "https://github.com/onramper/onramper-ios", '
-          'revision: "$revision"),\n');
-    }
+    Directory('${fixture.path}/ios/onramper_flutter').createSync();
+    File('${fixture.path}/ios/onramper_flutter/Package.swift')
+        .writeAsStringSync(
+            '.package(url: "https://github.com/onramper/onramper-ios", '
+            'revision: "$revision"),\n');
     final git = File('${fixture.path}/bin/git')
       ..writeAsStringSync('#!/bin/bash\n'
           '[[ "\$1 \$2" == "ls-remote https://github.com/onramper/onramper-ios" ]] || exit 2\n'
@@ -104,7 +100,7 @@ void main() {
     });
   }
 
-  test('release fails when a Swift package pins another commit', () async {
+  test('release fails when the Swift package pins another commit', () async {
     final result = await validate('1.3.1', revision: _tagObject);
     expect(result.exitCode, isNot(0));
     expect(result.stdout, contains("doesn't pin onramper-ios v1.3.1"));

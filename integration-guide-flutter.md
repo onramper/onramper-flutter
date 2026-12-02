@@ -441,7 +441,7 @@ See `example/lib/main.dart` for a full working example that wires `initialize`, 
 
 ## Stripe checkout (experimental)
 
-USD to USDC with Apple Pay through Stripe, for customers in the US outside New York. Add `onramper_flutter_stripe` (Swift Package Manager only), the Apple Pay and App Attest (`production`) capabilities, call `client.enableStripeCheckout(merchantIdentifier: ...)` once, and request `onlyOnramps: ['stripe']`. See [Stripe checkout](doc/GETTING_STARTED.md#stripe-checkout-experimental) for the flow and the limits.
+USD to USDC with Apple Pay through Stripe, for customers in the US outside New York. With Swift Package Manager on, add the Apple Pay and App Attest (`production`) capabilities, call `client.enableStripeCheckout(merchantIdentifier: ...)` once, and request `onlyOnramps: ['stripe']`. See [Stripe checkout](doc/GETTING_STARTED.md#stripe-checkout-experimental) for the flow and the limits.
 
 ## 11. Troubleshooting
 

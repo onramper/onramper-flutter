@@ -158,6 +158,9 @@ public final class OnramperSdkPlugin: NSObject, FlutterPlugin {
             OnramperHostApiSetup.setUp(binaryMessenger: messenger, api: plugin)
             plugin.flutterApi = OnramperFlutterApi(binaryMessenger: messenger)
             registerOnramperCheckoutButtonFactory(registrar: registrar)
+            #if canImport(OnramperStripe)
+            StripeBridge.register(messenger: messenger)
+            #endif
             registrar.publish(plugin)
         }
     }

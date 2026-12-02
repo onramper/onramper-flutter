@@ -40,7 +40,7 @@ The release workflow validates these versions and downloads the base SDK asset.
 
 ## Install
 
-For the experimental Stripe checkout, also add [`onramper_flutter_stripe`](https://github.com/onramper/onramper-flutter/tree/master/onramper_flutter_stripe); see [Stripe checkout](https://github.com/onramper/onramper-flutter/blob/master/doc/GETTING_STARTED.md#stripe-checkout-experimental).
+The experimental Stripe checkout is included and off until you turn it on (Swift Package Manager only); see [Stripe checkout](https://github.com/onramper/onramper-flutter/blob/master/doc/GETTING_STARTED.md#stripe-checkout-experimental).
 
 ```yaml
 dependencies:

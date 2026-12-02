@@ -6,7 +6,7 @@ Build-time configuration for embedding the Onramper iOS SDK in a Flutter app: de
 
 ## Swift Package Manager or CocoaPods
 
-The plugin works with both. With Swift Package Manager on (the default from Flutter 3.44), Flutter adds it as a Swift package: Xcode downloads OnramperSDK from the public [onramper-ios](https://github.com/onramper/onramper-ios) package on the first build, and the deployment target comes from the Runner target (the Podfile isn't used for this plugin). With it off (`flutter: config: enable-swift-package-manager: false` in your `pubspec.yaml`), the CocoaPods steps below apply. The Stripe checkout (`onramper_flutter_stripe`) needs Swift Package Manager.
+The plugin works with both. With Swift Package Manager on (the default from Flutter 3.44), Flutter adds it as a Swift package: Xcode downloads OnramperSDK from the public [onramper-ios](https://github.com/onramper/onramper-ios) package on the first build, and the deployment target comes from the Runner target (the Podfile isn't used for this plugin). With it off (`flutter: config: enable-swift-package-manager: false` in your `pubspec.yaml`), the CocoaPods steps below apply. The Stripe checkout needs Swift Package Manager.
 
 ## 1. iOS deployment target
 

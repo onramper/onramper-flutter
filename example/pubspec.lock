@@ -222,13 +222,6 @@ packages:
       relative: true
     source: path
     version: "1.6.0"
-  onramper_flutter_stripe:
-    dependency: "direct main"
-    description:
-      path: "../onramper_flutter_stripe"
-      relative: true
-    source: path
-    version: "1.6.0"
   path:
     dependency: transitive
     description:

@@ -323,7 +323,7 @@ class DemoController extends ChangeNotifier {
   }
 
   /// RN `useOnramper`: the Stripe checkout is turned on before initialize.
-  /// Without the Stripe package the demo carries on without it.
+  /// Without it (a CocoaPods build) the demo carries on.
   Future<void> _enableStripe(OnramperClient client) async {
     try {
       await client.enableStripeCheckout(merchantIdentifier: stripeMerchantId);

@@ -18,12 +18,10 @@ separately; their changes are included here.
   [onramper-ios](https://github.com/onramper/onramper-ios) package on the
   first build. With it off, `pod install` downloads it as before. Either way,
   rebuild after upgrading.
-- **Stripe's iOS SDK version.** With Swift Package Manager on, Swift Package
-  Manager resolves Stripe's iOS SDK (exactly 26.15.1) for every app that uses
-  this plugin, because OnramperSDK's package declares it. It is only built into
-  apps that add `onramper_flutter_stripe`. Another library that brings Stripe's
-  iOS SDK through Swift Package Manager, such as `flutter_stripe`, must use the
-  same version.
+- **Stripe's iOS SDK version.** With Swift Package Manager on, the plugin
+  includes Stripe's iOS SDK (exactly 26.15.1) for the Stripe checkout. Another
+  library that brings Stripe's iOS SDK through Swift Package Manager, such as
+  `flutter_stripe`, must use the same version.
 - **Hold your own modals and re-quotes while a checkout is running.** The SDK
   can now present its login sheet and the MoonPay, Coinbase or Stripe sheets
   invisibly while Buy spins. Your screen stays interactive, but it can't
@@ -36,10 +34,8 @@ separately; their changes are included here.
 
 - **Stripe checkout (experimental).** USD to USDC on Solana, Ethereum or Base,
   paid with Apple Pay, for customers in the US outside New York, up to 100 USD
-  per purchase before fees. Add the new
-  [`onramper_flutter_stripe`](https://pub.dev/packages/onramper_flutter_stripe)
-  package (Swift Package Manager only), add the Apple Pay and App Attest
-  (`production`) capabilities, call
+  per purchase before fees. With Swift Package Manager on, add the Apple Pay
+  and App Attest (`production`) capabilities, call
   `client.enableStripeCheckout(merchantIdentifier: ...)` once, and request
   `onlyOnramps: ['stripe']`. Stripe and Onramper must set it up for your app
   first. See

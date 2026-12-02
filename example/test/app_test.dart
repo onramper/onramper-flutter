@@ -33,7 +33,7 @@ void main() {
   late List<FakeHost> hosts;
   late List<OnramperClient> clients;
 
-  const stripeChannel = MethodChannel('onramper_flutter_stripe');
+  const stripeChannel = MethodChannel('onramper_flutter/stripe');
   TestDefaultBinaryMessenger messenger() =>
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger().setMockMethodCallHandler(stripeChannel, null));

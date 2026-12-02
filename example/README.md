@@ -37,8 +37,8 @@ Use `--release` (not `--debug`) — the Flutter debug overlay renders over the n
   wallets, editable **wallet** and **amount**, **USD / EUR / GBP**, **Apple
   Pay / Revolut Pay**, and an **Onramp** filter (Any, MoonPay, Paybis,
   Coinbase Pay, Stripe → `onlyOnramps`)
-- **Stripe checkout:** the app adds `onramper_flutter_stripe` and calls
-  `enableStripeCheckout` before `initialize`. Picking **Stripe** sets the only
+- **Stripe checkout:** the app calls `enableStripeCheckout` before
+  `initialize`. Picking **Stripe** sets the only
   route it supports (USD to USDC on Solana, 25 USD, Apple Pay, California); the
   quote card shows the Apple Pay total. It needs the Apple Pay merchant
   `merchant.com.onramper.stripe` on the app ID, Stripe's set-up for the bundle
@@ -82,9 +82,8 @@ Use `--release` (not `--debug`) — the Flutter debug overlay renders over the n
 - **Settings → About:** plugin and SDK versions, environment, bundle ID and
   team ID (useful for App Attest allowlist checks)
 
-`pubspec.yaml` points `onramper_flutter` and `onramper_flutter_stripe` at this
-checkout through `dependency_overrides` so the app always runs the local plugin
-code. The overrides are removed when a release is published.
+`pubspec.yaml` points `onramper_flutter` at this checkout through
+`dependency_overrides` so the app always runs the local plugin code. The overrides are removed when a release is published.
 
 The app builds with Swift Package Manager (Flutter 3.44+). Flutter adds a
 reference to the plugin's Swift package to the example's Xcode project; ours

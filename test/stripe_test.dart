@@ -6,7 +6,7 @@ import 'onramper_client_test.dart' show FakeOnramperHostApi;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('onramper_flutter_stripe');
+  const channel = MethodChannel('onramper_flutter/stripe');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -17,7 +17,7 @@ void main() {
 
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
-  test('forwards both calls to the Stripe package', () async {
+  test('forwards both calls to the native Stripe bridge', () async {
     final calls = <MethodCall>[];
     messenger.setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
@@ -36,7 +36,8 @@ void main() {
     ]);
   });
 
-  test('without the Stripe package both calls throw configurationError',
+  test(
+      'without the Stripe bridge (CocoaPods) both calls throw configurationError',
       () async {
     final c = client();
     for (final call in [
@@ -49,7 +50,9 @@ void main() {
               .having(
                   (e) => e.kind, 'kind', OnramperErrorKind.configurationError)
               .having((e) => e.message, 'message',
-                  contains('onramper_flutter_stripe'))));
+                  contains('Swift Package Manager'))
+              .having((e) => e.supportCode, 'supportCode',
+                  'FLUTTER-STRIPE-NEEDS-SPM')));
     }
   });
 

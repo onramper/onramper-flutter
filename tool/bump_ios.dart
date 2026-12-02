@@ -1,18 +1,17 @@
-// Bumps both packages to a new OnramperSDK for iOS release.
+// Bumps the plugin to a new OnramperSDK for iOS release.
 //
 //   dart run tool/bump_ios.dart 1.6.0
 //
 // Reads the release's commit and xcframework asset (id, sha256) from GitHub,
-// then sets the Swift package pins, the podspec's pinned download, the
+// then sets the Swift package pin, the podspec's pinned download, the
 // versions, the native version test, the example app and the install snippets
-// in the docs, and adds CHANGELOG stubs to fill in. GITHUB_TOKEN is used if
+// in the docs, and adds a CHANGELOG stub to fill in. GITHUB_TOKEN is used if
 // set.
 import 'dart:convert';
 import 'dart:io';
 
 const _repo = 'https://api.github.com/repos/onramper/onramper-ios';
 const _asset = 'OnramperSDK.xcframework.zip';
-const _stripe = 'onramper_flutter_stripe';
 
 Future<void> main(List<String> args) async {
   final match = args.length == 1
@@ -23,7 +22,6 @@ Future<void> main(List<String> args) async {
     exit(64);
   }
   final version = args.single;
-  final nextPatch = '${match[1]}.${match[2]}.${int.parse(match[3]!) + 1}';
   final commit = (await _github('/commits/v$version'))['sha'] as String;
   final (id, sha) = await _releaseAsset(version);
 
@@ -33,21 +31,14 @@ Future<void> main(List<String> args) async {
     commit
   );
   _edit('ios/onramper_flutter/Package.swift', [revision]);
-  _edit('$_stripe/ios/$_stripe/Package.swift', [revision]);
   _edit('ios/onramper_flutter.podspec', [
     (RegExp(r"(s\.version\s*=\s*')[^']+(')"), version),
     (RegExp(r'(ONRAMPER_SDK_VERSION=")[^"]+(")'), 'v$version'),
     (RegExp(r'(ONRAMPER_SDK_ASSET_ID=")[^"]+(")'), '$id'),
     (RegExp(r'(ONRAMPER_SDK_SHA256=")[^"]+(")'), sha),
   ]);
-  final pubVersion = (RegExp(r'^(version:\s*)\S+()', multiLine: true), version);
-  _edit('pubspec.yaml', [pubVersion]);
-  _edit('$_stripe/pubspec.yaml', [
-    pubVersion,
-    (
-      RegExp(r"^(  onramper_flutter: ')[^']+(')", multiLine: true),
-      '>=$version <$nextPatch'
-    ),
+  _edit('pubspec.yaml', [
+    (RegExp(r'^(version:\s*)\S+()', multiLine: true), version),
   ]);
   _edit('lib/src/onramper_client.dart', [
     (RegExp(r"(static const String wrapperVersion = ')[^']+(')"), version),
@@ -68,13 +59,12 @@ Future<void> main(List<String> args) async {
     'integration-guide-flutter.md',
   ]) {
     _edit(doc, [
-      (RegExp(r'(onramper_flutter(?:_stripe)?: \^)[\d.]+()'), version),
+      (RegExp(r'(onramper_flutter: \^)[\d.]+()'), version),
       (RegExp(r'(ref: v)[\d.]+()'), version),
     ]);
   }
 
   _changelogStub('CHANGELOG.md', version);
-  _changelogStub('$_stripe/CHANGELOG.md', version);
   stdout.writeln('Bumped to $version (commit $commit, asset $id). Fill in the '
       'CHANGELOG.md stubs, then run flutter test.');
 }

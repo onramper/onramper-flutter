@@ -64,9 +64,8 @@ jobs:
           [ "$PODSPEC" = "$EXPECTED_PODSPEC" ] || { echo "::error::podspec s.version is $PODSPEC, not $EXPECTED_PODSPEC."; FAIL=1; }
           [ "$IOS_SDK" = "$EXPECTED_IOS_SDK" ] || { echo "::error::Bundled onramper-ios SDK is v$IOS_SDK, not v$EXPECTED_IOS_SDK."; FAIL=1; }
           COMMIT=$(git ls-remote https://github.com/onramper/onramper-ios "refs/tags/v${EXPECTED_IOS_SDK}^{}" "refs/tags/v${EXPECTED_IOS_SDK}" | awk '/\^\{\}$/ {peeled=$1} NR==1 {first=$1} END {print peeled ? peeled : first}')
-          for SPM in ios/onramper_flutter/Package.swift onramper_flutter_stripe/ios/onramper_flutter_stripe/Package.swift; do
-            grep -q "revision: \"${COMMIT}\"" "$SPM" || { echo "::error::$SPM doesn't pin onramper-ios v${EXPECTED_IOS_SDK} (${COMMIT})."; FAIL=1; }
-          done
+          SPM=ios/onramper_flutter/Package.swift
+          grep -q "revision: \"${COMMIT}\"" "$SPM" || { echo "::error::$SPM doesn't pin onramper-ios v${EXPECTED_IOS_SDK} (${COMMIT})."; FAIL=1; }
           awk -v version="$VERSION" '$0 == "## " version || index($0, "## " version " ") == 1 { found = 1 } END { exit !found }' CHANGELOG.md \
             || { echo "::error::CHANGELOG.md has no '## $VERSION' section."; FAIL=1; }
           exit $FAIL
@@ -88,8 +87,6 @@ jobs:
           fi
 
       - run: flutter pub get
-      - run: flutter pub get
-        working-directory: onramper_flutter_stripe
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test

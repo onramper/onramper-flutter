@@ -82,10 +82,10 @@ List<String> lines(DemoController c) =>
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const stripeChannel = MethodChannel('onramper_flutter_stripe');
+  const stripeChannel = MethodChannel('onramper_flutter/stripe');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  // The Stripe package is installed unless a test removes this.
+  // The native Stripe bridge is there unless a test removes this.
   setUp(() => messenger.setMockMethodCallHandler(stripeChannel, (_) async {
         return null;
       }));
@@ -222,7 +222,7 @@ void main() {
     c.dispose();
   });
 
-  test('without the Stripe package the demo initializes anyway', () async {
+  test('without the Stripe bridge the demo initializes anyway', () async {
     messenger.setMockMethodCallHandler(stripeChannel, null);
     final rig = Rig();
     final c = rig.build();
