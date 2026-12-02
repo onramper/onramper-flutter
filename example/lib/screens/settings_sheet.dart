@@ -188,7 +188,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                   footer: 'Bearer token for the demo session endpoint. The '
                       'app has one built in; it is rotated, so when the '
                       'session fails with "token rejected", paste the current '
-                      'value from the backend team here. A saved token is '
+                      'value here. A saved token is '
                       'tried first, then the built-in one. It is kept in this '
                       'device\'s Keychain, and Clear local sessions keeps it. '
                       'Changing the active environment\'s token signs out '

@@ -8,6 +8,10 @@ setup is awaited internally.
 ## Running the example
 
 Prerequisites: real iOS device, Xcode 26+, bundle ID registered with Onramper.
+To sign with your own Apple team, change the Apple Pay merchant ID in
+`ios/Runner/Runner.entitlements` and `stripeMerchantId` in
+`lib/config/catalog.dart` to yours, or remove the Apple Pay entitlement (the
+Stripe checkout then won't run).
 
 ```bash
 cd example

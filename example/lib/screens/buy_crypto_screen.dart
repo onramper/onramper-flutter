@@ -172,12 +172,15 @@ class _BuyCryptoScreenState extends State<BuyCryptoScreen> {
         OnramperStateKind.rendering
       }.contains(_demo.sdkState);
 
-  // A new quote also cancels a Stripe checkout that is paid but not yet
-  // delivered, so the form stays locked until it completes or is reset.
-  bool get _formLocked =>
-      _checkoutInFlight ||
+  // A Stripe checkout that is paid but not yet delivered is also cancelled by
+  // a new quote or a Settings change that restarts the client, so both wait
+  // until it completes. Other providers' pending payments are final.
+  bool get _stripePaymentPending =>
       _demo.status == InitStatus.ready &&
-          _demo.sdkState == OnramperStateKind.paymentPending;
+      _demo.sdkState == OnramperStateKind.paymentPending &&
+      _checkout.result?.quote.ramp == 'stripe';
+
+  bool get _locked => _checkoutInFlight || _stripePaymentPending;
 
   void _openSettings() => showPageSheet<void>(
         context,
@@ -208,7 +211,7 @@ class _BuyCryptoScreenState extends State<BuyCryptoScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: spaced(16, [
                   AbsorbPointer(
-                    absorbing: _formLocked,
+                    absorbing: _locked,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: spaced(16, [
@@ -328,13 +331,13 @@ class _BuyCryptoScreenState extends State<BuyCryptoScreen> {
           Semantics(
             button: true,
             label: 'Settings',
-            enabled: !_checkoutInFlight,
+            enabled: !_locked,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: _checkoutInFlight ? null : _openSettings,
+              onTap: _locked ? null : _openSettings,
               child: ExcludeSemantics(
                 child: Opacity(
-                  opacity: _checkoutInFlight ? 0.4 : 1,
+                  opacity: _locked ? 0.4 : 1,
                   child:
                       Text('⚙︎', style: TextStyle(color: p.text, fontSize: 24)),
                 ),

@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:onramper_flutter/onramper_flutter.dart';
 
+import '../platform/session_token_store.dart';
+
 /// Mints demo `sessionId`/`sessionToken` pairs from the selected environment's
 /// Onramper demo endpoint. The bearer token comes from Settings (Keychain) or,
 /// for local runs, `.env`; it is never hard-coded.
@@ -30,10 +32,8 @@ class SessionTokenService {
           'No session token for this environment. Add one in Settings.');
     }
 
-    final masked = authToken.length <= 8
-        ? '****'
-        : '${authToken.substring(0, 4)}…${authToken.substring(authToken.length - 4)}';
-    debugPrint('SessionTokenService: POST $endpoint (token=$masked)');
+    debugPrint(
+        'SessionTokenService: POST $endpoint (token=${maskToken(authToken)})');
 
     final post = client?.post ?? http.post;
     final http.Response response;
