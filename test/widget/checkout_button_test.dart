@@ -4,6 +4,7 @@
 // `presentCheckout`. It renders only an OnramperNativeCheckoutButton
 // (UiKitView on iOS, empty SizedBox on other platforms); the native button
 // draws the ToS sentence itself.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:onramper_flutter/onramper_flutter.dart';
