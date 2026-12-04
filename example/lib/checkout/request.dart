@@ -95,6 +95,15 @@ class BuyForm {
       );
 
   /// The SDK request, or `null` while the amount or wallet is invalid.
+  /// RN demo's Stripe preset: the Stripe checkout only sells USDC for USD
+  /// with Apple Pay, in the US outside New York.
+  BuyForm withStripePreset() => const BuyForm(
+        crypto: DemoCrypto.usdc,
+        amount: '25',
+        onramp: 'stripe',
+        countryOverride: true,
+      );
+
   CheckoutIntentRequest? toRequest() {
     final value = parseAmount(amount);
     final address = wallet.trim();
@@ -102,7 +111,7 @@ class BuyForm {
     return CheckoutIntentRequest(
       transactionData: OnramperTransactionData(
         source: fiat.name,
-        destination: crypto.name,
+        destination: crypto.id,
         amount: value,
         type: TransactionType.buy,
         paymentMethod: paymentMethod.name,

@@ -4,6 +4,96 @@ All notable changes to this project are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 and the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 1.6.0 — Parity with OnramperSDK for iOS 1.6.0
+
+Bundles [OnramperSDK](https://github.com/onramper/onramper-ios) **v1.6.0**
+(previously v1.3.1). Versions 1.4.x and 1.5.0 of this plugin were not released
+separately; their changes are included here.
+
+### Before you upgrade
+
+- **Xcode 26 or later is required.** The bundled iOS SDK is built with Xcode 26.
+- **The plugin is now also a Swift package.** With Swift Package Manager on
+  (the default from Flutter 3.44), Xcode downloads OnramperSDK from the public
+  [onramper-ios](https://github.com/onramper/onramper-ios) package on the
+  first build. With it off, `pod install` downloads it as before. Either way,
+  rebuild after upgrading.
+- **Stripe's iOS SDK version.** With Swift Package Manager on, the plugin
+  includes Stripe's iOS SDK (exactly 26.15.1) for the Stripe checkout.
+- **Hold your own modals and re-quotes while a checkout is running.** The SDK
+  can now present its login sheet and the MoonPay, Coinbase or Stripe sheets
+  invisibly while Buy spins. Your screen stays interactive, but it can't
+  present its own sheet or modal until that sheet appears or closes, and a new
+  `getCheckoutRequirements` call cancels the running checkout. Wait while
+  `client.state.kind` is `authenticating`, `finalizing` or `rendering`, and
+  for a Stripe checkout also while it is `paymentPending`.
+
+### Added
+
+- **Stripe checkout (experimental).** USD to USDC on Solana, Ethereum or Base,
+  paid with Apple Pay, for customers in the US outside New York, up to 100 USD
+  per purchase before fees. With Swift Package Manager on, add the Apple Pay
+  and App Attest (`production`) capabilities, call
+  `client.enableStripeCheckout(merchantIdentifier: ...)` once, and request
+  `onlyOnramps: ['stripe']`. Stripe and Onramper must set it up for your app
+  first. See
+  [Stripe checkout](https://github.com/onramper/onramper-flutter/blob/master/doc/GETTING_STARTED.md#stripe-checkout-experimental).
+- `OnramperClient.setStripeLinkSignInOverride` and `StripeLinkSignIn`: demo and
+  QA override of the Link sign-in order. Production apps don't call it.
+
+### Included from iOS SDK 1.4.0 to 1.6.0
+
+- **1.4.0: Trusted partner login.** If your backend has already verified the
+  user's email, add `user: { email }` to the signed
+  `POST /v2/partners/{apiKey}/client-sessions` request. On Buy, the SDK signs
+  the user in to OnramperID without the email code: in the best case with no
+  login UI at all, otherwise with only the OnramperID "additional info" form.
+  The response then carries `trustedLogin: "bound" | "unavailable"`. Onramper
+  enables it per integration; until then, and on any failure, sign-in stays
+  the normal flow. No app code changes. See
+  [Backend session endpoint](https://github.com/onramper/onramper-flutter/blob/master/doc/BACKEND_SESSION_ENDPOINT.md#trusted-partner-login).
+- **1.4.0: `signOut()` does more.** It also clears the OnramperID web session,
+  so the next sign-in doesn't offer to continue as the previous user, and
+  turns trusted login off for that client. When your app's signed-in user
+  changes, call `signOut()`, then create and initialize a new client with a
+  session minted for the new user.
+- **1.4.0: Sign-in reliability.** The login sheet shows "Couldn't load
+  sign-in" with Retry and Close when the OnramperID page can't load, closes
+  when OnramperID ends sign-in with an error, and a stalled sign-in fails
+  after 15 seconds instead of leaving Buy spinning.
+- **1.4.1: Smoother MoonPay Apple Pay.** When MoonPay has no payment
+  disclosures to show, Buy opens the native Apple Pay sheet directly. The
+  checkout sheet stays invisible until MoonPay needs the user (for example
+  3-D Secure) or there is a result to show. Coinbase Apple Pay also keeps its
+  sheet invisible until needed.
+- **1.5.0: Checkouts no longer fail after the SDK session's first refresh**
+  (15 minutes after `initialize`).
+- **1.6.0: Stripe checkout improvements.** Returning Link users sign in to
+  Link before Apple Pay, the Link sign-in is kept for the app session
+  (`reset()` keeps it, `signOut()` ends it), a declined card fails with
+  `paymentFailed` and a clear message, and a region change after sign-in no
+  longer fails the checkout.
+
+### Fixed
+
+- **The checkout button attaches to the screen that shows it.** It used to
+  attach to the top-most presented view controller, which can be a sheet the
+  SDK presents invisibly; a button mounted then could fail to present its own
+  sheets.
+
+### Example app
+
+- **Stripe:** an onramp option with a preset (USD to USDC on Solana, 25 USD,
+  Apple Pay, California), the Apple Pay total in the quote card, a Link
+  sign-in order picker in Settings, and the Apple Pay merchant and App Attest
+  `production` entitlements.
+- Settings has a **Trusted partner login** email with "Apply & restart
+  session" and the last result.
+- Settings and the form are locked while a checkout is running.
+- Settings has **Session endpoint tokens**: the demo endpoint's token is
+  rotated, so testers can paste a newer one without a new build. It's kept in
+  the Keychain and tried before the one built in from `.env`.
+
 ## 1.3.1 — Parity with OnramperSDK for iOS 1.3.1
 
 Bundles [OnramperSDK](https://github.com/onramper/onramper-ios) **v1.3.1**

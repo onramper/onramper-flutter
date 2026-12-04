@@ -48,7 +48,16 @@ void main() {
     expect(prod.missing, [
       'ONRAMPER_PROD_API_KEY',
       'ONRAMPER_PROD_CLIENT_ID',
-      'ONRAMPER_PROD_DEMO_AUTH_TOKEN',
     ]);
+  });
+
+  test('the demo token is optional, since Settings can supply it', () {
+    final prod = DemoEnvironment.production.resolve({
+      'ONRAMPER_PROD_API_KEY': 'pk_prod',
+      'ONRAMPER_PROD_CLIENT_ID': 'client_prod',
+    });
+    expect(prod.isComplete, isTrue);
+    expect(prod.demoToken, isEmpty);
+    expect(prod.withDemoToken('saved').demoToken, 'saved');
   });
 }

@@ -39,10 +39,17 @@ enum DemoCrypto {
   eth('ETH', 'Ethereum', 'ethereum', Color(0xFF8E5CF7),
       '0x97EF62c275A9A4C2E6199Bd7a4feB6efd207fC86'),
   sol('SOL', 'Solana', 'solana', Color(0xFF32ADE6),
-      'Br2jjHYskB1JJikv3Qw2QcmWVQGfZvkJFng4ZEwiGSjv');
+      'Br2jjHYskB1JJikv3Qw2QcmWVQGfZvkJFng4ZEwiGSjv'),
+  usdc('USDC', 'on Solana', 'solana', Color(0xFF2775CA),
+      'Br2jjHYskB1JJikv3Qw2QcmWVQGfZvkJFng4ZEwiGSjv', 'usdc_solana');
 
   const DemoCrypto(this.symbol, this.displayName, this.network, this.color,
-      this.defaultWallet);
+      this.defaultWallet,
+      [this._id]);
+
+  /// Onramper currency id, sent as `destination`.
+  String get id => _id ?? name;
+  final String? _id;
   final String symbol;
   final String displayName;
   final String network;
@@ -56,7 +63,11 @@ const onrampOptions = <(String?, String)>[
   ('moonpay', 'MoonPay'),
   ('paybis', 'Paybis'),
   ('coinbasepay', 'Coinbase Pay'),
+  ('stripe', 'Stripe'),
 ];
+
+/// Apple Pay merchant ID the demo apps use for the Stripe checkout.
+const stripeMerchantId = 'merchant.com.onramper.stripe';
 
 /// `code` is the ISO 3166-2:US suffix; sent as `us-<code lower>`.
 class UsState {

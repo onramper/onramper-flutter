@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:onramper_flutter/onramper_flutter.dart';
 import 'package:onramper_flutter/src/platform/pigeon.g.dart';
+import 'package:onramper_flutter_example/app/session_token_service.dart';
 import 'package:onramper_flutter_example/logging/log_settings.dart';
 import 'package:onramper_flutter_example/main.dart';
 import 'package:onramper_flutter_example/config/environments.dart';
@@ -15,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_host.dart';
 import 'support/fake_log_store.dart';
+import 'support/memory_token_store.dart';
 
 const fullDefines = {
   'ONRAMPER_DEV_API_KEY': 'pk_test_dev',
@@ -31,7 +33,13 @@ void main() {
   late List<FakeHost> hosts;
   late List<OnramperClient> clients;
 
+  const stripeChannel = MethodChannel('onramper_flutter/stripe');
+  TestDefaultBinaryMessenger messenger() =>
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  tearDown(() => messenger().setMockMethodCallHandler(stripeChannel, null));
+
   setUp(() async {
+    messenger().setMockMethodCallHandler(stripeChannel, (_) async => null);
     SharedPreferences.setMockInitialValues({});
     settings = await LogSettings.load();
     store = FakeLogFileStore();
@@ -40,7 +48,8 @@ void main() {
   });
 
   Future<void> pumpApp(WidgetTester tester,
-      {Map<String, String> defines = fullDefines}) async {
+      {Map<String, String> defines = fullDefines,
+      MemoryTokenStore? tokenStore}) async {
     tester.view.physicalSize = const Size(1179, 2556);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -48,9 +57,10 @@ void main() {
       logSettings: settings,
       logStore: store,
       defines: defines,
+      tokenStore: tokenStore ?? MemoryTokenStore(),
       shareFile: (_, __) async {},
-      mintSession: (_) async =>
-          const SessionCredentials(sessionId: 's', sessionToken: 't'),
+      mintSession: (_, {email}) async =>
+          const DemoSession(sessionId: 's', sessionToken: 't'),
       clientFactory: (config, onExpired) {
         final host = FakeHost();
         hosts.add(host);
@@ -266,6 +276,9 @@ void main() {
     for (final text in [
       'Settings',
       'Environment',
+      'Session endpoint tokens',
+      'Stripe Link sign-in',
+      'Trusted partner login',
       'Clear local sessions',
       'Appearance',
       'Diagnostic logs',
@@ -293,6 +306,57 @@ void main() {
     final theme = tester.widget<DemoTheme>(find.byType(DemoTheme).first);
     expect(theme.palette.isDark, isFalse);
     expect(statusBarStyle(tester), SystemUiOverlayStyle.dark);
+  });
+
+  testWidgets('Settings saves a session token and restarts the session with it',
+      (tester) async {
+    final tokens = MemoryTokenStore();
+    await pumpApp(tester, tokenStore: tokens);
+    await tester.tap(find.text('⚙︎'));
+    await tester.pumpAndSettle();
+    expect(find.text('Built in · ••••_dev'), findsOneWidget);
+
+    final field =
+        find.byWidgetPredicate((w) => w is TextField && w.obscureText);
+    await tester.enterText(field, ' token_new ');
+    await tester.tap(find.text('Save & restart session'));
+    await tester.pumpAndSettle();
+    expect(tokens.tokens[DemoEnvironment.development], 'token_new');
+    expect(hosts.length, 2);
+    expect(hosts.first.signOutCalls, 1);
+    expect(find.text('Saved · ••••_new'), findsOneWidget);
+
+    await tester.tap(find.text('Remove token'));
+    await tester.pumpAndSettle();
+    expect(tokens.tokens, isEmpty);
+    expect(find.text('Built in · ••••_dev'), findsOneWidget);
+  });
+
+  testWidgets('settings and the form are locked while a checkout is in flight',
+      (tester) async {
+    await pumpApp(tester);
+    final quotes = hosts.single.requirementsCalls;
+    for (final kind in [
+      OnramperStateKindDto.authenticating,
+      OnramperStateKindDto.finalizing,
+      OnramperStateKindDto.rendering,
+    ]) {
+      clients.single.debugDispatchStateChanged(OnramperStateDto(kind: kind));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('⚙︎'));
+      await tester.tap(find.text('ETH'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.text('Trusted partner login'), findsNothing,
+          reason: kind.name);
+      expect(hosts.single.requirementsCalls, quotes, reason: kind.name);
+    }
+
+    clients.single.debugDispatchStateChanged(
+        OnramperStateDto(kind: OnramperStateKindDto.ready));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ETH'));
+    await tester.pumpAndSettle();
+    expect(hosts.single.requirementsCalls, quotes + 1);
   });
 
   testWidgets('SDK events do not rebuild the MaterialApp', (tester) async {

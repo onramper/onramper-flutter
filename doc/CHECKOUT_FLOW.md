@@ -50,7 +50,7 @@ Step by step:
 
 5. **User taps Buy.** The button records ToS consent, presents the OnramperID login sheet if the provider needs user identity (and the same sheet handles phone re-verification), then finalizes the intent with Onramper's backend. If you passed `prefill:`, the OnramperID screens arrive pre-populated. At finalize, `client.currentTransactionId` is set.
 
-6. **Plugin renders the payment surface.** Apple Pay, card webview, or other surface — chosen automatically from the provider's finalize response. For MoonPay Apple Pay quotes, the SDK runs MoonPay's checkout inside the payment sheet (guest checkout or onboarding, 3-D Secure, required payment disclosures). State transitions through `finalizing` → `rendering`.
+6. **Plugin renders the payment surface.** Apple Pay, card webview, or other surface — chosen automatically from the provider's finalize response. For MoonPay Apple Pay quotes, the SDK runs MoonPay's checkout inside the payment sheet (guest checkout or onboarding, 3-D Secure, required payment disclosures); with no disclosures to show, Buy opens the native Apple Pay sheet directly. State transitions through `finalizing` → `rendering`.
 
 7. **Outcome.** `CheckoutEventKind.completed` (with `checkoutId`), `CheckoutEventKind.paymentPending` (accepted, not yet settled), or `CheckoutEventKind.failed` (with `OnramperError`). On failure the native screen shows the error's `userMessage` and support code, and **Try Again** closes the sheet and starts a fresh checkout. Read `client.currentTransactionId` before calling `client.reset()`, which returns to `ready` for another checkout.
 

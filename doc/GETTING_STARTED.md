@@ -59,7 +59,7 @@ Add the plugin to `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  onramper_flutter: ^1.3.1
+  onramper_flutter: ^1.6.0
 ```
 
 Or pin a specific tag (useful for preview releases before they reach pub.dev):
@@ -69,7 +69,7 @@ dependencies:
   onramper_flutter:
     git:
       url: https://github.com/onramper/onramper-flutter.git
-      ref: v1.3.1
+      ref: v1.6.0
 ```
 
 Fetch packages and install pods:
@@ -170,6 +170,10 @@ The constructor starts native configuration exactly once and stores the setup fu
 
 `initialize` performs App Attest, exchanges the bootstrap token for a DPoP-bound session, and prepares all subsequent backend calls. After it resolves, `client.state.kind` is `OnramperStateKind.ready`.
 
+### Trusted partner login (optional)
+
+If your backend has already verified the user's email, it can add `user: { email }` to the signed session request. On Buy, the user is then signed in to OnramperID without the email code: in the best case there is no login UI at all, and if profile fields are missing only the OnramperID "additional info" form appears. No app code changes are needed; see [Backend session endpoint](BACKEND_SESSION_ENDPOINT.md#trusted-partner-login) for the request and the rules. Onramper enables it per integration, and on any failure the normal sign-in appears. When your app's signed-in user changes, follow [Lifecycle](#10-lifecycle).
+
 ➡️ **See [Backend session endpoint](BACKEND_SESSION_ENDPOINT.md)** for the upstream API contract and a reference implementation.
 
 ---
@@ -264,6 +268,8 @@ Tapping the button drives the native checkout flow internally:
 The button sizes itself to its native content — the Buy button plus any Terms of Service text and provider payment disclosures (for example MoonPay's, shown next to the Apple Pay button and not hideable). Don't wrap it in a fixed-height container.
 
 The button owns the whole loop — no separate `presentCheckout()` call is needed.
+
+While Buy spins, the SDK can present a sheet invisibly: the OnramperID login sheet during trusted login (up to about 15 seconds), and the MoonPay or Coinbase Apple Pay sheet until it needs the user (for example for 3-D Secure). Your screen stays interactive meanwhile, but it can't present its own sheet or modal until that sheet appears or closes, and a new `getCheckoutRequirements` call cancels the running checkout. Hold both while `client.state.kind` is `authenticating`, `finalizing` or `rendering`.
 
 ---
 
@@ -466,7 +472,7 @@ The button label ("Buy") is fixed by the SDK and not overridable from Dart.
 ## 10. Lifecycle
 
 - **`client.reset()`** — clears cached checkout state on both sides of the bridge, including `currentTransactionId` (read it first). Call before starting a fresh `getCheckoutRequirements` when the user changes amount, currency, or wallet. After reset, `client.state.kind` returns to `OnramperStateKind.ready`.
-- **`client.signOut()`** — wipes cached OnramperID (OIDC) tokens. The partner session (DPoP key + session token) is preserved, but the next checkout that requires identity re-prompts the login sheet.
+- **`client.signOut()`** — wipes cached OnramperID (OIDC) tokens. The partner session (DPoP key + session token) is preserved, but the next checkout that requires identity re-prompts the login sheet. It also clears the OnramperID web session and turns trusted partner login off for this client. **When your app's signed-in user changes**, call `signOut()`, dispose the client, and create and initialize a new one with a session minted for the new user (with their `user.email` if you use trusted login).
 - **`client.cancelPreparedIntent(buttonHandle)`** — drops a specific stored native checkout button by handle without tearing down the client. Call this on `requirements.buttonHandle` when your UI navigates away from a prepared intent without ever showing the button.
 - **`client.dispose()`** — waits for pending setup and attempts native cleanup even if setup failed. Repeated calls return the same future and share its success or failure; cleanup runs once. Both stream closes are initiated without waiting for paused subscribers, and `super.dispose()` always runs, even if native cleanup fails. Native cleanup platform failures throw `OnramperError`. Callbacks are detached and late callbacks ignored; if a newer client has been created since, its callbacks and native client are left in place. Subsequent setup-dependent methods throw `clientDisposed`; `reset()`, `signOut()` and `cancelPreparedIntent()` do nothing. Await disposal when possible; Flutter's synchronous `State.dispose()` must attach an error handler to the returned future.
 
@@ -484,6 +490,29 @@ void dispose() {
   super.dispose();
 }
 ```
+
+---
+
+## Stripe checkout (experimental)
+
+A native Stripe checkout inside the normal flow: USD to USDC on Solana, Ethereum or Base, paid with Apple Pay, for customers in the US outside New York, up to 100 USD per purchase before fees. It is off until your app turns it on.
+
+1. **Set up.** Stripe and Onramper set the checkout up for your app first (Stripe's onboarding for your app, and the Stripe provider on your Onramper account). Ask your Onramper contact.
+2. **Use Swift Package Manager**, on by default from Flutter 3.44. The plugin then includes the Stripe checkout; with CocoaPods it can't.
+3. **Add the capabilities** on the Runner target: **Apple Pay** with a merchant ID set up with Stripe, and **App Attest** with `com.apple.developer.devicecheck.appattest-environment` set to `production` (Stripe rejects `development`). It needs a physical iPhone.
+4. **Turn it on** once, before the first checkout:
+   ```dart
+   await client.enableStripeCheckout(merchantIdentifier: 'merchant.com.example');
+   ```
+5. **Request it** with `onlyOnramps: ['stripe']` in `getCheckoutRequirements`.
+
+After Buy, the Apple Pay sheet opens on its own. First-time users then create or sign in to a Link account (Stripe's checkout account) and may be asked to verify their identity; returning users sign in to Link before Apple Pay. The total Apple Pay charges, fees included, is `quote.providerContext?['sourceTotalAmount']` (a `ProviderJSONString`).
+
+Once paid, the checkout reports `paymentPending`, then `completed` when the USDC is delivered. Don't call `getCheckoutRequirements` in between: it cancels the running checkout. A declined card fails with `paymentFailed`. The Link sign-in is kept for the app session: `reset()` keeps it, `signOut()` logs the user out of Link.
+
+With CocoaPods, `enableStripeCheckout` throws `OnramperError` with kind `configurationError` (support code `FLUTTER-STRIPE-NEEDS-SPM`). `setStripeLinkSignInOverride` forces the Link sign-in order in demo and QA builds; production apps don't call it.
+
+**Other Stripe libraries.** With Swift Package Manager, the plugin pins Stripe's iOS SDK to exactly the version the iOS SDK uses (26.15.1), and an app can have only one version of it. `flutter_stripe` pins a different version, so an app that uses `flutter_stripe` currently needs Swift Package Manager off; the Stripe checkout then isn't available. Using both Stripe checkouts in one app is not supported yet.
 
 ---
 

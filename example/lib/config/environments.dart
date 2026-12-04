@@ -46,16 +46,17 @@ enum DemoEnvironment {
   final String sessionEndpoint;
 
   /// Reads this environment's secrets from [defines]. Development falls back
-  /// to the unprefixed keys so older `.env` files keep working.
+  /// to the unprefixed keys so older `.env` files keep working. The demo
+  /// token is optional: a token saved in Settings takes its place.
   ResolvedEnvironment resolve(Map<String, String> defines) {
     final missing = <String>[];
-    String value(String name) {
+    String value(String name, {bool required = true}) {
       final key = 'ONRAMPER_${_prefix}_$name';
       var v = (defines[key] ?? '').trim();
       if (v.isEmpty && this == DemoEnvironment.development) {
         v = (defines['ONRAMPER_$name'] ?? '').trim();
       }
-      if (v.isEmpty) missing.add(key);
+      if (v.isEmpty && required) missing.add(key);
       return v;
     }
 
@@ -63,13 +64,14 @@ enum DemoEnvironment {
       environment: this,
       apiKey: value('API_KEY'),
       clientId: value('CLIENT_ID'),
-      demoToken: value('DEMO_AUTH_TOKEN'),
+      demoToken: value('DEMO_AUTH_TOKEN', required: false),
       missing: List.unmodifiable(missing),
     );
   }
 }
 
-/// An environment plus its secrets; [missing] names any unset `.env` keys.
+/// An environment plus its secrets; [missing] names any unset required
+/// `.env` keys. [demoToken] is empty when `.env` has none.
 class ResolvedEnvironment {
   const ResolvedEnvironment({
     required this.environment,
@@ -84,6 +86,14 @@ class ResolvedEnvironment {
   final String clientId;
   final String demoToken;
   final List<String> missing;
+
+  ResolvedEnvironment withDemoToken(String token) => ResolvedEnvironment(
+        environment: environment,
+        apiKey: apiKey,
+        clientId: clientId,
+        demoToken: token,
+        missing: missing,
+      );
 
   OnramperEnvironment get sdkEnvironment => environment.sdkEnvironment;
   String get sessionEndpoint => environment.sessionEndpoint;

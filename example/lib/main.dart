@@ -12,6 +12,7 @@ import 'logging/log_file_store.dart';
 import 'logging/log_settings.dart';
 import 'logging/share_log_file.dart';
 import 'platform/ios_diagnostics.dart';
+import 'platform/session_token_store.dart';
 import 'screens/buy_crypto_screen.dart';
 import 'theme/demo_theme.dart';
 
@@ -40,10 +41,12 @@ OnramperClient defaultClientFactory(
       sessionExpirationHandler: onSessionExpired,
     );
 
-Future<SessionCredentials> defaultMintSession(ResolvedEnvironment env) =>
+Future<DemoSession> defaultMintSession(ResolvedEnvironment env,
+        {String? email}) =>
     SessionTokenService.fetch(
       authToken: env.demoToken,
       endpoint: env.sessionEndpoint,
+      email: email,
     );
 
 class ExampleApp extends StatefulWidget {
@@ -54,6 +57,7 @@ class ExampleApp extends StatefulWidget {
     this.clientFactory = defaultClientFactory,
     this.mintSession = defaultMintSession,
     this.defines = demoDefines,
+    this.tokenStore = const KeychainSessionTokenStore(),
     this.shareFile = shareLogFile,
   });
 
@@ -62,6 +66,7 @@ class ExampleApp extends StatefulWidget {
   final ClientFactory clientFactory;
   final SessionMinter mintSession;
   final Map<String, String> defines;
+  final SessionTokenStore tokenStore;
   final ShareLogFile shareFile;
 
   @override
@@ -79,6 +84,7 @@ class _ExampleAppState extends State<ExampleApp> {
       clientFactory: widget.clientFactory,
       mintSession: widget.mintSession,
       defines: widget.defines,
+      tokenStore: widget.tokenStore,
       onSdkLog: (record) {
         if (widget.logSettings.enabled) {
           unawaited(widget.logStore.append(record));

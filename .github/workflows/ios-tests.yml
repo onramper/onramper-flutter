@@ -7,13 +7,14 @@ on:
 
 jobs:
   pod-lib-lint:
-    # macos-26 for Xcode 26 / Swift 6.2, which the v1.1.0 xcframework needs.
+    # macos-26 for Xcode 26 / Swift 6.2, which the bundled xcframework needs.
+    # Xcode 27 fails this job: it rejects the Flutter pod's iOS 11 deployment target.
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.22.0'
+          flutter-version: '3.44.6'
           channel: stable
       - run: flutter pub get
       - name: Prepare OnramperSDK
@@ -30,3 +31,20 @@ jobs:
           test -d ios/Frameworks/OnramperSDK.xcframework
       - name: pod lib lint
         run: pod lib lint ios/onramper_flutter.podspec --allow-warnings
+
+  spm-build:
+    # Builds the example as a Swift package app with the Stripe checkout and
+    # checks Xcode embeds OnramperSDK's dynamic framework.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+      - run: flutter build ios --no-codesign --release
+        working-directory: example
+      - name: OnramperSDK.framework is embedded once
+        run: |
+          COUNT=$(find example/build/ios/iphoneos/Runner.app -name OnramperSDK.framework -type d | wc -l)
+          [ "$COUNT" -eq 1 ] || { echo "::error::Found $COUNT OnramperSDK.framework in Runner.app, expected 1."; exit 1; }

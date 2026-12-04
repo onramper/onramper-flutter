@@ -6,32 +6,34 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:onramper_flutter/onramper_flutter.dart';
 
+import '../platform/session_token_store.dart';
+
 /// Mints demo `sessionId`/`sessionToken` pairs from the selected environment's
-/// Onramper demo endpoint. The bearer token is injected at build time via
-/// `--dart-define`, never hard-coded.
+/// Onramper demo endpoint. The bearer token comes from Settings (Keychain) or,
+/// for local runs, `.env`; it is never hard-coded.
 ///
 /// In production your backend would call
 /// `POST {upstream}/partners/v2/{apiKey}/client-sessions` signed with your
 /// Ed25519 partner key — see `doc/BACKEND_SESSION_ENDPOINT.md` in the plugin
 /// repo for a reference implementation.
+///
+/// A non-blank `email` turns on trusted partner login: the demo service
+/// forwards it as `user.email` and reports [DemoSession.trustedLogin].
 class SessionTokenService {
-  static Future<SessionCredentials> fetch({
+  static Future<DemoSession> fetch({
     required String authToken,
     required String endpoint,
+    String? email,
     http.Client? client,
     Duration timeout = const Duration(seconds: 30),
   }) async {
     if (authToken.isEmpty) {
       throw const FormatException(
-        'The demo auth token for this environment is not set — add it to '
-        'example/.env (see .env.example).',
-      );
+          'No session token for this environment. Add one in Settings.');
     }
 
-    final masked = authToken.length <= 8
-        ? '****'
-        : '${authToken.substring(0, 4)}…${authToken.substring(authToken.length - 4)}';
-    debugPrint('SessionTokenService: POST $endpoint (token=$masked)');
+    debugPrint(
+        'SessionTokenService: POST $endpoint (token=${maskToken(authToken)})');
 
     final post = client?.post ?? http.post;
     final http.Response response;
@@ -45,6 +47,7 @@ class SessionTokenService {
         },
         body: jsonEncode({
           'scope': ['quotes:read', 'checkout:read', 'checkout:write'],
+          if (email != null && email.isNotEmpty) 'email': email,
         }),
       ).timeout(timeout);
     } on TimeoutException {
@@ -53,6 +56,9 @@ class SessionTokenService {
           'create-session timed out after ${timeout.inSeconds}s');
     }
 
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      throw const SessionTokenRejected();
+    }
     if (response.statusCode != 201) {
       throw HttpException(
         'create-session ${response.statusCode}: ${response.body}',
@@ -74,6 +80,29 @@ class SessionTokenService {
       );
     }
 
-    return SessionCredentials(sessionId: sessionId, sessionToken: sessionToken);
+    return DemoSession(
+        sessionId: sessionId,
+        sessionToken: sessionToken,
+        trustedLogin: TrustedLogin.values.asNameMap()[body['trustedLogin']]);
   }
+}
+
+/// The endpoint rotates its token, so a 401/403 almost always means a stale
+/// one.
+class SessionTokenRejected extends HttpException {
+  const SessionTokenRejected()
+      : super(
+            'Session token rejected (likely rotated). Update it in Settings.');
+}
+
+/// Trusted partner login result, reported only when an email was sent.
+enum TrustedLogin { bound, unavailable }
+
+class DemoSession extends SessionCredentials {
+  const DemoSession(
+      {required super.sessionId,
+      required super.sessionToken,
+      this.trustedLogin});
+
+  final TrustedLogin? trustedLogin;
 }

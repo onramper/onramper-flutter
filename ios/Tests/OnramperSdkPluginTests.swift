@@ -115,7 +115,7 @@ final class OnramperSdkPluginTests: XCTestCase {
 
     func test_sdkVersion_returnsNativeVersion() throws {
         XCTAssertEqual(try plugin.sdkVersion(), OnramperClient.sdkVersion)
-        XCTAssertEqual(try plugin.sdkVersion(), "1.3.1")
+        XCTAssertEqual(try plugin.sdkVersion(), "1.6.0")
     }
 
     // MARK: - configure

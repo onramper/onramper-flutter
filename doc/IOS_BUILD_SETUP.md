@@ -4,6 +4,10 @@ Build-time configuration for embedding the Onramper iOS SDK in a Flutter app: de
 
 ---
 
+## Swift Package Manager or CocoaPods
+
+The plugin works with both. With Swift Package Manager on (the default from Flutter 3.44), Flutter adds it as a Swift package: Xcode downloads OnramperSDK from the public [onramper-ios](https://github.com/onramper/onramper-ios) package on the first build, and the deployment target comes from the Runner target (the Podfile isn't used for this plugin). With it off (`flutter: config: enable-swift-package-manager: false` in your `pubspec.yaml`), the CocoaPods steps below apply. The Stripe checkout needs Swift Package Manager.
+
 ## 1. iOS deployment target
 
 The plugin requires **iOS 16.0 or higher**. Set this in two places:
@@ -48,6 +52,12 @@ Use `development` for debug and ad hoc builds. For App Store and TestFlight buil
 Your Flutter app's bundle identifier must be registered with Onramper before attestation will succeed. Bundle IDs are validated server-side; an unregistered ID is rejected with `OnramperError(kind: attestationFailed)`. Contact Onramper support to register your bundle ID.
 
 > ℹ️ **iOS only** — App Attest is unavailable on the iOS Simulator. Attempting to attest on a simulator surfaces as `OnramperError(kind: attestationFailed)`. Run on a physical device throughout integration.
+
+---
+
+### 2.3 Apple Pay for the Stripe checkout
+
+Only for the [Stripe checkout](GETTING_STARTED.md#stripe-checkout-experimental): in Xcode, Runner → Signing & Capabilities → **+ Capability** → **Apple Pay**, then tick the merchant ID set up with Stripe. This adds `com.apple.developer.in-app-payments` to `Runner.entitlements`. Also set the App Attest environment to `production` there; Stripe rejects `development`.
 
 ---
 

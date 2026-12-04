@@ -1,12 +1,15 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:onramper_flutter/onramper_flutter.dart';
 import 'package:onramper_flutter/src/platform/pigeon.g.dart';
 import 'package:onramper_flutter_example/app/demo_controller.dart';
+import 'package:onramper_flutter_example/app/session_token_service.dart';
 import 'package:onramper_flutter_example/config/environments.dart';
 
 import '../support/fake_host.dart';
+import '../support/memory_token_store.dart';
 
 const fullDefines = {
   'ONRAMPER_DEV_API_KEY': 'pk_test_dev',
@@ -31,19 +34,32 @@ class Rig {
   Completer<void>? mintGate;
   Object? mintError;
   int mints = 0;
+  final emails = <String?>[];
+  final tokens = <String>[];
+  final tokenStore = MemoryTokenStore();
+  final rejectedTokens = <String>{};
+  TrustedLogin? trustedLogin;
   void Function(FakeHost host, int index)? prepareHost;
 
   DemoController build({Map<String, String> defines = fullDefines}) =>
       DemoController(
         defines: defines,
+        tokenStore: tokenStore,
         onSdkLog: (_) {},
-        mintSession: (env) async {
+        mintSession: (env, {email}) async {
           mints++;
+          emails.add(email);
+          tokens.add(env.demoToken);
+          if (rejectedTokens.contains(env.demoToken)) {
+            throw const SessionTokenRejected();
+          }
           await mintGate?.future;
           final error = mintError;
           if (error != null) throw error;
-          return SessionCredentials(
-              sessionId: 's-${env.environment.name}', sessionToken: 't');
+          return DemoSession(
+              sessionId: 's-${env.environment.name}',
+              sessionToken: 't',
+              trustedLogin: email == null ? null : trustedLogin);
         },
         clientFactory: (config, onExpired) {
           final host = FakeHost(journal: journal, tag: 'h${hosts.length}');
@@ -66,6 +82,14 @@ List<String> lines(DemoController c) =>
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  const stripeChannel = MethodChannel('onramper_flutter/stripe');
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  // The native Stripe bridge is there unless a test removes this.
+  setUp(() => messenger.setMockMethodCallHandler(stripeChannel, (_) async {
+        return null;
+      }));
+  tearDown(() => messenger.setMockMethodCallHandler(stripeChannel, null));
 
   test('initializes with dark theme, debug logging and RN log lines', () async {
     final rig = Rig();
@@ -168,6 +192,144 @@ void main() {
     expect(c.isSwitching, isFalse);
     expect(lines(c), contains('switching environment → production'));
     expect(lines(c), contains('[production] SDK initialized'));
+    c.dispose();
+  });
+
+  test('turns the Stripe checkout on before initialize', () async {
+    final rig = Rig();
+    final stripe = <MethodCall>[];
+    messenger.setMockMethodCallHandler(stripeChannel, (call) async {
+      stripe.add(call);
+      rig.journal.add('stripe.${call.method}');
+      return null;
+    });
+    final c = rig.build();
+    await settle();
+    expect(rig.journal, [
+      'h0.configure',
+      'stripe.enable',
+      'stripe.setLinkSignInOverride',
+      'h0.initialize',
+    ]);
+    expect(stripe.first.arguments, {
+      'merchantIdentifier': 'merchant.com.onramper.stripe',
+      'merchantName': null
+    });
+
+    await c.setStripeLinkSignIn(StripeLinkSignIn.afterPayment);
+    expect(c.stripeLinkSignIn, StripeLinkSignIn.afterPayment);
+    expect(stripe.last.arguments, 'after_payment');
+    c.dispose();
+  });
+
+  test('without the Stripe bridge the demo initializes anyway', () async {
+    messenger.setMockMethodCallHandler(stripeChannel, null);
+    final rig = Rig();
+    final c = rig.build();
+    await settle();
+    expect(c.status, InitStatus.ready);
+    expect(
+        lines(c), contains('Stripe checkout unavailable: configurationError'));
+    c.dispose();
+  });
+
+  test('trusted login: apply signs out and re-mints with the email', () async {
+    final rig = Rig()..trustedLogin = TrustedLogin.bound;
+    final c = rig.build();
+    await settle();
+    expect(c.trustedLogin, isNull);
+
+    await c.applyTrustedLoginEmail('  user@example.com ');
+    await settle();
+    expect(rig.hosts[0].signOutCalls, 1);
+    expect(rig.emails, [null, 'user@example.com']);
+    expect(c.trustedLoginEmail, 'user@example.com');
+    expect(c.trustedLogin, TrustedLogin.bound);
+    expect(c.client, same(rig.clients.last));
+    expect(lines(c), contains('demo session minted, trusted login: bound'));
+    expect(lines(c).any((l) => l.contains('user@example.com')), isFalse);
+
+    await c.applyTrustedLoginEmail('');
+    await settle();
+    expect(rig.emails.last, isNull);
+    expect(c.trustedLogin, isNull);
+    c.dispose();
+  });
+
+  test('a token saved in Settings wins over the .env one', () async {
+    final rig = Rig();
+    rig.tokenStore.tokens[DemoEnvironment.development] = 'token_saved';
+    final c = rig.build();
+    await settle();
+    expect(c.status, InitStatus.ready);
+    expect(rig.tokens, ['token_saved']);
+    c.dispose();
+  });
+
+  test('a rejected saved token falls back to the built-in one', () async {
+    final rig = Rig()..rejectedTokens.add('token_stale');
+    rig.tokenStore.tokens[DemoEnvironment.development] = 'token_stale';
+    final c = rig.build();
+    await settle();
+    expect(c.status, InitStatus.ready);
+    expect(rig.tokens, ['token_stale', 'token_dev']);
+    expect(lines(c),
+        contains('saved session token rejected, trying the built-in one'));
+    c.dispose();
+  });
+
+  test('a rejected built-in token asks for a new one in Settings', () async {
+    final rig = Rig()..rejectedTokens.add('token_dev');
+    final c = rig.build();
+    await settle();
+    expect(c.status, InitStatus.error);
+    expect(c.initError, contains('Update it in Settings'));
+    expect(rig.tokens, ['token_dev']);
+    c.dispose();
+  });
+
+  test('no session token anywhere is an init error without minting', () async {
+    final rig = Rig();
+    final c = rig.build(
+        defines: {...fullDefines}..remove('ONRAMPER_DEV_DEMO_AUTH_TOKEN'));
+    await settle();
+    expect(c.status, InitStatus.error);
+    expect(c.initError, contains('No session token for Development'));
+    expect(rig.mints, 0);
+    c.dispose();
+  });
+
+  test('changing the active environment token signs out and re-initializes',
+      () async {
+    final rig = Rig();
+    final c = rig.build();
+    await settle();
+
+    await c.setSessionToken(DemoEnvironment.development, ' token_new ');
+    await settle();
+    expect(rig.tokenStore.tokens[DemoEnvironment.development], 'token_new');
+    expect(rig.hosts[0].signOutCalls, 1);
+    expect(rig.tokens, ['token_dev', 'token_new']);
+    expect(c.client, same(rig.clients.last));
+    expect(lines(c).any((l) => l.contains('token_new')), isFalse);
+
+    // Removing it falls back to the .env token.
+    await c.setSessionToken(DemoEnvironment.development, '');
+    await settle();
+    expect(rig.tokenStore.tokens, isEmpty);
+    expect(rig.tokens.last, 'token_dev');
+    c.dispose();
+  });
+
+  test('changing another environment token leaves the session alone', () async {
+    final rig = Rig();
+    final c = rig.build();
+    await settle();
+    await c.setSessionToken(DemoEnvironment.production, 'token_prod_new');
+    await settle();
+    expect(rig.tokenStore.tokens[DemoEnvironment.production], 'token_prod_new');
+    expect(rig.mints, 1);
+    expect(rig.hosts[0].signOutCalls, 0);
     c.dispose();
   });
 

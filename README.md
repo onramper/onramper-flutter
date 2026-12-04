@@ -20,6 +20,9 @@ Official Flutter plugin for the [Onramper](https://onramper.com) crypto on-ramp.
 
 `onramper_flutter` X.Y.Z bundles `OnramperSDK` X.Y.Z. Wrapper-only patch releases ship as `X.Y.Z+N` where `N` is the patch counter.
 
+To move to a new `OnramperSDK` release, run `dart run tool/bump_ios.dart X.Y.Z`
+and fill in the changelog stub it adds.
+
 For a wrapper-only release such as `1.3.1+1`, use that full version in
 `pubspec.yaml`, `OnramperClient.wrapperVersion`, the changelog heading, and the
 Git tag (`v1.3.1+1`). Set the podspec's `s.version` to `1.3.1.1` (replace `+`
@@ -28,17 +31,20 @@ The release workflow validates these versions and downloads the base SDK asset.
 
 ## Requirements
 
-- Flutter 3.22+, Dart 3.4+.
+- Flutter 3.22+, Dart 3.4+. Xcode 26+.
 - iOS 16+ deployment target.
+- With Swift Package Manager on (the default from Flutter 3.44), the plugin is a Swift package and Xcode downloads OnramperSDK from [onramper-ios](https://github.com/onramper/onramper-ios). With it off, `pod install` downloads it.
 - **App Attest capability** enabled on the Runner target with a `Runner.entitlements` file setting `com.apple.developer.devicecheck.appattest-environment` to `development` (debug) or `production` (release).
 - **Real device** for testing. App Attest is not available on the iOS Simulator; attempting to initialize on a simulator surfaces as `OnramperError(kind: attestationFailed)`.
 - Your app's **bundle identifier registered with Onramper**. Unregistered bundles are rejected server-side with `attestationFailed`.
 
 ## Install
 
+The experimental Stripe checkout is included and off until you turn it on (Swift Package Manager only); see [Stripe checkout](https://github.com/onramper/onramper-flutter/blob/master/doc/GETTING_STARTED.md#stripe-checkout-experimental).
+
 ```yaml
 dependencies:
-  onramper_flutter: ^1.3.1
+  onramper_flutter: ^1.6.0
 ```
 
 Or pin a specific tag (useful for preview releases before they reach pub.dev):
@@ -48,7 +54,7 @@ dependencies:
   onramper_flutter:
     git:
       url: https://github.com/onramper/onramper-flutter.git
-      ref: v1.3.1
+      ref: v1.6.0
 ```
 
 Then:

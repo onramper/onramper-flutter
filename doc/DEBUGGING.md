@@ -270,4 +270,9 @@ and request a fresh quote. Track pending payments before starting another paymen
 | Previously signed-in users see the OnramperID login again after upgrading | Credentials are now stored per environment (SDK 1.3.0) | Expected once per user; no action needed. |
 | Checkout button shows nothing | Prepared button expired (5 min) or was superseded | Request a new quote. |
 | Build fails — Swift module not found | Xcode < 26 | Update to Xcode 26+. |
+| `configurationError` (`FLUTTER-STRIPE-NEEDS-SPM`) from `enableStripeCheckout` | The app builds the plugin with CocoaPods, which can't include Stripe's iOS SDK | Turn Swift Package Manager on, then rebuild. |
+| Swift Package Manager can't resolve `stripe-ios-spm` | Another package, such as `flutter_stripe`, pins a different Stripe iOS SDK version | Turn Swift Package Manager off for the app (`enable-swift-package-manager: false`); the Stripe checkout then isn't available. |
+| Stripe checkout ends with "Checkout could not continue" | App Attest environment is `development` | Set it to `production` in `Runner.entitlements`. |
+| Xcode 27: "IPHONEOS_DEPLOYMENT_TARGET is set to 13.0" in the Pods project | Xcode 27 rejects the Flutter pod's default target | Raise every pod target to 16.0 in your Podfile's `post_install`. |
+| Build warning "Conflicting parseable interfaces for Swift Module OnramperSDK" | Expected with the Stripe checkout | None; it's harmless. |
 | Payment sheet obscured by Flutter debug overlay | Running in debug mode | Use `flutter run --release` or `--profile` for checkout testing. |

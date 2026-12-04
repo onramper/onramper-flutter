@@ -52,6 +52,34 @@ import UIKit
         result(FlutterMethodNotImplemented)
       }
     }
+
+    let tokens = FlutterMethodChannel(
+      name: "onramper_flutter_example/session_tokens",
+      binaryMessenger: messenger
+    )
+    tokens.setMethodCallHandler { call, result in
+      let args = call.arguments as? [String: String]
+      guard let environment = args?["environment"] else {
+        result(FlutterError(code: "bad_args", message: "Expected an environment", details: nil))
+        return
+      }
+      let status: OSStatus
+      switch call.method {
+      case "read":
+        result(SessionTokenKeychain.read(environment))
+        return
+      case "save":
+        status = SessionTokenKeychain.save(args?["token"] ?? "", for: environment)
+      case "remove":
+        status = SessionTokenKeychain.remove(environment)
+      default:
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      result(status == errSecSuccess
+        ? nil
+        : FlutterError(code: "keychain", message: "Keychain error \(status)", details: nil))
+    }
   }
 
   /// Hardware model id, e.g. `iPhone15,2` (`arm64` on the simulator).
@@ -84,5 +112,49 @@ import UIKit
           let teamId = accessGroup.split(separator: ".").first
     else { return nil }
     return String(teamId)
+  }
+}
+
+/// Per-environment bearer token for the demo session endpoint. The endpoint
+/// rotates it, so testers paste it in Settings instead of building it in. Kept
+/// on this device only (no iCloud sync) and readable after first unlock, so an
+/// expired session can be re-minted in the background. The SDK only deletes
+/// its own `com.onramper.sdk*` items, so signing out keeps these.
+enum SessionTokenKeychain {
+  private static let service = "onramper_flutter_example.session_token"
+
+  private static func query(_ environment: String) -> [CFString: Any] {
+    [kSecClass: kSecClassGenericPassword, kSecAttrService: service, kSecAttrAccount: environment]
+  }
+
+  static func read(_ environment: String) -> String? {
+    var query = query(environment)
+    query[kSecReturnData] = true
+    query[kSecMatchLimit] = kSecMatchLimitOne
+    var result: CFTypeRef?
+    guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
+          let data = result as? Data,
+          let token = String(data: data, encoding: .utf8),
+          !token.isEmpty
+    else { return nil }
+    return token
+  }
+
+  static func save(_ token: String, for environment: String) -> OSStatus {
+    let update: [CFString: Any] = [
+      kSecValueData: Data(token.utf8),
+      kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+    ]
+    var status = SecItemUpdate(query(environment) as CFDictionary, update as CFDictionary)
+    if status == errSecItemNotFound {
+      let attributes = query(environment).merging(update) { _, new in new }
+      status = SecItemAdd(attributes as CFDictionary, nil)
+    }
+    return status
+  }
+
+  static func remove(_ environment: String) -> OSStatus {
+    let status = SecItemDelete(query(environment) as CFDictionary)
+    return status == errSecItemNotFound ? errSecSuccess : status
   }
 }

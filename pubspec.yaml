@@ -1,6 +1,6 @@
 name: onramper_flutter
 description: Official Flutter plugin for the Onramper crypto on-ramp. Configures, initializes, and embeds a native SwiftUI checkout button. iOS-only, requires iOS 16+ and App Attest.
-version: 1.3.1
+version: 1.6.0
 homepage: https://github.com/onramper/onramper-flutter
 repository: https://github.com/onramper/onramper-flutter
 issue_tracker: https://github.com/onramper/onramper-flutter/issues
@@ -21,7 +21,7 @@ dev_dependencies:
   # Pinned rather than caret-versioned because pigeon writes its own version
   # into the generated file header, so any bump causes the CI drift check to
   # fail. 22.7.2 is the last release compatible with the Dart 3.4.0 that
-  # ships with Flutter 3.22.0 (used by CI).
+  # ships with Flutter 3.22.0, the plugin's minimum.
   pigeon: 22.7.2
 
 flutter:

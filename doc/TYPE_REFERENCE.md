@@ -116,8 +116,8 @@ The constructor starts native configuration exactly once and stores the setup fu
 
 | Member | Type | Description |
 |---|---|---|
-| `wrapperVersion` | `String` (const) | Version of this Flutter plugin, e.g. `'1.3.1'`. |
-| `sdkVersion()` | `Future<String>` | Version of the bundled native OnramperSDK, e.g. `'1.3.1'`. No client instance needed. |
+| `wrapperVersion` | `String` (const) | Version of this Flutter plugin, e.g. `'1.6.0'`. |
+| `sdkVersion()` | `Future<String>` | Version of the bundled native OnramperSDK, e.g. `'1.6.0'`. No client instance needed. |
 
 **Methods:**
 
@@ -129,6 +129,8 @@ The constructor starts native configuration exactly once and stores the setup fu
 | `signOut()` | `Future<void>` | Wipes stored OnramperID OIDC tokens. Does not invalidate the partner session. |
 | `cancelPreparedIntent(String buttonHandle)` | `Future<void>` | Drops a specific native button by handle. Call when navigating away from a prepared intent. |
 | `dispose()` | `Future<void>` | Waits for pending setup; attempts native cleanup even after setup failure. Repeated calls share one future and its success or failure, with no duplicate cleanup. Initiates both stream closes without waiting for paused subscribers; `super.dispose()` always runs. Native cleanup platform failures throw `OnramperError`; subsequent setup-dependent methods throw `clientDisposed` (`reset`, `signOut` and `cancelPreparedIntent` do nothing) and late callbacks are ignored. Disposing an older client leaves a newer client's callbacks and native client in place. |
+| `enableStripeCheckout({required merchantIdentifier, merchantName})` | `Future<void>` | Turns on the [Stripe checkout](GETTING_STARTED.md#stripe-checkout-experimental). Needs Swift Package Manager; with CocoaPods throws `configurationError`. |
+| `setStripeLinkSignInOverride(StripeLinkSignIn? order)` | `Future<void>` | Demo and QA override of the Stripe checkout's Link sign-in order; `null` follows Onramper's setting. |
 
 Operational SDK and platform-bridge failures from public calls throw `OnramperError`, including `OnramperClient.sdkVersion()` and `dispose()`. Programming errors propagate unchanged. SDK errors delivered as `OnramperErrorDto` retain their SDK kind and structured fields. For other bridge failures, the mapping is:
 
@@ -153,6 +155,13 @@ Optional `prefill:` for `getCheckoutRequirements`. Pre-populates OnramperID sign
 | `phoneNumber` | `String?` | E.164, e.g. `+3712345678`. The user still verifies it. |
 
 ---
+
+### `StripeLinkSignIn`
+
+| Value | Wire name | Meaning |
+|---|---|---|
+| `beforePayment` | `before_payment` | Returning Link users sign in to Link before Apple Pay. |
+| `afterPayment` | `after_payment` | Apple Pay first, then Link. |
 
 ## State
 

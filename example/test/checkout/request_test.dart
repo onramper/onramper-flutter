@@ -39,6 +39,18 @@ void main() {
     expect(es.withCountry(DemoCountry.us).fiat, DemoFiat.usd);
   });
 
+  test('the Stripe preset asks for USD to USDC on Solana from California', () {
+    final request = const BuyForm(onramp: 'moonpay', amount: '300')
+        .withStripePreset()
+        .toRequest()!;
+    final data = request.transactionData;
+    expect(request.onlyOnramps, ['stripe']);
+    expect((data.source, data.destination, data.amount, data.paymentMethod),
+        ('usd', 'usdc_solana', 25.0, 'applepay'));
+    expect((data.country, data.subdivision, data.wallet.network),
+        ('us', 'us-ca', 'solana'));
+  });
+
   test('onramp filter sends onlyOnramps with the selected id', () {
     const form = BuyForm(onramp: 'moonpay');
     expect(form.toRequest()!.onlyOnramps, ['moonpay']);
@@ -52,7 +64,7 @@ void main() {
   test('each crypto maps to its network and predefined wallet', () {
     for (final c in DemoCrypto.values) {
       final data = const BuyForm().withCrypto(c).toRequest()!.transactionData;
-      expect(data.destination, c.name);
+      expect(data.destination, c.id);
       expect(data.wallet.network, c.network);
       expect(data.wallet.address, c.defaultWallet);
     }
