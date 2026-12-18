@@ -78,7 +78,7 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
 
   /// Version of this Flutter plugin. `X.Y.Z` bundles native OnramperSDK
   /// `X.Y.Z`.
-  static const String wrapperVersion = '1.6.0';
+  static const String wrapperVersion = '1.6.1';
 
   /// Version of the bundled native OnramperSDK (e.g. "1.3.1"). Works without a
   /// client instance. Useful for diagnostics and support screens.

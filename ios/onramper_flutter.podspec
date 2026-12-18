@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'onramper_flutter'
-  s.version          = '1.6.0'
+  s.version          = '1.6.1'
   s.summary          = 'Flutter plugin wrapping OnramperSDK (iOS).'
   s.description      = 'iOS-only Flutter plugin for the Onramper crypto on-ramp.'
   s.homepage         = 'https://github.com/onramper/onramper-flutter'
@@ -32,9 +32,9 @@ Pod::Spec.new do |s|
   # ONRAMPER_SDK_SHA256 from the onramper-ios release.
   s.prepare_command = <<~CMD
     set -euo pipefail
-    ONRAMPER_SDK_VERSION="v1.6.0"
-    ONRAMPER_SDK_ASSET_ID="710160828"
-    ONRAMPER_SDK_SHA256="c2536ad456176dd03c1bb5ff4e0d1ecc888655418d1f3d8751cdf687e9690e5a"
+    ONRAMPER_SDK_VERSION="v1.6.1"
+    ONRAMPER_SDK_ASSET_ID="901606844"
+    ONRAMPER_SDK_SHA256="987e6658c18eada4e43273f2da05af1dc85ebf63c6413b003bc850cfd79b517a"
     FRAMEWORKS_DIR="Frameworks"
     XCFRAMEWORK_DIR="$FRAMEWORKS_DIR/OnramperSDK.xcframework"
     VERSION_STAMP="$FRAMEWORKS_DIR/.version"

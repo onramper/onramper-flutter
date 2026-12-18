@@ -1,6 +1,6 @@
 import XCTest
 @testable import onramper_flutter
-import OnramperSDK
+@_spi(OnramperWrapper) import OnramperSDK
 import SwiftUI
 
 final class BridgeMappersTests: XCTestCase {
@@ -13,7 +13,8 @@ final class BridgeMappersTests: XCTestCase {
             logLevel: .debug,
             hasLogHandler: false,
             isEventLoggingEnabled: false,
-            isEventConsoleLoggingEnabled: false
+            isEventConsoleLoggingEnabled: false,
+            wrapperVersion: "1.6.1"
         )
 
         let native = BridgeMappers.toNative(dto, logHandler: nil, sessionExpirationHandler: { fatalError("not invoked in this test") })
@@ -34,7 +35,8 @@ final class BridgeMappersTests: XCTestCase {
             logLevel: .off,
             hasLogHandler: false,
             isEventLoggingEnabled: false,
-            isEventConsoleLoggingEnabled: false
+            isEventConsoleLoggingEnabled: false,
+            wrapperVersion: "1.6.1"
         )
 
         let native = BridgeMappers.toNative(dto, logHandler: nil, sessionExpirationHandler: { fatalError() })
@@ -960,12 +962,38 @@ final class BridgeMappersTests: XCTestCase {
         XCTAssertEqual(dto.supportCode, "FLUTTER-INTENT-INVALIDATED")
     }
 
+    // MARK: - Wrapper identity
+
+    func test_configuration_reportsTheFlutterWrapperWithThePluginVersion() {
+        let native = BridgeMappers.toNative(makeDto(wrapperVersion: "1.6.1"), logHandler: nil,
+                                            sessionExpirationHandler: { fatalError() })
+        guard let wrapper = native.wrapper, case .flutter = wrapper.kind else {
+            return XCTFail("expected the Flutter Wrapper, got \(String(describing: native.wrapper?.kind))")
+        }
+        XCTAssertEqual(wrapper.version, "1.6.1")
+    }
+
+    func test_configuration_wrapperOnlyPubVersion_becomesASemverSuffix() {
+        // pub marks wrapper-only releases with build metadata (1.6.1+1); the iOS SDK
+        // accepts X.Y.Z(-suffix) only.
+        let native = BridgeMappers.toNative(makeDto(wrapperVersion: "1.6.1+1"), logHandler: nil,
+                                            sessionExpirationHandler: { fatalError() })
+        XCTAssertEqual(native.wrapper?.version, "1.6.1-1")
+    }
+
+    private func makeDto(wrapperVersion: String) -> ConfigurationDto {
+        ConfigurationDto(apiKey: "pk", clientId: "c", environment: .production, theme: .system,
+                         logLevel: .off, hasLogHandler: false, isEventLoggingEnabled: false,
+                         isEventConsoleLoggingEnabled: false, wrapperVersion: wrapperVersion)
+    }
+
     // MARK: - Logging
 
     func test_configuration_passesFlagsAndLogHandler() {
         let dto = ConfigurationDto(apiKey: "pk", clientId: "c", environment: .production, theme: .system,
                                    logLevel: .info, hasLogHandler: true,
-                                   isEventLoggingEnabled: true, isEventConsoleLoggingEnabled: true)
+                                   isEventLoggingEnabled: true, isEventConsoleLoggingEnabled: true,
+                                   wrapperVersion: "1.6.1")
         let native = BridgeMappers.toNative(dto, logHandler: { _ in }, sessionExpirationHandler: { fatalError() })
         XCTAssertTrue(native.isEventLoggingEnabled)
         XCTAssertTrue(native.isEventConsoleLoggingEnabled)

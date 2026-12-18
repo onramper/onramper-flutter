@@ -43,7 +43,7 @@ Add the plugin to your app's `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  onramper_flutter: ^1.6.0
+  onramper_flutter: ^1.6.1
 ```
 
 Or pin a specific tag (useful for preview releases before they reach pub.dev):
@@ -53,7 +53,7 @@ dependencies:
   onramper_flutter:
     git:
       url: https://github.com/onramper/onramper-flutter.git
-      ref: v1.6.0
+      ref: v1.6.1
 ```
 
 Then fetch packages and pods:

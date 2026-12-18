@@ -26,6 +26,7 @@ class ConfigurationDto {
     required this.hasLogHandler,
     required this.isEventLoggingEnabled,
     required this.isEventConsoleLoggingEnabled,
+    required this.wrapperVersion,
   });
   final String apiKey;
   final String clientId;
@@ -38,6 +39,10 @@ class ConfigurationDto {
   final bool hasLogHandler;
   final bool isEventLoggingEnabled;
   final bool isEventConsoleLoggingEnabled;
+
+  /// This plugin's version (`OnramperClient.wrapperVersion`). Native reports
+  /// it to the iOS SDK as the Flutter Wrapper (diagnostics only).
+  final String wrapperVersion;
 }
 
 class LogRecordDto {

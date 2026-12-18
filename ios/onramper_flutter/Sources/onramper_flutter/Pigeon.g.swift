@@ -215,6 +215,9 @@ struct ConfigurationDto {
   var hasLogHandler: Bool
   var isEventLoggingEnabled: Bool
   var isEventConsoleLoggingEnabled: Bool
+  /// This plugin's version (`OnramperClient.wrapperVersion`). Native reports
+  /// it to the iOS SDK as the Flutter Wrapper (diagnostics only).
+  var wrapperVersion: String
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
@@ -227,6 +230,7 @@ struct ConfigurationDto {
     let hasLogHandler = pigeonVar_list[5] as! Bool
     let isEventLoggingEnabled = pigeonVar_list[6] as! Bool
     let isEventConsoleLoggingEnabled = pigeonVar_list[7] as! Bool
+    let wrapperVersion = pigeonVar_list[8] as! String
 
     return ConfigurationDto(
       apiKey: apiKey,
@@ -236,7 +240,8 @@ struct ConfigurationDto {
       logLevel: logLevel,
       hasLogHandler: hasLogHandler,
       isEventLoggingEnabled: isEventLoggingEnabled,
-      isEventConsoleLoggingEnabled: isEventConsoleLoggingEnabled
+      isEventConsoleLoggingEnabled: isEventConsoleLoggingEnabled,
+      wrapperVersion: wrapperVersion
     )
   }
   func toList() -> [Any?] {
@@ -249,6 +254,7 @@ struct ConfigurationDto {
       hasLogHandler,
       isEventLoggingEnabled,
       isEventConsoleLoggingEnabled,
+      wrapperVersion,
     ]
   }
 }

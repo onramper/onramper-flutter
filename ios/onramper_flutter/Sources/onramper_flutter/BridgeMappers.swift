@@ -1,5 +1,5 @@
 import Foundation
-import OnramperSDK
+@_spi(OnramperWrapper) import OnramperSDK
 import SwiftUI
 
 enum BridgeMappers {
@@ -8,7 +8,7 @@ enum BridgeMappers {
         logHandler: OnramperLogHandler?,
         sessionExpirationHandler: @escaping @Sendable () async throws -> SessionCredentials
     ) -> OnramperConfiguration {
-        OnramperConfiguration(
+        var configuration = OnramperConfiguration(
             apiKey: dto.apiKey,
             clientId: dto.clientId,
             environment: toNative(dto.environment),
@@ -19,6 +19,16 @@ enum BridgeMappers {
             isEventConsoleLoggingEnabled: dto.isEventConsoleLoggingEnabled,
             sessionExpirationHandler: sessionExpirationHandler
         )
+        // Diagnostics only: the SDK sends X-Onramper-Wrapper: flutter-<plugin version>.
+        configuration.wrapper = OnramperWrapperInfo(kind: .flutter, version: wrapperVersion(dto.wrapperVersion))
+        return configuration
+    }
+
+    /// The plugin's pub version as the iOS SDK expects a Wrapper version, `X.Y.Z(-suffix)`.
+    /// pub marks wrapper-only releases with build metadata (`1.6.1+1`), so `+` becomes `-`
+    /// (`flutter-1.6.1-1`), the form React Native uses for its wrapper-only releases.
+    static func wrapperVersion(_ pubVersion: String) -> String {
+        pubVersion.replacingOccurrences(of: "+", with: "-")
     }
 
     static func toNative(_ dto: EnvironmentDto) -> OnramperConfiguration.Environment {
