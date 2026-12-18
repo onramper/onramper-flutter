@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:onramper_flutter/src/models/configuration.dart';
 import 'package:onramper_flutter/src/platform/pigeon.g.dart';
@@ -95,5 +97,16 @@ void main() {
     expect(plain.hasLogHandler, isFalse);
     expect(plain.isEventLoggingEnabled, isFalse);
     expect(plain.isEventConsoleLoggingEnabled, isFalse);
+  });
+
+  test(
+      'toDto sends the plugin version from pubspec.yaml as the Wrapper version',
+      () {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    final version =
+        RegExp(r'^version:\s*(\S+)', multiLine: true).firstMatch(pubspec)!;
+    final dto =
+        const OnramperConfiguration(apiKey: 'pk', clientId: 'c').toDto();
+    expect(dto.wrapperVersion, version.group(1));
   });
 }

@@ -115,7 +115,7 @@ final class OnramperSdkPluginTests: XCTestCase {
 
     func test_sdkVersion_returnsNativeVersion() throws {
         XCTAssertEqual(try plugin.sdkVersion(), OnramperClient.sdkVersion)
-        XCTAssertEqual(try plugin.sdkVersion(), "1.6.0")
+        XCTAssertEqual(try plugin.sdkVersion(), "1.6.1")
     }
 
     // MARK: - configure
@@ -280,7 +280,8 @@ final class OnramperSdkPluginTests: XCTestCase {
             logLevel: .off,
             hasLogHandler: false,
             isEventLoggingEnabled: false,
-            isEventConsoleLoggingEnabled: false
+            isEventConsoleLoggingEnabled: false,
+            wrapperVersion: "1.6.1"
         )
     }
 

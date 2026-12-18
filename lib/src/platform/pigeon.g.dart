@@ -171,6 +171,7 @@ class ConfigurationDto {
     required this.hasLogHandler,
     required this.isEventLoggingEnabled,
     required this.isEventConsoleLoggingEnabled,
+    required this.wrapperVersion,
   });
 
   String apiKey;
@@ -191,6 +192,10 @@ class ConfigurationDto {
 
   bool isEventConsoleLoggingEnabled;
 
+  /// This plugin's version (`OnramperClient.wrapperVersion`). Native reports
+  /// it to the iOS SDK as the Flutter Wrapper (diagnostics only).
+  String wrapperVersion;
+
   Object encode() {
     return <Object?>[
       apiKey,
@@ -201,6 +206,7 @@ class ConfigurationDto {
       hasLogHandler,
       isEventLoggingEnabled,
       isEventConsoleLoggingEnabled,
+      wrapperVersion,
     ];
   }
 
@@ -215,6 +221,7 @@ class ConfigurationDto {
       hasLogHandler: result[5]! as bool,
       isEventLoggingEnabled: result[6]! as bool,
       isEventConsoleLoggingEnabled: result[7]! as bool,
+      wrapperVersion: result[8]! as String,
     );
   }
 }

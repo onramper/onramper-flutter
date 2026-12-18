@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 and the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 1.6.1 — OnramperSDK for iOS 1.6.1
+
+Bundles [OnramperSDK](https://github.com/onramper/onramper-ios) **v1.6.1**.
+See [OnramperSDK for iOS 1.6.1](https://github.com/onramper/onramper-ios/releases/tag/v1.6.1).
+
+### Added
+
+- **Onramper can tell Flutter apps apart in its diagnostics.** The iOS SDK
+  now sends this plugin's version with each checkout request (for example
+  `flutter-1.6.1`). Nothing to configure, and no Dart API change. In the SDK's
+  logs, `client.configured` carries the same `wrapper` value.
+
 ## 1.6.0 — Parity with OnramperSDK for iOS 1.6.0
 
 Bundles [OnramperSDK](https://github.com/onramper/onramper-ios) **v1.6.0**

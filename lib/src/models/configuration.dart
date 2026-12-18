@@ -1,3 +1,4 @@
+import '../onramper_client.dart' show OnramperClient;
 import '../platform/pigeon.g.dart';
 import 'log_record.dart';
 
@@ -84,5 +85,6 @@ class OnramperConfiguration {
         hasLogHandler: logHandler != null,
         isEventLoggingEnabled: isEventLoggingEnabled,
         isEventConsoleLoggingEnabled: isEventConsoleLoggingEnabled,
+        wrapperVersion: OnramperClient.wrapperVersion,
       );
 }
