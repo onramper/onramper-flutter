@@ -1,7 +1,12 @@
 # Publishes to pub.dev via OIDC trusted publishing, then creates the GitHub
-# release. Dispatched by `release.yml` on the `v<version>` tag it pushes;
-# don't run it by hand unless re-publishing a tag whose publish failed (pick
-# the tag, not a branch, in "Use workflow from").
+# release. A Release candidate (vX.Y.Z-rc.N) is a pub prerelease and a GitHub
+# prerelease; it and a Backport (a stable version below the highest one) are
+# not marked as the latest GitHub release. pub.dev's latest is always the
+# highest stable version. Dispatched by `release.yml` on the `v<version>` tag
+# it pushes, so this file runs as it is at the tag: a release/X.Y branch
+# carries master's copy, which release.yml checks. Don't run it by hand
+# unless re-publishing a tag whose publish failed (pick the tag, not a
+# branch, in "Use workflow from").
 #
 # Not the dart-lang/setup-dart reusable publish workflow: that one installs
 # only the Dart SDK, and this package depends on `sdk: flutter`.
@@ -51,10 +56,17 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Verify tag is on master
+      # master, or release/X.Y of the version's own Release line.
+      - name: Verify tag is on a release branch
         run: |
-          git merge-base --is-ancestor "$GITHUB_SHA" origin/master \
-            || { echo "::error::${GITHUB_REF_NAME} (${GITHUB_SHA}) is not on master."; exit 1; }
+          VERSION="${GITHUB_REF_NAME#v}"
+          LINE=$(cut -d. -f1,2 <<< "$VERSION")
+          for BRANCH in master "release/${LINE}"; do
+            if git merge-base --is-ancestor "$GITHUB_SHA" "origin/${BRANCH}" 2>/dev/null; then
+              echo "${GITHUB_REF_NAME} is on ${BRANCH}."; exit 0
+            fi
+          done
+          echo "::error::${GITHUB_REF_NAME} (${GITHUB_SHA}) is on neither master nor release/${LINE}."; exit 1
 
       # Registers the GitHub OIDC token with pub for https://pub.dev. Must run
       # before flutter-action so `flutter pub publish` picks up the token.
@@ -85,6 +97,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Only the highest stable version is the latest release; a Backport or
+      # a Release candidate never takes that from the newest line.
+      - name: Choose release flags
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "$VERSION" == *-* ]]; then
+            FLAGS="--prerelease --latest=false"
+          else
+            HIGHEST=$(git ls-remote --tags --refs origin 'v*' | sed 's#.*refs/tags/v##' \
+              | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+            if [ "$VERSION" = "$HIGHEST" ]; then FLAGS="--latest=true"; else FLAGS="--latest=false"; fi
+          fi
+          echo "GitHub release flags: $FLAGS"
+          echo "RELEASE_FLAGS=$FLAGS" >> "$GITHUB_ENV"
+
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -95,7 +123,9 @@ jobs:
             $0 ~ "^## " { if (found) exit; if ($0 == "## " v || index($0, "## " v " ") == 1) { found = 1; next } }
             found
           ' CHANGELOG.md > release-notes.md
+          # RELEASE_FLAGS is unquoted on purpose: it holds separate flags.
+          # shellcheck disable=SC2086
           gh release create "$GITHUB_REF_NAME" \
             --title "$GITHUB_REF_NAME" \
             --notes-file release-notes.md \
-            --verify-tag
+            --verify-tag $RELEASE_FLAGS

@@ -3,8 +3,14 @@ name: release
 # Manual-dispatch release cutter. Versions are bumped in PRs with
 # tool/bump_ios.dart or tool/bump_wrapper.dart (pubspec.yaml, the podspec,
 # CHANGELOG.md, the README Compatibility matrix row); this workflow only
-# verifies that master is ready to ship as the given version, pushes the
-# `v<version>` tag, and starts `publish.yml` on that tag.
+# verifies that the source branch is ready to ship as the given version,
+# pushes the `v<version>` tag on the commit it verified, and starts
+# `publish.yml` on that tag.
+#
+# Always run it from master: `source_ref` names the branch to release, master
+# or `release/X.Y` for a Backport on an older Release line, so a branch cut
+# from an old tag still gets today's checks. A Release candidate, X.Y.Z-rc.N,
+# is published as a pub prerelease. See CONTRIBUTING.md.
 #
 # Wrapper version: the embedded Core SDK's major.minor with its own patch, so
 # Wrapper 1.6.2 may embed Core SDK 1.6.1. The podspec declares the Core SDK
@@ -20,8 +26,12 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Wrapper version from pubspec.yaml, e.g. 1.6.2. Embeds the Core SDK the podspec names, with the same major.minor.'
+        description: 'Wrapper version from pubspec.yaml, e.g. 1.6.2, or a Release candidate 1.7.0-rc.1. Embeds the Core SDK the podspec names, with the same major.minor.'
         required: true
+      source_ref:
+        description: 'Branch to release: master, or release/X.Y for a Backport on that Release line'
+        required: true
+        default: master
 
 jobs:
   # Read-only: runs Flutter and dependency code (pub get, analyze, test).
@@ -31,28 +41,54 @@ jobs:
       contents: read
     env:
       VERSION: ${{ inputs.version }}
+      SOURCE_REF: ${{ inputs.source_ref }}
+    outputs:
+      # The commit verified here; the tag job tags exactly this one.
+      sha: ${{ steps.source.outputs.sha }}
     steps:
       # A job-level `if` would skip the run and leave it green.
       - name: Require master
         run: |
           if [ "$GITHUB_REF" != "refs/heads/master" ]; then
-            echo "::error::Run release from master, not ${GITHUB_REF}."; exit 1
+            echo "::error::Run release from master, not ${GITHUB_REF}. Pick the branch to release in source_ref."; exit 1
+          fi
+
+      - name: Validate version format
+        run: |
+          if ! [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-rc\.[1-9][0-9]*)?$ ]]; then
+            echo "::error::Version '$VERSION' must be X.Y.Z, or X.Y.Z-rc.N for a Release candidate."; exit 1
+          fi
+
+      # master, or release/X.Y of the version's own Release line.
+      - name: Check source ref
+        run: |
+          LINE=$(cut -d. -f1,2 <<< "$VERSION")
+          if [ "$SOURCE_REF" != "master" ] && [ "$SOURCE_REF" != "release/${LINE}" ]; then
+            echo "::error::source_ref '${SOURCE_REF}' must be master or release/${LINE}."; exit 1
           fi
 
       - uses: actions/checkout@v4
         with:
+          ref: refs/heads/${{ inputs.source_ref }}
+          # Also fetches this run's master commit for the publish.yml check.
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Record the verified commit
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # publish.yml runs from the tag, so the tag must carry master's. A
+      # release/X.Y branch cut from an old tag gets it in its first Backport.
+      - name: Check publish workflow
+        run: |
+          git diff --quiet "$GITHUB_SHA" HEAD -- .github/workflows/publish.yml \
+            || { echo "::error::${SOURCE_REF}'s .github/workflows/publish.yml differs from master's. Copy master's into ${SOURCE_REF} first."; exit 1; }
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           flutter-version: '3.44.6'
           channel: stable
-
-      - name: Validate version format
-        run: |
-          if ! [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            echo "::error::Version '$VERSION' must be X.Y.Z."; exit 1
-          fi
 
       - name: Verify versions match
         run: |
@@ -66,16 +102,19 @@ jobs:
           FAIL=0
           [ "$PUBSPEC" = "$VERSION" ] || { echo "::error::pubspec.yaml is $PUBSPEC, not $VERSION."; FAIL=1; }
           [ "$PODSPEC" = "$VERSION" ] || { echo "::error::podspec s.version is $PODSPEC, not $VERSION."; FAIL=1; }
-          if ! [[ "$CORE" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::The podspec's ONRAMPER_SDK_VERSION is '$CORE', not vX.Y.Z."; exit 1
+          if ! [[ "$CORE" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]]; then
+            echo "::error::The podspec's ONRAMPER_SDK_VERSION is '$CORE', not vX.Y.Z or vX.Y.Z-rc.N."; exit 1
           fi
-          # Same major.minor as the Core SDK, and a patch no lower than its.
-          IFS=. read -r V_MAJOR V_MINOR V_PATCH <<< "$VERSION"
-          IFS=. read -r C_MAJOR C_MINOR C_PATCH <<< "$CORE"
+          # Same major.minor as the Core SDK, a patch no lower than its, and a
+          # Core SDK Release candidate only inside a Wrapper Release candidate.
+          IFS=. read -r V_MAJOR V_MINOR V_PATCH <<< "${VERSION%%-*}"
+          IFS=. read -r C_MAJOR C_MINOR C_PATCH <<< "${CORE%%-*}"
           if [ "$V_MAJOR.$V_MINOR" != "$C_MAJOR.$C_MINOR" ]; then
             echo "::error::Wrapper $VERSION must have the embedded Core SDK $CORE's major.minor ($C_MAJOR.$C_MINOR.x)."; FAIL=1
           elif [ "$V_PATCH" -lt "$C_PATCH" ]; then
             echo "::error::Wrapper $VERSION is below the Core SDK $CORE it embeds."; FAIL=1
+          elif [[ "$CORE" == *-rc.* && "$VERSION" != *-rc.* ]]; then
+            echo "::error::Wrapper $VERSION is stable but embeds the Core SDK Release candidate $CORE."; FAIL=1
           fi
           COMMIT=$(git ls-remote https://github.com/onramper/onramper-ios "refs/tags/v${CORE}^{}" "refs/tags/v${CORE}" | awk '/\^\{\}$/ {peeled=$1} NR==1 {first=$1} END {print peeled ? peeled : first}')
           SPM=ios/onramper_flutter/Package.swift
@@ -90,9 +129,11 @@ jobs:
           elif [[ "$NOTES" != *"Bundles [OnramperSDK](https://github.com/onramper/onramper-ios) **v${CORE}**"* ]]; then
             echo "::error::CHANGELOG.md's $VERSION entry must name the Core SDK it embeds: 'Bundles [OnramperSDK](https://github.com/onramper/onramper-ios) **v${CORE}**'."; FAIL=1
           fi
-          # The Compatibility matrix row ships in the package's README.
-          grep -qF "| ${VERSION} | ${CORE} | ${IOS_MIN} | " README.md \
-            || { echo "::error::README.md's Compatibility matrix has no '| ${VERSION} | ${CORE} | ${IOS_MIN} |' row. Run tool/bump_ios.dart or tool/bump_wrapper.dart."; FAIL=1; }
+          # The Compatibility matrix row ships in the package's README. Release
+          # candidates get none.
+          if [[ "$VERSION" != *-rc.* ]] && ! grep -qF "| ${VERSION} | ${CORE} | ${IOS_MIN} | " README.md; then
+            echo "::error::README.md's Compatibility matrix has no '| ${VERSION} | ${CORE} | ${IOS_MIN} |' row. Run tool/bump_ios.dart or tool/bump_wrapper.dart."; FAIL=1
+          fi
           exit $FAIL
 
       - name: Verify iOS release exists
@@ -109,6 +150,13 @@ jobs:
           MATCHES=$(jq -e --arg v "$VERSION" '[.versions[] | select(.version == $v)] | length' <<< "$PACKAGE")
           if [ "$MATCHES" -gt 0 ]; then
             echo "::error::onramper_flutter $VERSION is already on pub.dev."; exit 1
+          fi
+          # Backports go only to Release lines partners have from pub.dev.
+          if [ "$SOURCE_REF" != "master" ]; then
+            LINE="${SOURCE_REF#release/}"
+            if ! jq -e --arg line "$LINE" '[.versions[].version | select(startswith($line + ".") and (contains("-") | not))] | length > 0' <<< "$PACKAGE" >/dev/null; then
+              echo "::error::onramper_flutter has no stable ${LINE}.x on pub.dev, so ${SOURCE_REF} can't get a Backport."; exit 1
+            fi
           fi
 
       - run: flutter pub get
@@ -134,6 +182,8 @@ jobs:
       actions: write
     env:
       VERSION: ${{ inputs.version }}
+      # The source_ref commit `verify` checked, not this run's master commit.
+      SHA: ${{ needs.verify.outputs.sha }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Create tag
@@ -147,8 +197,8 @@ jobs:
             if [ "$(jq -r '.object.type' <<<"$REF")" = "tag" ]; then
               TAG_SHA=$(gh api "repos/${GITHUB_REPOSITORY}/git/tags/${TAG_SHA}" --jq '.object.sha')
             fi
-            if [ "$TAG_SHA" != "$GITHUB_SHA" ]; then
-              echo "::error::Tag v${VERSION} points at ${TAG_SHA}, not the verified ${GITHUB_SHA}. Re-run the failed publish run for that tag, or delete the tag and release again."
+            if [ "$TAG_SHA" != "$SHA" ]; then
+              echo "::error::Tag v${VERSION} points at ${TAG_SHA}, not the verified ${SHA}. Re-run the failed publish run for that tag, or delete the tag and release again."
               exit 1
             fi
             echo "::notice::Tag v${VERSION} already exists on the verified commit; reusing it."
@@ -156,13 +206,13 @@ jobs:
           fi
           # Tags exactly the commit `verify` checked.
           gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
-            -f ref="refs/tags/v${VERSION}" -f sha="${GITHUB_SHA}" >/dev/null
+            -f ref="refs/tags/v${VERSION}" -f sha="${SHA}" >/dev/null
 
       - name: Start publish
         run: |
           gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref "v${VERSION}"
           {
-            echo "### Tagged v${VERSION}"
+            echo "### Tagged v${VERSION} on ${SHA}"
             echo
             echo "The \`publish\` workflow is starting on the tag and will wait for approval on the \`pub.dev\` environment."
           } >> "$GITHUB_STEP_SUMMARY"

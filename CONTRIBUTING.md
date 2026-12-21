@@ -85,10 +85,11 @@ Both set the version in `pubspec.yaml`, the podspec,
 a CHANGELOG stub whose first line names the Core SDK (`Bundles
 [OnramperSDK](https://github.com/onramper/onramper-ios) **vX.Y.Z**`), and add
 the README Compatibility matrix row. Check the row's Headless API cell: it is
-copied from the previous row unless you pass `--headless-api`.
+copied from the line's latest row (or the newest row on a new line) unless you
+pass `--headless-api`.
 
-The `release` workflow (Actions → release → Run workflow, version `X.Y.Z`)
-then refuses the release unless pubspec and podspec carry that version, the
+The `release` workflow (Actions → release → Run workflow from `master`,
+version `X.Y.Z`, `source_ref` `master`) then refuses the release unless pubspec and podspec carry that version, the
 podspec's Core SDK has the same major.minor and a patch no higher than the
 Wrapper's, the Swift
 package pins that Core SDK's tag, the CHANGELOG entry names it, and the README
@@ -99,3 +100,59 @@ The iOS SDK compares a Wrapper's version with its own by major.minor, so hold
 the first Wrapper-only release until the Core SDK and headless-service that do
 so have shipped; until then a Wrapper-only release is reported as a version
 mismatch.
+
+## Release candidates
+
+A Release candidate, `X.Y.Z-rc.N`, is a pub prerelease: pub resolves it only
+for a constraint that names it (`onramper_flutter: 1.7.0-rc.1`), and pub.dev
+keeps showing the highest stable version. Cut one on demand, for a major, a
+risky minor or a partner's early access, to test the published package and
+the example app before the stable tag.
+
+```bash
+dart run tool/bump_wrapper.dart 1.6.2-rc.1         # on the Core SDK already embedded
+dart run tool/bump_ios.dart 1.7.0-rc.1             # on a Core SDK Release candidate
+```
+
+A Release candidate gets a CHANGELOG entry naming its Core SDK but no
+Compatibility matrix row, and the install snippets in the docs keep the stable
+version. A stable Wrapper never embeds a Core SDK Release candidate. Release
+it like any version: `release` with version `1.6.2-rc.1`; the GitHub release
+is a prerelease and is not marked latest. When the stable version follows,
+bump to it (`dart run tool/bump_wrapper.dart 1.6.2`, or `bump_ios.dart` with
+the stable Core SDK).
+
+## Backports
+
+The latest Release line gets every fix. An older line gets a Backport only by
+exception: a security or payment-blocking bug, for a named partner who can't
+upgrade in time, approved by two of Egor, Panos and Shayne on the Linear
+ticket. Only lines partners have from pub.dev can get one: today 1.3 and 1.6
+(1.1 has no source tag). The `release` workflow refuses a `release/X.Y` line
+with no stable `X.Y.x` on pub.dev.
+
+1. Fix on `master` first, then `git cherry-pick -x` the fix into
+   `release/X.Y` through a pull request. A bug that exists only in the old
+   line is fixed on `release/X.Y` directly, and the pull request says why
+   `master` is unaffected.
+2. Create `release/X.Y` from the line's latest tag the first time it's
+   needed (`git switch -c release/1.3 v1.3.1`), never ahead of time. Its first
+   pull request also brings over from `master`:
+   - `.github/workflows/publish.yml`: `publish` runs from the tag, and the
+     `release` workflow refuses a branch whose copy differs from master's;
+   - `.github/workflows/api.yml` and `tool/`, then
+     `dart run tool/api_snapshot.dart`, so the API gate (which compares with
+     the line's last release) and the bump tools work there;
+   - the README Compatibility matrix block, which the release checks.
+3. Bump the version on the branch, in the same or a later pull request:
+   `dart run tool/bump_wrapper.dart 1.3.2` for a plugin fix, or
+   `dart run tool/bump_ios.dart 1.3.2` when the Core SDK has its own Backport
+   on that line.
+4. Run `release` from `master` with version `1.3.2` and `source_ref`
+   `release/1.3`. It verifies and tags the head of `release/1.3`; `publish`
+   accepts a tag on `master` or on `release/X.Y` of the version's line.
+   pub.dev needs nothing special: its latest stays the highest stable
+   version. The GitHub release is not marked latest.
+5. Copy the CHANGELOG entry and the Compatibility matrix row back to `master`
+   in a pull request. Both stay newest first, so they go below the newer
+   lines' entries and rows.

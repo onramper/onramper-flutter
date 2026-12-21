@@ -1,15 +1,17 @@
 // Embeds a new OnramperSDK for iOS (Core SDK) release.
 //
 //   dart run tool/bump_ios.dart 1.6.2 [--wrapper 1.6.3] [--headless-api "v1"]
+//   dart run tool/bump_ios.dart 1.7.0-rc.1      # a Core SDK Release candidate
 //
 // Reads the release's commit and xcframework asset (id, sha256) from GitHub,
 // then pins them in the Swift package and the podspec, sets the native version
 // test, and sets the Wrapper version: the Core SDK's version on a new Release
 // line, otherwise the next patch (see tool/versions.dart), unless --wrapper
 // names it. Adds a CHANGELOG stub naming the Core SDK and the README
-// Compatibility matrix row; the row's Headless API cell is the previous row's
-// unless --headless-api names it, its Stripe cell is the onramper-ios
-// release's pin. GITHUB_TOKEN is used if set.
+// Compatibility matrix row (none for a Release candidate); the row's Headless
+// API cell is the Release line's latest row's (or the newest row's) unless
+// --headless-api names it, its Stripe cell is the onramper-ios release's pin.
+// GITHUB_TOKEN is used if set.
 import 'dart:convert';
 import 'dart:io';
 
@@ -21,8 +23,8 @@ const _asset = 'OnramperSDK.xcframework.zip';
 Future<void> main(List<String> args) async {
   final rest = positional(args);
   if (rest.length != 1 || parseVersion(rest.single) == null) {
-    stderr.writeln('usage: dart run tool/bump_ios.dart <X.Y.Z> '
-        '[--wrapper X.Y.Z] [--headless-api "v1"]');
+    stderr.writeln('usage: dart run tool/bump_ios.dart <X.Y.Z[-rc.N]> '
+        '[--wrapper X.Y.Z[-rc.N]] [--headless-api "v1"]');
     exit(64);
   }
   final core = rest.single;
@@ -56,15 +58,23 @@ Future<void> main(List<String> args) async {
   setWrapperVersion(wrapper);
   changelogStub(wrapper, core, 'OnramperSDK for iOS $core');
 
-  final readme = File('README.md');
-  final previous = matrixRows(readme.readAsStringSync()).first;
-  readme.writeAsStringSync(addMatrixRow(readme.readAsStringSync(), [
-    wrapper,
-    core,
-    iosMinimum(),
-    option(args, 'headless-api') ?? previous[3],
-    stripe,
-  ]));
+  // Release candidates get no Compatibility matrix row.
+  if (!isReleaseCandidate(wrapper)) {
+    final readme = File('README.md');
+    // The latest row of the same Release line (on release/X.Y the matrix
+    // also lists newer lines), else the newest.
+    final rows = matrixRows(readme.readAsStringSync());
+    final line = parseVersion(wrapper)!.take(2).join('.');
+    final previous = rows.firstWhere((row) => row.first.startsWith('$line.'),
+        orElse: () => rows.first);
+    readme.writeAsStringSync(addMatrixRow(readme.readAsStringSync(), [
+      wrapper,
+      core,
+      iosMinimum(),
+      option(args, 'headless-api') ?? previous[3],
+      stripe,
+    ]));
+  }
 
   stdout.writeln('Wrapper $wrapper now embeds Core SDK $core (commit $commit, '
       'asset $id). Check the README Compatibility matrix row, fill in the '

@@ -26,9 +26,15 @@ void main() {
         versions.versionPairError(OnramperClient.wrapperVersion, core), isNull);
   });
 
-  test('the Compatibility matrix lists this version first', () {
+  test('the Compatibility matrix lists this version', () {
     final rows = versions.matrixRows(File('README.md').readAsStringSync());
-    expect(rows.first, [
+    final row = rows.where((row) => row.first == OnramperClient.wrapperVersion);
+    // Release candidates get no row.
+    if (versions.isReleaseCandidate(OnramperClient.wrapperVersion)) {
+      expect(row, isEmpty);
+      return;
+    }
+    expect(row.single, [
       OnramperClient.wrapperVersion,
       versions.coreVersion(),
       versions.iosMinimum(),
