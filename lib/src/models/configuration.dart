@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart' show internal;
+
 import '../onramper_client.dart' show OnramperClient;
 import '../platform/pigeon.g.dart';
 import 'log_record.dart';
@@ -62,6 +64,7 @@ class OnramperConfiguration {
   /// including `off`.
   final bool isEventConsoleLoggingEnabled;
 
+  @internal
   ConfigurationDto toDto() => ConfigurationDto(
         apiKey: apiKey,
         clientId: clientId,

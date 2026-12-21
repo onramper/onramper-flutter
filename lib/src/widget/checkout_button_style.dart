@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:meta/meta.dart' show internal;
 
 import '../platform/pigeon.g.dart';
 
@@ -44,6 +45,7 @@ class CheckoutButtonStyle {
   /// Serializes the native-visible fields into a pigeon DTO so
   /// [OnramperClient.getCheckoutRequirements] can pass them across the
   /// bridge. Returns null when nothing overrides the SDK defaults.
+  @internal
   CheckoutButtonStyleDto? toNativeDto() {
     final bg = backgroundColor;
     final fg = foregroundColor;

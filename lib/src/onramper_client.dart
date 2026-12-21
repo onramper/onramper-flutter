@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart'
     show MethodChannel, MissingPluginException, PlatformException;
+// Flutter's foundation exports `internal` only from 3.35; the plugin supports 3.22.
+// ignore: unnecessary_import
+import 'package:meta/meta.dart' show internal;
 
 import 'models/configuration.dart';
 import 'models/errors.dart';
@@ -27,9 +30,10 @@ typedef SessionExpirationHandler = Future<SessionCredentials> Function();
 /// Primary, consumer-facing entry point to the Onramper Flutter plugin.
 ///
 /// Bridges Dart code to the native iOS SDK via the Pigeon-generated
-/// [OnramperHostApi] (Dart → Swift) and implements the Pigeon-generated
-/// [OnramperFlutterApi] (Swift → Dart) for state/event/error/sessionExpired
-/// callbacks.
+/// [OnramperHostApi] (Dart → Swift) and receives the Pigeon-generated
+/// [OnramperFlutterApi] callbacks (Swift → Dart) for state, events, errors
+/// and session expiry. The bridge is internal: its members are marked
+/// `@internal` and are not part of the plugin's API.
 ///
 /// Exposes two complementary observation surfaces so consumers can pick the
 /// pattern that best fits their state-management library:
@@ -52,7 +56,7 @@ typedef SessionExpirationHandler = Future<SessionCredentials> Function();
 /// Native callbacks and the native SDK client are shared by the whole app, so
 /// the most recently constructed client owns them. Disposing an older client
 /// leaves a newer client's callbacks and native client in place.
-class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
+class OnramperClient extends ChangeNotifier {
   /// Creates a client wired to the real native HostApi.
   OnramperClient({
     required OnramperConfiguration configuration,
@@ -64,6 +68,7 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
         );
 
   /// Test-only factory that injects a fake [OnramperHostApi].
+  @internal
   @visibleForTesting
   factory OnramperClient.forTesting({
     required OnramperConfiguration configuration,
@@ -105,7 +110,7 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
         _host = hostApi,
         _sessionExpirationHandler = sessionExpirationHandler {
     _current = this;
-    OnramperFlutterApi.setUp(this);
+    OnramperFlutterApi.setUp(_NativeCallbacks(this));
     _configuration = _configure();
   }
 
@@ -418,9 +423,9 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
     }
   }
 
-  // ---- OnramperFlutterApi conformance (native -> Dart) ---------------------
+  // ---- Native callbacks (native -> Dart), via _NativeCallbacks -------------
 
-  @override
+  @internal
   void onStateChanged(OnramperStateDto state) {
     if (_disposed) return;
     _state = OnramperState.fromDto(state);
@@ -428,7 +433,7 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
     notifyListeners();
   }
 
-  @override
+  @internal
   void onEvent(CheckoutEventDto event) {
     if (_disposed) return;
     if (!_eventController.isClosed) {
@@ -436,14 +441,14 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
     }
   }
 
-  @override
+  @internal
   void onError(OnramperErrorDto error) {
     if (_disposed) return;
     _lastError = OnramperError.fromDto(error);
     notifyListeners();
   }
 
-  @override
+  @internal
   void onTransactionIdChanged(String? transactionId) {
     if (_disposed) return;
     if (transactionId == _currentTransactionId) return;
@@ -451,7 +456,7 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
     notifyListeners();
   }
 
-  @override
+  @internal
   void onLog(LogRecordDto record) {
     if (_disposed) return;
     final handler = _config.logHandler;
@@ -469,7 +474,7 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
     }
   }
 
-  @override
+  @internal
   void onSessionExpired() {
     if (_disposed) return;
     // The Pigeon callback is synchronous; dispatch the async refresh.
@@ -499,12 +504,15 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
 
   // ---- @visibleForTesting hooks --------------------------------------------
 
+  @internal
   @visibleForTesting
   void debugDispatchStateChanged(OnramperStateDto dto) => onStateChanged(dto);
 
+  @internal
   @visibleForTesting
   void debugDispatchEvent(CheckoutEventDto dto) => onEvent(dto);
 
+  @internal
   @visibleForTesting
   void debugDispatchError(OnramperErrorDto dto) => onError(dto);
 
@@ -516,4 +524,31 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
     await Future<void>.delayed(Duration.zero);
     await Future<void>.delayed(Duration.zero);
   }
+}
+
+/// Receives the Pigeon [OnramperFlutterApi] callbacks for [OnramperClient],
+/// so the client itself doesn't expose the bridge's types.
+class _NativeCallbacks implements OnramperFlutterApi {
+  _NativeCallbacks(this._client);
+
+  final OnramperClient _client;
+
+  @override
+  void onStateChanged(OnramperStateDto state) => _client.onStateChanged(state);
+
+  @override
+  void onEvent(CheckoutEventDto event) => _client.onEvent(event);
+
+  @override
+  void onError(OnramperErrorDto error) => _client.onError(error);
+
+  @override
+  void onTransactionIdChanged(String? transactionId) =>
+      _client.onTransactionIdChanged(transactionId);
+
+  @override
+  void onLog(LogRecordDto record) => _client.onLog(record);
+
+  @override
+  void onSessionExpired() => _client.onSessionExpired();
 }

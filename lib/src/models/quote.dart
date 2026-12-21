@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart' show internal;
+
 import '../platform/pigeon.g.dart';
 import 'provider_json.dart';
 
@@ -21,6 +23,7 @@ class QuoteResponse {
     this.providerContext,
   });
 
+  @internal
   factory QuoteResponse.fromDto(QuoteDto dto) => QuoteResponse(
         quoteId: dto.quoteId,
         ramp: dto.ramp,

@@ -41,12 +41,14 @@ A new enum value, such as a new `OnramperErrorKind`, is allowed in a minor
 and dart_apitool reports it as non-breaking, although a partner's exhaustive
 `switch` stops compiling. List new values in the CHANGELOG.
 
-The Pigeon DTOs in `lib/src/platform/pigeon.g.dart` are not exported, but
-dart_apitool counts them because public members reach them (`fromDto`,
-`toDto`, `OnramperClient.forTesting`, and `OnramperClient` implementing
-`OnramperFlutterApi`). A new non-nullable field in a Pigeon class is therefore
-reported as breaking. When the change is internal to the bridge, say so in the
-pull request so an approver can add the label.
+The Pigeon bridge (`lib/src/platform/pigeon.g.dart`) is not part of this API,
+so changing a Pigeon class moves neither the snapshot nor the gate. Keep it
+that way: a public member that takes or returns a Pigeon type (`fromDto`,
+`toDto`, `OnramperClient.forTesting`, the native callbacks) is marked
+`@internal` (from `package:meta`; dart_apitool leaves such members out), and
+`OnramperClient` receives the native callbacks through a private
+`OnramperFlutterApi` adapter rather than implementing it. If the snapshot
+gains a `...Dto` type, a member is missing `@internal`.
 
 The plugin's Swift code is not part of this API: the Core SDK's own gate in
 sdk-ios covers the iOS side.

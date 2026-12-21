@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart' show internal;
+
 import '../platform/pigeon.g.dart';
 import 'errors.dart';
 import 'requirements.dart';
@@ -40,6 +42,7 @@ class RenderContext {
     this.paymentType,
   });
 
+  @internal
   factory RenderContext.fromDto(RenderContextDto dto) => RenderContext(
         url: dto.url,
         renderType: switch (dto.renderType) {
@@ -72,6 +75,7 @@ class OnramperState {
     this.failedError,
   });
 
+  @internal
   factory OnramperState.fromDto(OnramperStateDto dto) => OnramperState(
         kind: _kindFromDto(dto.kind),
         requireLoginRequirements: dto.requireLoginRequirements == null
