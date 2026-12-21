@@ -1,5 +1,8 @@
 Pod::Spec.new do |s|
   s.name             = 'onramper_flutter'
+  # The Wrapper version, as in pubspec.yaml. The Core SDK (OnramperSDK for
+  # iOS) it embeds is ONRAMPER_SDK_VERSION below: same major.minor, its own
+  # patch.
   s.version          = '1.6.1'
   s.summary          = 'Flutter plugin wrapping OnramperSDK (iOS).'
   s.description      = 'iOS-only Flutter plugin for the Onramper crypto on-ramp.'
@@ -27,9 +30,9 @@ Pod::Spec.new do |s|
   # to internal). Sources for a token, in order: $ONRAMPER_IOS_READ_TOKEN,
   # $GITHUB_TOKEN, `gh auth token`.
   #
-  # To bump the SDK version, run `dart run tool/bump_ios.dart <X.Y.Z>` from
-  # the repo root. It sets ONRAMPER_SDK_VERSION, ONRAMPER_SDK_ASSET_ID and
-  # ONRAMPER_SDK_SHA256 from the onramper-ios release.
+  # To embed another Core SDK release, run `dart run tool/bump_ios.dart <X.Y.Z>`
+  # from the repo root. It sets ONRAMPER_SDK_VERSION, ONRAMPER_SDK_ASSET_ID and
+  # ONRAMPER_SDK_SHA256 from the onramper-ios release, and the Wrapper version.
   s.prepare_command = <<~CMD
     set -euo pipefail
     ONRAMPER_SDK_VERSION="v1.6.1"

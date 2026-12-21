@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:onramper_flutter/onramper_flutter.dart';
 import 'package:onramper_flutter/src/platform/pigeon.g.dart';
 
+import '../tool/versions.dart' as versions;
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -15,8 +17,32 @@ void main() {
     final podVersion =
         RegExp(r"s\.version\s*=\s*'([^']+)'").firstMatch(podspec)!;
     expect(OnramperClient.wrapperVersion, pubVersion.group(1));
-    expect(OnramperClient.wrapperVersion.replaceAll('+', '.'),
-        podVersion.group(1));
+    expect(OnramperClient.wrapperVersion, podVersion.group(1));
+  });
+
+  test('the embedded Core SDK fits the Wrapper version', () {
+    final core = versions.coreVersion();
+    expect(
+        versions.versionPairError(OnramperClient.wrapperVersion, core), isNull);
+  });
+
+  test('the Compatibility matrix lists this version first', () {
+    final rows = versions.matrixRows(File('README.md').readAsStringSync());
+    expect(rows.first, [
+      OnramperClient.wrapperVersion,
+      versions.coreVersion(),
+      versions.iosMinimum(),
+      isNotEmpty,
+      isNotEmpty,
+    ]);
+  });
+
+  test('the CHANGELOG entry names the embedded Core SDK', () {
+    final changelog = File('CHANGELOG.md').readAsStringSync();
+    final entry = changelog
+        .split('\n## ')
+        .firstWhere((s) => s.startsWith('${OnramperClient.wrapperVersion} '));
+    expect(entry, contains(versions.bundlesLine(versions.coreVersion())));
   });
 
   test('sdkVersion normalizes a missing native channel', () async {

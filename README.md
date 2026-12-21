@@ -18,16 +18,23 @@ Official Flutter plugin for the [Onramper](https://onramper.com) crypto on-ramp.
 
 ## Versioning
 
-`onramper_flutter` X.Y.Z bundles `OnramperSDK` X.Y.Z. Wrapper-only patch releases ship as `X.Y.Z+N` where `N` is the patch counter.
+`onramper_flutter` embeds an `OnramperSDK` (iOS) release with the same major.minor. The patch number is the plugin's own: a fix in this plugin alone ships as the next patch, so `1.6.2` may embed `OnramperSDK` 1.6.1, and a normal `^1.6.1` constraint picks it up. Each [CHANGELOG](https://github.com/onramper/onramper-flutter/blob/master/CHANGELOG.md) entry and the table below name the iOS SDK each version embeds; at runtime, `await OnramperClient.sdkVersion()` does, and `OnramperClient.wrapperVersion` is the plugin's own version.
 
-To move to a new `OnramperSDK` release, run `dart run tool/bump_ios.dart X.Y.Z`
-and fill in the changelog stub it adds.
+A minor release can add a value to an enum such as `OnramperErrorKind`, `CheckoutEventKind` or `OnramperStateKind`. Give `switch` statements over them a `default` case; the CHANGELOG lists new values.
 
-For a wrapper-only release such as `1.3.1+1`, use that full version in
-`pubspec.yaml`, `OnramperClient.wrapperVersion`, the changelog heading, and the
-Git tag (`v1.3.1+1`). Set the podspec's `s.version` to `1.3.1.1` (replace `+`
-with `.` for CocoaPods), while keeping the bundled iOS SDK at `v1.3.1`.
-The release workflow validates these versions and downloads the base SDK asset.
+### Compatibility matrix
+
+Newest first. Earlier releases are described in the CHANGELOG.
+
+<!-- compatibility-matrix:start -->
+| Wrapper version | Core SDK version | iOS minimum | Headless API | Stripe iOS SDK |
+| -- | -- | -- | -- | -- |
+| 1.6.1 | 1.6.1 | 16.0 | v1, v2 (Stripe) | 26.15.1 |
+| 1.6.0 | 1.6.0 | 16.0 | v1, v2 (Stripe) | 26.15.1 |
+| 1.3.1 | 1.3.1 | 16.0 | v1 | — |
+<!-- compatibility-matrix:end -->
+
+*Core SDK version*: the `OnramperSDK` (iOS) release inside. *iOS minimum*: the deployment target the plugin requires. *Headless API*: the Onramper Headless API majors the iOS SDK calls (`/headless/v1`; the Stripe checkout also uses `/headless/v2`). *Stripe iOS SDK*: the exact Stripe version the [Stripe checkout](https://github.com/onramper/onramper-flutter/blob/master/doc/GETTING_STARTED.md#stripe-checkout-experimental) brings with Swift Package Manager on.
 
 ## Requirements
 
@@ -173,6 +180,7 @@ For diagnostics, pass `logHandler` to `OnramperConfiguration` to receive structu
 - [Integration guide](https://github.com/onramper/onramper-flutter/blob/master/integration-guide-flutter.md) — end-to-end walkthrough including App Attest setup, error handling, theming, and troubleshooting.
 - [Backend session endpoint](https://github.com/onramper/onramper-flutter/blob/master/doc/BACKEND_SESSION_ENDPOINT.md) — reference implementation of the server-side call that mints `(sessionId, sessionToken)` pairs for `initialize` and `sessionExpirationHandler`.
 - [CHANGELOG](https://github.com/onramper/onramper-flutter/blob/master/CHANGELOG.md) — release notes.
+- [Contributing](https://github.com/onramper/onramper-flutter/blob/master/CONTRIBUTING.md) — for maintainers: the Public API snapshot, versions and releases.
 
 ## License
 

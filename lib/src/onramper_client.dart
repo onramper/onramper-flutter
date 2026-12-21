@@ -76,8 +76,10 @@ class OnramperClient extends ChangeNotifier implements OnramperFlutterApi {
         sessionExpirationHandler: sessionExpirationHandler,
       );
 
-  /// Version of this Flutter plugin. `X.Y.Z` bundles native OnramperSDK
-  /// `X.Y.Z`.
+  /// Version of this Flutter plugin (the Wrapper version). It shares
+  /// major.minor with the bundled OnramperSDK for iOS but numbers its own
+  /// patch: 1.6.2 may bundle OnramperSDK 1.6.1. [sdkVersion] reads the
+  /// bundled SDK's version.
   static const String wrapperVersion = '1.6.1';
 
   /// Version of the bundled native OnramperSDK (e.g. "1.3.1"). Works without a
