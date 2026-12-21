@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart' show internal;
+
 import '../platform/pigeon.g.dart';
 
 /// Categorical taxonomy of SDK and platform-bridge failures.
@@ -86,6 +88,7 @@ class OnramperError implements Exception {
     this.platformCode,
   });
 
+  @internal
   factory OnramperError.fromDto(
     OnramperErrorDto dto, {
     Object? cause,

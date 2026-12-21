@@ -1,0 +1,5968 @@
+{
+  "version": 3,
+  "packageApi": {
+    "packageName": "onramper_flutter",
+    "interfaceDeclarations": [
+      {
+        "name": "SessionCredentials",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "SessionCredentials",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "sessionId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/configuration.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "sessionToken",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/configuration.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "sessionId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "sessionToken",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/configuration.dart"
+      },
+      {
+        "name": "OnramperConfiguration",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "OnramperConfiguration",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "apiKey",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/configuration.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "clientId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/configuration.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "environment",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperEnvironment",
+                "relativePath": "lib/src/models/configuration.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "theme",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperTheme",
+                "relativePath": "lib/src/models/configuration.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "logLevel",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperLogLevel",
+                "relativePath": "lib/src/models/configuration.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "logHandler",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "void Function(OnramperLogRecord)?",
+                "relativePath": "lib/src/models/configuration.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "isEventLoggingEnabled",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "bool",
+                "relativePath": "lib/src/models/configuration.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "isEventConsoleLoggingEnabled",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "bool",
+                "relativePath": "lib/src/models/configuration.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "apiKey",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "clientId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperEnvironment",
+            "name": "environment",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperTheme",
+            "name": "theme",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperLogLevel",
+            "name": "logLevel",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "void Function(OnramperLogRecord)?",
+            "name": "logHandler",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "bool",
+            "name": "isEventLoggingEnabled",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "bool",
+            "name": "isEventConsoleLoggingEnabled",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/configuration.dart"
+      },
+      {
+        "name": "OnramperEnvironment",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "OnramperEnvironment",
+            "name": "development",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperEnvironment",
+            "name": "production",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<OnramperEnvironment>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/configuration.dart"
+      },
+      {
+        "name": "OnramperTheme",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "OnramperTheme",
+            "name": "system",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperTheme",
+            "name": "light",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperTheme",
+            "name": "dark",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<OnramperTheme>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/configuration.dart"
+      },
+      {
+        "name": "OnramperLogLevel",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "OnramperLogLevel",
+            "name": "off",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperLogLevel",
+            "name": "error",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperLogLevel",
+            "name": "warning",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperLogLevel",
+            "name": "info",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperLogLevel",
+            "name": "debug",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperLogLevel",
+            "name": "trace",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<OnramperLogLevel>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/configuration.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/configuration.dart"
+      },
+      {
+        "name": "OnramperError",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object",
+          "Exception"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "OnramperError",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "kind",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperErrorKind",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "message",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "recoverable",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "bool",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "userMessage",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "supportCode",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "code",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "int?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "minAmount",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "maxAmount",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "retryAfterSeconds",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "field",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "debugInfo",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "fromState",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "toState",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "expectedState",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "actualState",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "host",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "cause",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Object?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "stackTrace",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "StackTrace?",
+                "relativePath": "lib/src/models/errors.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "platformCode",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/errors.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart"
+          },
+          {
+            "returnTypeName": "OnramperError",
+            "name": "clientDisposed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "genericUserMessage",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "kind",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "message",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "bool",
+            "name": "recoverable",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "userMessage",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "supportCode",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "int?",
+            "name": "code",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double?",
+            "name": "minAmount",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double?",
+            "name": "maxAmount",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double?",
+            "name": "retryAfterSeconds",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "field",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "debugInfo",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "fromState",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "toState",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "expectedState",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "actualState",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "host",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "Object?",
+            "name": "cause",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "StackTrace?",
+            "name": "stackTrace",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "platformCode",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/errors.dart"
+      },
+      {
+        "name": "OnramperErrorKind",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "notInitialized",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "initializationFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "attestationFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "invalidStateTransition",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "invalidState",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "networkError",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "decodingError",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "timeout",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "requirementNotSatisfied",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "amountOutOfRange",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "oidcFlowCancelled",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "oidcTokenExchangeFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "oidcFlowFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "userTokenInvalid",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "userTokenRefreshFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "webviewLoadFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "deepLinkFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "invalidRequest",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "quoteUnavailable",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "checkoutForbidden",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "temporaryFailure",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "unrecoverable",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "configurationError",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "deviceBlocked",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "securityStorageFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "securityTrustFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "paymentFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "providerFailed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "applePayNotConfigured",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "intentInvalidated",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "clientDisposed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "notConfigured",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "missingResponse",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperErrorKind",
+            "name": "platformFailure",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<OnramperErrorKind>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/errors.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/errors.dart"
+      },
+      {
+        "name": "CheckoutFinalizeResponse",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "CheckoutFinalizeResponse",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "headlessCheckoutId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "onramperTransactionId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "headlessCheckoutData",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "HeadlessCheckoutData",
+                "relativePath": "lib/src/models/events.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "headlessCheckoutId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "onramperTransactionId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "HeadlessCheckoutData",
+            "name": "headlessCheckoutData",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/events.dart"
+      },
+      {
+        "name": "HeadlessCheckoutData",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "HeadlessCheckoutData",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "url",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "renderType",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "RenderType",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "checkoutPaymentType",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutPaymentType",
+                "relativePath": "lib/src/models/events.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "url",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "RenderType",
+            "name": "renderType",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutPaymentType",
+            "name": "checkoutPaymentType",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/events.dart"
+      },
+      {
+        "name": "RenderType",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "RenderType",
+            "name": "webview",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "RenderType",
+            "name": "deeplink",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<RenderType>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/state.dart"
+      },
+      {
+        "name": "CheckoutPaymentType",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "CheckoutPaymentType",
+            "name": "applePay",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutPaymentType",
+            "name": "revolutPay",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<CheckoutPaymentType>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/state.dart"
+      },
+      {
+        "name": "CheckoutEvent",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "CheckoutEvent",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "kind",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutEventKind",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "state",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperState?",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "checkoutId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "loginRequirements",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "List<CheckoutRequirement>?",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "requirementType",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutRequirementKind?",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "renderContext",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "RenderContext?",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "finalizeResponse",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutFinalizeResponse?",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "providerReason",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/events.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "error",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperError?",
+                "relativePath": "lib/src/models/events.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "kind",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperState?",
+            "name": "state",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "checkoutId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<CheckoutRequirement>?",
+            "name": "loginRequirements",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutRequirementKind?",
+            "name": "requirementType",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "RenderContext?",
+            "name": "renderContext",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutFinalizeResponse?",
+            "name": "finalizeResponse",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "providerReason",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperError?",
+            "name": "error",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/events.dart"
+      },
+      {
+        "name": "CheckoutEventKind",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "stateChanged",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "checkoutStarted",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "loginRequired",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "readyToCheckout",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "requirementSatisfied",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "checkoutFinalized",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "renderingStarted",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "completed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "failed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "checkoutCancelled",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "providerReady",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "paymentAuthorized",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "paymentProcessing",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "paymentCancelled",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "providerError",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "paymentPending",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "challengeStarted",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "challengeCompleted",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutEventKind",
+            "name": "customerOnboardingRequired",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<CheckoutEventKind>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/events.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/events.dart"
+      },
+      {
+        "name": "OnramperState",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "OnramperState",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "kind",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperStateKind",
+                "relativePath": "lib/src/models/state.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "requireLoginRequirements",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "List<CheckoutRequirement>?",
+                "relativePath": "lib/src/models/state.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "renderContext",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "RenderContext?",
+                "relativePath": "lib/src/models/state.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "failedError",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperError?",
+                "relativePath": "lib/src/models/state.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "OnramperStateKind",
+            "name": "kind",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<CheckoutRequirement>?",
+            "name": "requireLoginRequirements",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "RenderContext?",
+            "name": "renderContext",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperError?",
+            "name": "failedError",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/state.dart"
+      },
+      {
+        "name": "OnramperStateKind",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "OnramperStateKind",
+            "name": "idle",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "initializing",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "ready",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "checkoutPreparing",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "requireLogin",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "authenticating",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "readyToCheckout",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "finalizing",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "rendering",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "paymentPending",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "completed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperStateKind",
+            "name": "failed",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<OnramperStateKind>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/state.dart"
+      },
+      {
+        "name": "CheckoutRequirement",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "CheckoutRequirement",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "kind",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutRequirementKind",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "tos",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "TosRequirement?",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "amountLimit",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "AmountLimitRequirement?",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "userInfo",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "UserInfoRequirement?",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "reverification",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "ReverificationRequirement?",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "CheckoutRequirementKind",
+            "name": "kind",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "TosRequirement?",
+            "name": "tos",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "AmountLimitRequirement?",
+            "name": "amountLimit",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "UserInfoRequirement?",
+            "name": "userInfo",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "ReverificationRequirement?",
+            "name": "reverification",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "CheckoutRequirementKind",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "CheckoutRequirementKind",
+            "name": "tos",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutRequirementKind",
+            "name": "amountLimit",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutRequirementKind",
+            "name": "userInfo",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutRequirementKind",
+            "name": "reverification",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<CheckoutRequirementKind>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "TosRequirement",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "TosRequirement",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "providerId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "items",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "List<TosItem>",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "providerId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<TosItem>",
+            "name": "items",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "TosItem",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "TosItem",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "type",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "TosItemType",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "required",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "bool",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "satisfied",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "bool",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "url",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "content",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "TosItemType",
+            "name": "type",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "bool",
+            "name": "required",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "bool",
+            "name": "satisfied",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "url",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "content",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "TosItemType",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "TosItemType",
+            "name": "tos",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "TosItemType",
+            "name": "privacyPolicy",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "TosItemType",
+            "name": "userAgreement",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<TosItemType>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "AmountLimitRequirement",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "AmountLimitRequirement",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "providerId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "amountLimitSatisfied",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "bool",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "minAmountLimit",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double?",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "maxAmountLimit",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double?",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "providerId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "bool",
+            "name": "amountLimitSatisfied",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double?",
+            "name": "minAmountLimit",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double?",
+            "name": "maxAmountLimit",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "UserInfoRequirement",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "UserInfoRequirement",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "providerId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "fields",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "List<UserInfoField>",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "providerId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<UserInfoField>",
+            "name": "fields",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "UserInfoField",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "UserInfoField",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "type",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "UserInfoFieldType",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "required",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "bool",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "satisfied",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "bool",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "UserInfoFieldType",
+            "name": "type",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "bool",
+            "name": "required",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "bool",
+            "name": "satisfied",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "UserInfoFieldType",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "UserInfoFieldType",
+            "name": "firstName",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "UserInfoFieldType",
+            "name": "lastName",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "UserInfoFieldType",
+            "name": "email",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "UserInfoFieldType",
+            "name": "emailVerification",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "UserInfoFieldType",
+            "name": "phoneNumber",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "UserInfoFieldType",
+            "name": "phoneVerification",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "UserInfoFieldType",
+            "name": "ssnLastFour",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "UserInfoFieldType",
+            "name": "address",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<UserInfoFieldType>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "ReverificationRequirement",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "ReverificationRequirement",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "providerId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "field",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "ReverificationField",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "requiredRecencyDays",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "int",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "lastVerifiedAt",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "providerId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "ReverificationField",
+            "name": "field",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "int",
+            "name": "requiredRecencyDays",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "lastVerifiedAt",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "ReverificationField",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "ReverificationField",
+            "name": "email",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "ReverificationField",
+            "name": "phone",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<ReverificationField>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "RenderContext",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "RenderContext",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "url",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/state.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "renderType",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "RenderType",
+                "relativePath": "lib/src/models/state.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "paymentType",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutPaymentType?",
+                "relativePath": "lib/src/models/state.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "url",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "RenderType",
+            "name": "renderType",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutPaymentType?",
+            "name": "paymentType",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/state.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/state.dart"
+      },
+      {
+        "name": "OnramperLogRecord",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "OnramperLogRecord",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "timestamp",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "DateTime",
+                "relativePath": "lib/src/models/log_record.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "level",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperLogLevel",
+                "relativePath": "lib/src/models/log_record.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "category",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/log_record.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "event",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/log_record.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "context",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Map<String, String>",
+                "relativePath": "lib/src/models/log_record.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "message",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/log_record.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/log_record.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "DateTime",
+            "name": "timestamp",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/log_record.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperLogLevel",
+            "name": "level",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/log_record.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "category",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/log_record.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "event",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/log_record.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "Map<String, String>",
+            "name": "context",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/log_record.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "message",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/log_record.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/log_record.dart"
+      },
+      {
+        "name": "OnramperUserPrefill",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "OnramperUserPrefill",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "email",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/prefill.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "firstName",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/prefill.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "lastName",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/prefill.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "phoneNumber",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/prefill.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/prefill.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String?",
+            "name": "email",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/prefill.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "firstName",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/prefill.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "lastName",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/prefill.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "phoneNumber",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/prefill.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/prefill.dart"
+      },
+      {
+        "name": "ProviderJSONValue",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": true,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "ProviderJSONValue",
+            "name": "fromObject",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Object?",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          },
+          {
+            "returnTypeName": "ProviderJSONValue",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String?",
+            "name": "stringValue",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/provider_json.dart"
+      },
+      {
+        "name": "ProviderJSONString",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "ProviderJSONValue",
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "ProviderJSONString",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          },
+          {
+            "returnTypeName": "ProviderJSONValue",
+            "name": "fromObject",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Object?",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "value",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "stringValue",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/provider_json.dart"
+      },
+      {
+        "name": "ProviderJSONNumber",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "ProviderJSONValue",
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "ProviderJSONNumber",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          },
+          {
+            "returnTypeName": "ProviderJSONValue",
+            "name": "fromObject",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Object?",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "double",
+            "name": "value",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "stringValue",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/provider_json.dart"
+      },
+      {
+        "name": "ProviderJSONBool",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "ProviderJSONValue",
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "ProviderJSONBool",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "bool",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          },
+          {
+            "returnTypeName": "ProviderJSONValue",
+            "name": "fromObject",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Object?",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "bool",
+            "name": "value",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "stringValue",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/provider_json.dart"
+      },
+      {
+        "name": "ProviderJSONNull",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "ProviderJSONValue",
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "ProviderJSONNull",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          },
+          {
+            "returnTypeName": "ProviderJSONValue",
+            "name": "fromObject",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Object?",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String?",
+            "name": "stringValue",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/provider_json.dart"
+      },
+      {
+        "name": "ProviderJSONArray",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "ProviderJSONValue",
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "ProviderJSONArray",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "List<ProviderJSONValue>",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          },
+          {
+            "returnTypeName": "ProviderJSONValue",
+            "name": "fromObject",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Object?",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "List<ProviderJSONValue>",
+            "name": "value",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "stringValue",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/provider_json.dart"
+      },
+      {
+        "name": "ProviderJSONObject",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "ProviderJSONValue",
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "ProviderJSONObject",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Map<String, ProviderJSONValue>",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          },
+          {
+            "returnTypeName": "ProviderJSONValue",
+            "name": "fromObject",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Object?",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "Map<String, ProviderJSONValue>",
+            "name": "value",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "stringValue",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/provider_json.dart"
+      },
+      {
+        "name": "PaymentDisclosure",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "PaymentDisclosure?",
+            "name": "tryParse",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "value",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "ProviderJSONValue",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          },
+          {
+            "returnTypeName": "PaymentDisclosure",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "code",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/provider_json.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "version",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/provider_json.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "contentMarkdown",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/provider_json.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "contentHtml",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/provider_json.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "code",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "version",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "contentMarkdown",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "contentHtml",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/provider_json.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/provider_json.dart"
+      },
+      {
+        "name": "QuoteResponse",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "QuoteResponse",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "quoteId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/quote.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "ramp",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/quote.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "rate",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double",
+                "relativePath": "lib/src/models/quote.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "networkFee",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double",
+                "relativePath": "lib/src/models/quote.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "transactionFee",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double",
+                "relativePath": "lib/src/models/quote.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "payout",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double",
+                "relativePath": "lib/src/models/quote.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "paymentMethod",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/quote.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "recommendations",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "List<String>?",
+                "relativePath": "lib/src/models/quote.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "providerContext",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Map<String, ProviderJSONValue>?",
+                "relativePath": "lib/src/models/quote.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "quoteId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "ramp",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double",
+            "name": "rate",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double",
+            "name": "networkFee",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double",
+            "name": "transactionFee",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double",
+            "name": "payout",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "paymentMethod",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<String>?",
+            "name": "recommendations",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "Map<String, ProviderJSONValue>?",
+            "name": "providerContext",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<PaymentDisclosure>",
+            "name": "paymentDisclosures",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/quote.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/quote.dart"
+      },
+      {
+        "name": "WalletInfo",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "WalletInfo",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "network",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "address",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "memo",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "network",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "address",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "memo",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "OnramperTransactionData",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "OnramperTransactionData",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "source",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "destination",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "amount",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "type",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "TransactionType",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "paymentMethod",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "wallet",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "WalletInfo",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "country",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "subdivision",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "source",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "destination",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double",
+            "name": "amount",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "TransactionType",
+            "name": "type",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "paymentMethod",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "WalletInfo",
+            "name": "wallet",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "country",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "subdivision",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "TransactionType",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "TransactionType",
+            "name": "buy",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "TransactionType",
+            "name": "sell",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<TransactionType>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "CheckoutIntentRequest",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "CheckoutIntentRequest",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "transactionData",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperTransactionData",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "onlyOnramps",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "List<String>?",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "OnramperTransactionData",
+            "name": "transactionData",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<String>?",
+            "name": "onlyOnramps",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "CheckoutRequirementsResult",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "CheckoutRequirementsResult",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "headlessCheckoutId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "requirements",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "List<CheckoutRequirement>",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "quote",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "QuoteResponse",
+                "relativePath": "lib/src/models/requirements.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "buttonHandle",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/models/requirements.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "headlessCheckoutId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<CheckoutRequirement>",
+            "name": "requirements",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "QuoteResponse",
+            "name": "quote",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "buttonHandle",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<TosRequirement>",
+            "name": "tos",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "TosItemTypeDisplayName",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "displayName",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/requirements.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/requirements.dart"
+      },
+      {
+        "name": "StripeLinkSignIn",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Enum",
+          "Object"
+        ],
+        "executableDeclarations": [],
+        "fieldDeclarations": [
+          {
+            "typeName": "StripeLinkSignIn",
+            "name": "beforePayment",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/stripe.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "StripeLinkSignIn",
+            "name": "afterPayment",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/stripe.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<StripeLinkSignIn>",
+            "name": "values",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/stripe.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String",
+            "name": "wireName",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/models/stripe.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/stripe.dart"
+      },
+      {
+        "name": "OnramperClient",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "ChangeNotifier",
+          "Object",
+          "Listenable"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "Future<String>",
+            "name": "sdkVersion",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "void",
+            "name": "registerWith",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "Future<void>",
+            "name": "initialize",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "sessionId",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/onramper_client.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "sessionToken",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/onramper_client.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "Future<CheckoutRequirementsResult>",
+            "name": "getCheckoutRequirements",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "request",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutIntentRequest",
+                "relativePath": "lib/src/onramper_client.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "prefill",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperUserPrefill?",
+                "relativePath": "lib/src/onramper_client.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "buttonStyle",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutButtonStyle?",
+                "relativePath": "lib/src/onramper_client.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "Future<void>",
+            "name": "reset",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "Future<void>",
+            "name": "signOut",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "Future<void>",
+            "name": "enableStripeCheckout",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "merchantIdentifier",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/onramper_client.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "merchantName",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String?",
+                "relativePath": "lib/src/onramper_client.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "Future<void>",
+            "name": "setStripeLinkSignInOverride",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "order",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "StripeLinkSignIn?",
+                "relativePath": "lib/src/onramper_client.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "Future<void>",
+            "name": "cancelPreparedIntent",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": false,
+                "name": "buttonHandle",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/onramper_client.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "Future<void>",
+            "name": "debugDispatchSessionExpired",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [],
+            "typeParameterNames": [],
+            "type": "method",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          },
+          {
+            "returnTypeName": "OnramperClient",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "configuration",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "OnramperConfiguration",
+                "relativePath": "lib/src/onramper_client.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "sessionExpirationHandler",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Future<SessionCredentials> Function()?",
+                "relativePath": "lib/src/onramper_client.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "wrapperVersion",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": true,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperConfiguration",
+            "name": "configuration",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperState",
+            "name": "state",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "Stream<OnramperState>",
+            "name": "stateStream",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "Stream<CheckoutEvent>",
+            "name": "events",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "OnramperError?",
+            "name": "lastError",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "List<TosRequirement>?",
+            "name": "tosRequirements",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "String?",
+            "name": "currentTransactionId",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/onramper_client.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/onramper_client.dart"
+      },
+      {
+        "name": "CheckoutButtonStyle",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "Object"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "CheckoutButtonStyle",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "backgroundColor",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Color?",
+                "relativePath": "lib/src/widget/checkout_button_style.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "foregroundColor",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Color?",
+                "relativePath": "lib/src/widget/checkout_button_style.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "borderRadius",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "double",
+                "relativePath": "lib/src/widget/checkout_button_style.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "tosStyle",
+                "isDeprecated": true,
+                "isExperimental": false,
+                "typeName": "TextStyle?",
+                "relativePath": "lib/src/widget/checkout_button_style.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "tosLinkStyle",
+                "isDeprecated": true,
+                "isExperimental": false,
+                "typeName": "TextStyle?",
+                "relativePath": "lib/src/widget/checkout_button_style.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button_style.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "Color?",
+            "name": "backgroundColor",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button_style.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "Color?",
+            "name": "foregroundColor",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button_style.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double",
+            "name": "borderRadius",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button_style.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "TextStyle?",
+            "name": "tosStyle",
+            "isDeprecated": true,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button_style.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "TextStyle?",
+            "name": "tosLinkStyle",
+            "isDeprecated": true,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button_style.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/widget/checkout_button_style.dart"
+      },
+      {
+        "name": "OnramperCheckoutButton",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "StatelessWidget",
+          "Widget",
+          "DiagnosticableTree",
+          "Object",
+          "Diagnosticable"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "OnramperCheckoutButton",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "key",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Key?",
+                "relativePath": "lib/src/widget/checkout_button.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "requirements",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutRequirementsResult",
+                "relativePath": "lib/src/widget/checkout_button.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "style",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "CheckoutButtonStyle",
+                "relativePath": "lib/src/widget/checkout_button.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "onLinkTap",
+                "isDeprecated": true,
+                "isExperimental": false,
+                "typeName": "Future<bool> Function(Uri)?",
+                "relativePath": "lib/src/widget/checkout_button.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "CheckoutRequirementsResult",
+            "name": "requirements",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "CheckoutButtonStyle",
+            "name": "style",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "Future<bool> Function(Uri)?",
+            "name": "onLinkTap",
+            "isDeprecated": true,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/checkout_button.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/widget/checkout_button.dart"
+      },
+      {
+        "name": "OnramperNativeCheckoutButton",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "isSealed": false,
+        "isRequired": false,
+        "typeParameterNames": [],
+        "superTypeNames": [
+          "StatefulWidget",
+          "Widget",
+          "DiagnosticableTree",
+          "Object",
+          "Diagnosticable"
+        ],
+        "executableDeclarations": [
+          {
+            "returnTypeName": "OnramperNativeCheckoutButton",
+            "name": "new",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "parameters": [
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "key",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "Key?",
+                "relativePath": "lib/src/widget/native_checkout_button.dart"
+              },
+              {
+                "isRequired": true,
+                "isNamed": true,
+                "name": "buttonHandle",
+                "isDeprecated": false,
+                "isExperimental": false,
+                "typeName": "String",
+                "relativePath": "lib/src/widget/native_checkout_button.dart"
+              },
+              {
+                "isRequired": false,
+                "isNamed": true,
+                "name": "height",
+                "isDeprecated": true,
+                "isExperimental": false,
+                "typeName": "double?",
+                "relativePath": "lib/src/widget/native_checkout_button.dart"
+              }
+            ],
+            "typeParameterNames": [],
+            "type": "constructor",
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/native_checkout_button.dart"
+          }
+        ],
+        "fieldDeclarations": [
+          {
+            "typeName": "String",
+            "name": "buttonHandle",
+            "isDeprecated": false,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/native_checkout_button.dart",
+            "isReadable": true,
+            "isWriteable": false
+          },
+          {
+            "typeName": "double?",
+            "name": "height",
+            "isDeprecated": true,
+            "isExperimental": false,
+            "isStatic": false,
+            "entryPoints": [],
+            "relativePath": "lib/src/widget/native_checkout_button.dart",
+            "isReadable": true,
+            "isWriteable": false
+          }
+        ],
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/widget/native_checkout_button.dart"
+      }
+    ],
+    "executableDeclarations": [],
+    "fieldDeclarations": [],
+    "typeAliasDeclarations": [
+      {
+        "name": "OnramperLogHandler",
+        "aliasedTypeName": "void Function(OnramperLogRecord)",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/models/log_record.dart"
+      },
+      {
+        "name": "SessionExpirationHandler",
+        "aliasedTypeName": "Future<SessionCredentials> Function()",
+        "isDeprecated": false,
+        "isExperimental": false,
+        "entryPoints": [
+          "onramper_flutter.dart"
+        ],
+        "relativePath": "lib/src/onramper_client.dart"
+      }
+    ],
+    "semantics": [
+      "containsPlatformConstraints"
+    ],
+    "iosPlatformConstraints": {
+      "minimumOsVersion": 16.0
+    },
+    "androidPlatformConstraints": null,
+    "sdkType": "flutter",
+    "minSdkVersion": "3.4.0",
+    "packageDependencies": [
+      {
+        "packageName": "meta",
+        "packageVersion": "^1.12.0"
+      }
+    ]
+  },
+  "missingEntryPoints": []
+}

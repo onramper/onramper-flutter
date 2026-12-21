@@ -25,8 +25,8 @@ enum BridgeMappers {
     }
 
     /// The plugin's pub version as the iOS SDK expects a Wrapper version, `X.Y.Z(-suffix)`.
-    /// pub marks wrapper-only releases with build metadata (`1.6.1+1`), so `+` becomes `-`
-    /// (`flutter-1.6.1-1`), the form React Native uses for its wrapper-only releases.
+    /// Releases are `X.Y.Z` or `X.Y.Z-rc.N` and pass through unchanged. Build metadata, used
+    /// by wrapper-only releases before 1.6.2 (`1.6.1+1`), becomes a `-` suffix (`1.6.1-1`).
     static func wrapperVersion(_ pubVersion: String) -> String {
         pubVersion.replacingOccurrences(of: "+", with: "-")
     }

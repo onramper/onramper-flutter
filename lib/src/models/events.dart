@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart' show internal;
+
 import '../platform/pigeon.g.dart';
 import 'errors.dart';
 import 'requirements.dart';
@@ -49,6 +51,7 @@ class CheckoutFinalizeResponse {
     required this.headlessCheckoutData,
   });
 
+  @internal
   factory CheckoutFinalizeResponse.fromDto(CheckoutFinalizeResponseDto dto) =>
       CheckoutFinalizeResponse(
         headlessCheckoutId: dto.headlessCheckoutId,
@@ -73,6 +76,7 @@ class HeadlessCheckoutData {
     required this.checkoutPaymentType,
   });
 
+  @internal
   factory HeadlessCheckoutData.fromDto(HeadlessCheckoutDataDto dto) =>
       HeadlessCheckoutData(
         url: dto.url,
@@ -113,6 +117,7 @@ class CheckoutEvent {
     this.error,
   });
 
+  @internal
   factory CheckoutEvent.fromDto(CheckoutEventDto dto) => CheckoutEvent(
         kind: _kindFromDto(dto.kind),
         state: dto.state == null ? null : OnramperState.fromDto(dto.state!),

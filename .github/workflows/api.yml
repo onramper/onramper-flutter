@@ -1,0 +1,112 @@
+name: api
+
+# Public API checks (see CONTRIBUTING.md):
+# - snapshot: api/onramper_flutter.api.json matches the package's public API.
+# - breaking-changes: on pull requests, dart_apitool compares the package with
+#   the last stable pub.dev release at or below its version. A breaking change
+#   fails unless the version is a major bump or the pull request carries the
+#   `sdk-api-break-approved` label. Adding or removing the label re-runs it.
+
+on:
+  push:
+    branches: [master, 'release/**']
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+env:
+  # Same version as tool/api_snapshot.dart's apitoolVersion.
+  DART_APITOOL_VERSION: '0.23.2'
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+      - run: dart pub global activate dart_apitool "$DART_APITOOL_VERSION"
+      - run: flutter pub get
+      - name: Public API snapshot is current
+        run: dart run tool/api_snapshot.dart --check
+
+  breaking-changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+      - run: dart pub global activate dart_apitool "$DART_APITOOL_VERSION"
+
+      - name: Pick the baseline
+        # The highest stable version on pub.dev at or below this version's
+        # X.Y.Z: the same version while it is unreleased, the previous patch
+        # of the line, or the last release of the previous line for a new
+        # minor or a Release candidate. A Backport on release/X.Y compares
+        # with its own line.
+        run: |
+          set -euo pipefail
+          VERSION=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml)
+          CORE="${VERSION%%[-+]*}"
+          # Fails the step if pub.dev can't be read, rather than skipping the check.
+          PUBLISHED=$(curl -fsS https://pub.dev/api/packages/onramper_flutter | jq -r '.versions[].version')
+          BASELINE=""
+          while read -r V; do
+            if [ "$(printf '%s\n%s\n' "$V" "$CORE" | sort -V | tail -1)" = "$CORE" ]; then
+              BASELINE="$V"
+            fi
+          done < <(grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' <<< "$PUBLISHED" | sort -V)
+          if [ -z "$BASELINE" ]; then
+            echo "::notice::No onramper_flutter release at or below ${CORE} on pub.dev; nothing to compare."
+          else
+            echo "Comparing ${VERSION} with ${BASELINE}."
+          fi
+          echo "BASELINE=$BASELINE" >> "$GITHUB_ENV"
+
+      - name: Check for breaking changes
+        env:
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'sdk-api-break-approved') }}
+        run: |
+          set -euo pipefail
+          [ -n "$BASELINE" ] || exit 0
+          REPORT="$RUNNER_TEMP/api-diff.json"
+          rm -f "$REPORT"
+          # onlyBreakingChanges: additions pass in any version; a breaking
+          # change needs the next major. The verdict is read from the report,
+          # so dart_apitool exits non-zero only when it fails to run.
+          dart pub global run dart_apitool:main diff \
+            --old "pub://onramper_flutter/${BASELINE}" --new . \
+            --version-check-mode=onlyBreakingChanges \
+            --no-set-exit-on-version-check-failure \
+            --report-format json --report-file-path "$REPORT"
+          if [ ! -s "$REPORT" ]; then
+            echo "::error::dart_apitool wrote no report."; exit 1
+          fi
+          jq -r '
+            def tree(d): if has("children")
+              then ("  " * d + .label), (.children[] | tree(d + 1))
+              else ("  " * d + "- " + .changeDescription + " (" + .changeCode + ")") end;
+            if .report.noChangesDetected == true then "No public API changes."
+            else (.report // {}) | to_entries[] | .value | objects | tree(0) end
+          ' "$REPORT" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$(jq -r '.version.success' "$REPORT")" = "true" ]; then
+            jq -r '.version.explanation // "No breaking change."' "$REPORT"; exit 0
+          fi
+          NEEDED=$(jq -r '.version.needed' "$REPORT")
+          if [ "$APPROVED" = "true" ]; then
+            echo "::warning::Breaking public API change against ${BASELINE}, approved with sdk-api-break-approved."
+            exit 0
+          fi
+          echo "::error::Breaking public API change against ${BASELINE}. Release it as ${NEEDED}, or have an approver add the sdk-api-break-approved label."
+          exit 1

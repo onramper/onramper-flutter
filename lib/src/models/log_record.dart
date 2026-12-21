@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart' show internal;
+
 import '../platform/pigeon.g.dart';
 import 'configuration.dart';
 
@@ -20,6 +22,7 @@ class OnramperLogRecord {
     required this.message,
   });
 
+  @internal
   factory OnramperLogRecord.fromDto(LogRecordDto dto) => OnramperLogRecord(
         timestamp:
             DateTime.fromMillisecondsSinceEpoch(dto.timestampMs, isUtc: true),

@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart' show internal;
+
 import '../platform/pigeon.g.dart';
 
 /// Values you already know about the user, used to pre-populate the
@@ -28,6 +30,7 @@ class OnramperUserPrefill {
   final String? phoneNumber;
 
   /// Returns `null` when no field carries a non-blank value.
+  @internal
   UserPrefillDto? toDto() {
     final e = _clean(email);
     final f = _clean(firstName);

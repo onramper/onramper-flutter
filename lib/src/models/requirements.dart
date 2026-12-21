@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart' show internal;
+
 import '../platform/pigeon.g.dart';
 import 'quote.dart';
 
@@ -20,6 +22,7 @@ class WalletInfo {
   final String address;
   final String? memo;
 
+  @internal
   WalletInfoDto toDto() =>
       WalletInfoDto(network: network, address: address, memo: memo);
 }
@@ -49,6 +52,7 @@ class OnramperTransactionData {
   final String? country;
   final String? subdivision;
 
+  @internal
   OnramperTransactionDataDto toDto() => OnramperTransactionDataDto(
         source: source,
         destination: destination,
@@ -74,6 +78,7 @@ class CheckoutIntentRequest {
   final OnramperTransactionData transactionData;
   final List<String>? onlyOnramps;
 
+  @internal
   CheckoutIntentRequestDto toDto() => CheckoutIntentRequestDto(
         transactionData: transactionData.toDto(),
         onlyOnramps: onlyOnramps == null
@@ -133,6 +138,7 @@ class TosItem {
     this.content,
   });
 
+  @internal
   factory TosItem.fromDto(TosItemDto dto) => TosItem(
         type: switch (dto.type) {
           TosItemTypeDto.tos => TosItemType.tos,
@@ -156,6 +162,7 @@ class TosItem {
 class TosRequirement {
   const TosRequirement({required this.providerId, required this.items});
 
+  @internal
   factory TosRequirement.fromDto(TosRequirementDto dto) => TosRequirement(
         providerId: dto.providerId,
         items: List<TosItem>.unmodifiable(dto.items.map(TosItem.fromDto)),
@@ -179,6 +186,7 @@ class AmountLimitRequirement {
     this.maxAmountLimit,
   });
 
+  @internal
   factory AmountLimitRequirement.fromDto(AmountLimitRequirementDto dto) =>
       AmountLimitRequirement(
         providerId: dto.providerId,
@@ -201,6 +209,7 @@ class UserInfoField {
     required this.satisfied,
   });
 
+  @internal
   factory UserInfoField.fromDto(UserInfoFieldDto dto) => UserInfoField(
         type: switch (dto.type) {
           UserInfoFieldTypeDto.firstName => UserInfoFieldType.firstName,
@@ -227,6 +236,7 @@ class UserInfoField {
 class UserInfoRequirement {
   const UserInfoRequirement({required this.providerId, required this.fields});
 
+  @internal
   factory UserInfoRequirement.fromDto(UserInfoRequirementDto dto) =>
       UserInfoRequirement(
         providerId: dto.providerId,
@@ -256,6 +266,7 @@ class ReverificationRequirement {
     this.lastVerifiedAt,
   });
 
+  @internal
   factory ReverificationRequirement.fromDto(ReverificationRequirementDto dto) =>
       ReverificationRequirement(
         providerId: dto.providerId,
@@ -286,6 +297,7 @@ class CheckoutRequirement {
     this.reverification,
   });
 
+  @internal
   factory CheckoutRequirement.fromDto(CheckoutRequirementDto dto) {
     return CheckoutRequirement(
       kind: switch (dto.type) {
@@ -325,6 +337,7 @@ class CheckoutRequirementsResult {
     required this.buttonHandle,
   });
 
+  @internal
   factory CheckoutRequirementsResult.fromDto(
     CheckoutRequirementsResultDto dto,
   ) =>
